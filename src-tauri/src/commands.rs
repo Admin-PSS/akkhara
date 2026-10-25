@@ -680,6 +680,21 @@ pub async fn export_docx(
     .await
 }
 
+/// Searchable PDF: page images with the transcript as an invisible text layer.
+#[tauri::command]
+pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: String) -> Result<()> {
+    let (db, st, dirs) = (
+        state.db.clone(),
+        state.storage.clone(),
+        state.pdfium_dirs.clone(),
+    );
+    blocking(move || {
+        let pdfium = crate::pdf::load(&dirs)?;
+        service::export_pdf(&db, &st, pdfium, project_id, Path::new(&path))
+    })
+    .await
+}
+
 // ---- translation (Stage E)
 
 #[tauri::command]

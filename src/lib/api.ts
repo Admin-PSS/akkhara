@@ -521,6 +521,8 @@ export const api = {
 		}),
 	chat: (projectId: number) => invoke<Chat>("chat", { projectId }),
 	newChat: (projectId: number) => invoke<number>("new_chat", { projectId }),
+	exportPdf: (projectId: number, path: string) =>
+		invoke<void>("export_pdf", { projectId, path }),
 	toZawgyi: (text: string) => invoke<string>("to_zawgyi", { text }),
 	fromZawgyi: (text: string) => invoke<string>("from_zawgyi", { text }),
 	getSettings: () => invoke<Record<string, string>>("get_settings"),

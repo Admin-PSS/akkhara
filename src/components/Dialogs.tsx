@@ -86,7 +86,7 @@ export function PdfDialog({
 	);
 }
 
-type Format = "txt" | "txt_zawgyi" | "docx";
+type Format = "txt" | "txt_zawgyi" | "docx" | "pdf";
 
 export function ExportDialog({
 	projectId,
@@ -114,7 +114,7 @@ export function ExportDialog({
 	const direction = (settings["translate.direction"] as Direction) || "my-en";
 
 	const run = async () => {
-		const ext = format === "docx" ? "docx" : "txt";
+		const ext = format === "docx" ? "docx" : format === "pdf" ? "pdf" : "txt";
 		const suffix =
 			(format === "txt_zawgyi" ? " (Zawgyi)" : "") +
 			(content === "transcript"
@@ -122,12 +122,19 @@ export function ExportDialog({
 				: ` (${content === "both" ? direction : direction.split("-")[1]})`);
 		const path = await save({
 			defaultPath: `${name}${suffix}.${ext}`,
-			filters: [{ name: ext === "docx" ? "Word" : "Text", extensions: [ext] }],
+			filters: [
+				{
+					name: ext === "docx" ? "Word" : ext === "pdf" ? "PDF" : "Text",
+					extensions: [ext],
+				},
+			],
 		});
 		if (!path) return;
 		try {
 			setSetting("export.content", content);
-			if (format === "docx") {
+			if (format === "pdf") {
+				await api.exportPdf(projectId, path);
+			} else if (format === "docx") {
 				setSetting("export.font", font);
 				await api.exportDocx(
 					projectId,
@@ -170,7 +177,7 @@ export function ExportDialog({
 					<option value="both">{t("export.both")}</option>
 				</select>
 			</label>
-			{(["txt", "txt_zawgyi", "docx"] as Format[]).map((f) => (
+			{(["txt", "txt_zawgyi", "docx", "pdf"] as Format[]).map((f) => (
 				<label key={f} className="row" style={{ padding: "3px 0" }}>
 					<input
 						type="radio"
@@ -179,14 +186,18 @@ export function ExportDialog({
 						onChange={() => setFormat(f)}
 					/>
 					{t(
-						f === "txt"
-							? "export.txt"
-							: f === "txt_zawgyi"
-								? "export.txtZawgyi"
-								: "export.docx",
+						(
+							{
+								txt: "export.txt",
+								txt_zawgyi: "export.txtZawgyi",
+								docx: "export.docx",
+								pdf: "export.pdf",
+							} as const
+						)[f],
 					)}
 				</label>
 			))}
+			{format === "pdf" && <p className="small muted">{t("export.pdfHint")}</p>}
 			{format === "docx" && (
 				<div style={{ marginTop: 8 }}>
 					<label className="row">

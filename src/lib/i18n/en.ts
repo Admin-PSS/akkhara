@@ -249,6 +249,9 @@ export const en = {
 	"cc.banner":
 		"Cross-checked with {name}: {pct}% agreement, {n} difference(s) marked. Step through them with F8.",
 	"run.stage.crosscheck": "Cross-check",
+	"export.pdf": "Searchable PDF (.pdf)",
+	"export.pdfHint":
+		"Page images with the transcript as invisible text you can search and copy. The text sits on the right paragraph, not always on the exact word.",
 };
 
 export type Key = keyof typeof en;

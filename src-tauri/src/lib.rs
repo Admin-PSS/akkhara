@@ -11,6 +11,7 @@ pub mod normalize;
 pub mod pdf;
 pub mod prep;
 pub mod providers;
+pub mod searchable;
 pub mod service;
 pub mod storage;
 pub mod tiling;
@@ -82,6 +83,7 @@ pub fn run() {
             commands::project_text,
             commands::export_txt,
             commands::export_docx,
+            commands::export_pdf,
             commands::translate,
             commands::translation,
             commands::save_translation,

@@ -160,6 +160,40 @@ pub fn project_text(
     Ok(parts.join(if page_breaks { "\n\u{000C}\n" } else { "\n\n" }))
 }
 
+/// Searchable PDF of the whole project: each page image (rotation and crop
+/// applied, no enhancement) with the current transcript as invisible text.
+pub fn export_pdf(
+    db: &Db,
+    storage: &crate::storage::Storage,
+    pdfium: &pdfium_render::prelude::Pdfium,
+    project_id: i64,
+    path: &Path,
+) -> Result<()> {
+    guard_target(db, path)?;
+    let mut pages = Vec::new();
+    for p in db.list_pages(project_id)? {
+        let geometry = crate::prep::PrepSettings {
+            rotate: p.prep.rotate,
+            crop: p.prep.crop,
+            ..crate::prep::PrepSettings::none()
+        };
+        let image = crate::prep::apply(
+            crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
+            &geometry,
+        );
+        let blocks = db
+            .current_version(p.id)?
+            .map(|v| v.blocks)
+            .unwrap_or_default();
+        pages.push(crate::searchable::PageInput { image, blocks });
+    }
+    if pages.is_empty() {
+        return Err(msg("This project has no pages."));
+    }
+    std::fs::write(path, crate::searchable::build(pdfium, &pages)?)?;
+    Ok(())
+}
+
 /// The user edits a translation: a new translation row marked edited
 /// (kept on later runs for the same source text).
 pub fn save_translation(
