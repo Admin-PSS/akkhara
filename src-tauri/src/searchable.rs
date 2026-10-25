@@ -60,17 +60,24 @@ pub fn build(pdfium: &Pdfium, title_pages: &[PageInput]) -> Result<Vec<u8>> {
         let mut cursor = h - 36.0;
         for b in input.blocks.iter().filter(|b| !b.text.trim().is_empty()) {
             let lines: Vec<&str> = b.text.lines().filter(|l| !l.trim().is_empty()).collect();
-            let (x, top, size) = match &b.region {
+            // (left, top, font size, width available for each line)
+            let (x, top, size, avail) = match &b.region {
                 Some(r) => {
                     let box_h = (r.h as f32 * h).max(1.0);
                     let size = (box_h / lines.len() as f32 * 0.8).clamp(4.0, 48.0);
-                    (r.x as f32 * w, h - r.y as f32 * h, size)
+                    let x = r.x as f32 * w;
+                    (
+                        x,
+                        h - r.y as f32 * h,
+                        size,
+                        (r.w as f32 * w).min(w - x).max(8.0),
+                    )
                 }
                 None => {
                     let size = 10.0;
                     let top = cursor;
                     cursor -= size * 1.4 * lines.len() as f32 + 4.0;
-                    (36.0, top, size)
+                    (36.0, top, size, w - 72.0)
                 }
             };
             for (i, line) in lines.iter().enumerate() {
@@ -78,6 +85,12 @@ pub fn build(pdfium: &Pdfium, title_pages: &[PageInput]) -> Result<Vec<u8>> {
                     .map_err(pdf_err)?;
                 t.set_render_mode(PdfPageTextRenderMode::Invisible)
                     .map_err(pdf_err)?;
+                // A line wider than its box would run off the page, and text
+                // outside the page is not extracted: squeeze it horizontally.
+                let width = t.width().map_err(pdf_err)?.value;
+                if width > avail {
+                    t.scale(avail / width, 1.0).map_err(pdf_err)?;
+                }
                 t.translate(
                     PdfPoints::new(x),
                     PdfPoints::new(top - size * (i as f32 + 1.0) * 1.15),
@@ -103,6 +116,32 @@ mod tests {
     fn pdfium() -> &'static Pdfium {
         crate::pdf::load(&crate::pdf::search_dirs(None))
             .expect("PDFium missing: run `bun run fetch:pdfium`")
+    }
+
+    #[test]
+    fn long_paragraphs_are_kept_whole() {
+        let p = pdfium();
+        let long = "မြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ".repeat(6);
+        let mut with_region = Block::text_only("b1", long.trim());
+        with_region.region = Some(Region {
+            x: 0.6,
+            y: 0.2,
+            w: 0.3,
+            h: 0.05,
+        });
+        let without = Block::text_only("b2", long.trim());
+        let page = PageInput {
+            image: DynamicImage::ImageRgb8(RgbImage::from_pixel(400, 300, Rgb([255, 255, 255]))),
+            blocks: vec![with_region, without],
+        };
+        let bytes = build(p, &[page]).unwrap();
+        let doc = p.load_pdf_from_byte_slice(&bytes, None).unwrap();
+        let text = doc.pages().get(0).unwrap().text().unwrap().all();
+        assert_eq!(
+            squash(&text),
+            squash(&format!("{long}{long}")),
+            "nothing may be cut off at the page edge"
+        );
     }
 
     #[test]

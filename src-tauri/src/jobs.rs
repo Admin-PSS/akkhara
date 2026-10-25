@@ -870,6 +870,12 @@ mod tests {
         jobs.cancel(runs[2].id).unwrap();
         wait_status(&rx, runs[2].id, "cancelled");
         assert_eq!(db.run(runs[2].id).unwrap().started_at, None);
+        // Let the two running jobs finish so their temp dirs are removed
+        // before the test process exits.
+        for r in &runs[..2] {
+            jobs.cancel(r.id).unwrap();
+            wait_status(&rx, r.id, "cancelled");
+        }
     }
 
     fn give_text(db: &Db, page: i64, texts: &[&str]) -> crate::db::Version {

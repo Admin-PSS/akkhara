@@ -118,6 +118,9 @@ pub struct PageScore {
     pub cer: Option<f64>,
     pub seconds: f64,
     pub error: Option<String>,
+    /// The normalized transcription, kept so errors can be inspected later.
+    #[serde(default)]
+    pub text: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -206,8 +209,9 @@ pub fn score_page(
         cer: None,
         seconds: 0.0,
         error: None,
+        text: None,
     };
-    let result = (|| -> std::result::Result<(f64, f64), String> {
+    let result = (|| -> std::result::Result<(f64, f64, String), String> {
         let settings = if cfg.prep == "none" {
             PrepSettings::none()
         } else {
@@ -236,12 +240,17 @@ pub fn score_page(
         let t = r.transcription.ok_or("answer was not valid JSON")?;
         let raw = blocks_to_text(&t.blocks);
         let norm = blocks_to_text(&normalize_blocks(&t.blocks, Level::Full).blocks);
-        Ok((grapheme::cer(&truth, &raw), grapheme::cer(&truth, &norm)))
+        Ok((
+            grapheme::cer(&truth, &raw),
+            grapheme::cer(&truth, &norm),
+            norm,
+        ))
     })();
     match result {
-        Ok((raw, norm)) => {
+        Ok((raw, norm, text)) => {
             score.cer_raw = Some(raw);
             score.cer = Some(norm);
+            score.text = Some(text);
         }
         Err(e) if cancel.load(Ordering::SeqCst) => score.error = Some(format!("cancelled ({e})")),
         Err(e) => score.error = Some(e),

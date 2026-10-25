@@ -25,7 +25,7 @@
 	},
 	"bundle": {
 		"active": true,
-		"targets": "all",
+		"targets": ["nsis", "msi"],
 		"icon": [
 			"icons/32x32.png",
 			"icons/128x128.png",
@@ -35,6 +35,20 @@
 		],
 		"resources": {
 			"resources/pdfium/*": "pdfium/"
+		},
+		"publisher": "Akkhara",
+		"copyright": "© 2026 Akkhara contributors",
+		"category": "Productivity",
+		"shortDescription": "Burmese OCR Studio",
+		"longDescription": "Turns images and scanned PDFs with Burmese text into clean Myanmar Unicode, then helps correct, translate and analyze it using your own Claude Code or Codex.",
+		"windows": {
+			"certificateThumbprint": null,
+			"digestAlgorithm": "sha256",
+			"timestampUrl": "http://timestamp.digicert.com",
+			"nsis": {
+				"installMode": "currentUser",
+				"languages": ["English"]
+			}
 		}
 	}
 }

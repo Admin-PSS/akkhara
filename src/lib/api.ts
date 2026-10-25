@@ -244,6 +244,8 @@ export interface PageScore {
 	cer: number | null;
 	seconds: number;
 	error: string | null;
+	/** Normalized transcription (reports from 2026-10-26 on). */
+	text?: string | null;
 }
 
 export interface EvalReport {

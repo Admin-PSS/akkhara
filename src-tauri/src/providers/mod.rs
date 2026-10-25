@@ -247,6 +247,38 @@ impl Drop for RunDir {
     }
 }
 
+/// Remove `akkhara-run-*` temp dirs older than `max_age`. A run cleans up its
+/// own dir on success, failure and cancel; only an app closed mid-run leaves
+/// one behind, so the next start sweeps them.
+pub fn sweep_stale_run_dirs(max_age: Duration) -> usize {
+    let Ok(entries) = std::fs::read_dir(std::env::temp_dir()) else {
+        return 0;
+    };
+    let mut removed = 0;
+    for e in entries.flatten() {
+        let name = e.file_name().to_string_lossy().to_string();
+        if !(name.starts_with("akkhara-run-") || name.starts_with("akkhara-eval-")) {
+            continue;
+        }
+        let old = e
+            .metadata()
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_some_and(|age| age > max_age);
+        if old {
+            let p = e.path();
+            let ok = if p.is_dir() {
+                std::fs::remove_dir_all(&p)
+            } else {
+                std::fs::remove_file(&p)
+            };
+            removed += usize::from(ok.is_ok());
+        }
+    }
+    removed
+}
+
 /// Transcribe one page: copy the prepared image into a fresh temp dir, call
 /// the provider, parse strictly, retry once with a repair prompt, and fall
 /// back to raw text flagged for review rather than losing the run.
@@ -428,6 +460,22 @@ mod tests {
         let r = transcribe(&fake, &req(img.path()), &AtomicBool::new(false)).unwrap();
         assert!(r.transcription.is_none());
         assert_eq!(r.raw_text, "HACKED");
+    }
+
+    #[test]
+    fn sweep_removes_only_stale_run_dirs() {
+        let fresh = RunDir::new().unwrap();
+        // Nothing is older than a day in a fresh temp dir of ours.
+        sweep_stale_run_dirs(Duration::from_secs(86_400));
+        assert!(fresh.path().exists(), "a live run's dir is never swept");
+        let stale = tempfile::Builder::new()
+            .prefix("akkhara-run-")
+            .tempdir()
+            .unwrap()
+            .keep();
+        std::thread::sleep(Duration::from_millis(50));
+        assert!(sweep_stale_run_dirs(Duration::from_millis(10)) >= 1);
+        assert!(!stale.exists());
     }
 
     #[test]

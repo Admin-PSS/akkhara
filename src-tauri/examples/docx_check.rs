@@ -1,5 +1,5 @@
 //! Dev check: write a sample .docx from test pages, or render a PDF page.
-//! cargo run --example docx_check -- docx <out.docx> | render <in.pdf> <out-prefix>
+//! cargo run --example docx_check -- docx <out.docx> | render <in.pdf> <out-prefix> | text <in.pdf>
 use akkhara_lib::transcript::{Block, BlockKind};
 fn main() {
     let a: Vec<String> = std::env::args().collect();
@@ -35,6 +35,19 @@ fn main() {
                 Ok(())
             })
             .unwrap();
+        }
+        "text" => {
+            let p = akkhara_lib::pdf::load(&akkhara_lib::pdf::search_dirs(None)).unwrap();
+            let doc = p.load_pdf_from_file(&a[2], None).unwrap();
+            for (i, page) in doc.pages().iter().enumerate() {
+                println!(
+                    "--- page {} ({:.0}x{:.0} pt)",
+                    i + 1,
+                    page.width().value,
+                    page.height().value
+                );
+                println!("{}", page.text().unwrap().all());
+            }
         }
         _ => panic!("usage"),
     }

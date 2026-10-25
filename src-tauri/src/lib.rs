@@ -34,6 +34,8 @@ pub fn run() {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
             let db = Arc::new(db::Db::open(&dir.join("library.db"))?);
+            // Temp dirs left by a run that was interrupted by quitting the app.
+            providers::sweep_stale_run_dirs(std::time::Duration::from_secs(3600));
             db.fail_interrupted_runs()?;
             let storage = Arc::new(storage::Storage::new(dir.join("storage"))?);
             let handle = app.handle().clone();
