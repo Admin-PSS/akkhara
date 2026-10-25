@@ -410,6 +410,15 @@ export function TextPane({
 								</button>
 							</div>
 						)}
+						{version.meta.crosscheck && (
+							<div className="banner small">
+								{t("cc.banner", {
+									name: `${version.meta.crosscheck.provider_b} ${version.meta.crosscheck.model_b ?? ""}`.trim(),
+									pct: (100 * version.meta.crosscheck.agreement).toFixed(1),
+									n: version.meta.crosscheck.disagreements,
+								})}
+							</div>
+						)}
 						{version.meta.needs_review && (
 							<div className="banner bad small">{t("text.needsReview")}</div>
 						)}

@@ -239,6 +239,16 @@ export const en = {
 	"export.both": "Both (parallel text)",
 	"run.stage.translate": "Translate",
 	"run.stage.analyze": "Analyze",
+	"cc.label": "Cross-check",
+	"cc.off": "Off",
+	"cc.other": "Same model, other preparation",
+	"cc.noisy": "many false alarms for Burmese",
+	"cc.hint":
+		"Read the page a second time and mark every place where the two readings differ.",
+	"cc.run": "Transcribe + cross-check",
+	"cc.banner":
+		"Cross-checked with {name}: {pct}% agreement, {n} difference(s) marked. Step through them with F8.",
+	"run.stage.crosscheck": "Cross-check",
 };
 
 export type Key = keyof typeof en;

@@ -408,6 +408,153 @@ fn correct_run(
     }
 }
 
+/// Stage G: two readings of the page, disagreements marked as uncertain on
+/// the first. Both must succeed; cancel or failure stores nothing.
+#[allow(clippy::too_many_arguments)]
+fn crosscheck_run(
+    db: &Db,
+    storage: &Storage,
+    provider: &dyn OcrProvider,
+    provider_for: &dyn Fn(ProviderId) -> Box<dyn OcrProvider>,
+    req: &StageRequest,
+    run: &Run,
+    cancel: &AtomicBool,
+    finish: impl Fn(&str, Option<String>, Option<serde_json::Value>),
+) {
+    use crate::prep::PrepSettings;
+    let Some(pid_b) = ProviderId::parse(opt(run, "provider_b", "")) else {
+        return finish(
+            "failed",
+            Some("Choose a second provider for the cross-check.".into()),
+            None,
+        );
+    };
+    let prep_b = match opt(run, "prep_b", "same") {
+        // The preparation this page is not using: raw if enhanced, else enhanced.
+        "other"
+            if run.prep.grayscale
+                || run.prep.auto_levels
+                || run.prep.upscale
+                || run.prep.sharpen =>
+        {
+            PrepSettings {
+                rotate: run.prep.rotate,
+                crop: run.prep.crop,
+                ..PrepSettings::none()
+            }
+        }
+        "other" => PrepSettings {
+            rotate: run.prep.rotate,
+            crop: run.prep.crop,
+            ..PrepSettings::enhance()
+        },
+        "none" => PrepSettings {
+            rotate: run.prep.rotate,
+            crop: run.prep.crop,
+            ..PrepSettings::none()
+        },
+        "enhance" => PrepSettings {
+            rotate: run.prep.rotate,
+            crop: run.prep.crop,
+            ..PrepSettings::enhance()
+        },
+        _ => run.prep.clone(),
+    };
+    let image_b = match db
+        .page(run.page_id)
+        .and_then(|p| storage.prepared(&p.image_file, &prep_b))
+    {
+        Ok(p) => p,
+        Err(e) => {
+            return finish(
+                "failed",
+                Some(format!("Could not prepare the image: {e}")),
+                None,
+            )
+        }
+    };
+    let model_b = run
+        .options
+        .get("model_b")
+        .and_then(|v| v.as_str())
+        .map(str::to_string);
+    let req_b = StageRequest {
+        image: &image_b,
+        model: model_b.as_deref(),
+        ..*req
+    };
+    let first = providers::transcribe(provider, req, cancel);
+    let second = match &first {
+        Ok(_) if !cancel.load(Ordering::SeqCst) => {
+            providers::transcribe(&*provider_for(pid_b), &req_b, cancel)
+        }
+        _ => Err(RunError::Cancelled),
+    };
+    if cancel.load(Ordering::SeqCst) {
+        return finish("cancelled", None, None);
+    }
+    let (a, b) = match (first, second) {
+        (Err(e), _) => return finish("failed", Some(format!("First reading: {e}")), None),
+        (_, Err(e)) => return finish("failed", Some(format!("Second reading: {e}")), None),
+        (Ok(a), Ok(b)) => (a, b),
+    };
+    let (Some(ta), Some(tb)) = (&a.transcription, &b.transcription) else {
+        return finish(
+            "failed",
+            Some(
+                "A reading was not in the expected format; try a plain transcription first.".into(),
+            ),
+            None,
+        );
+    };
+    let na = normalize_blocks(&ta.blocks, Level::Full);
+    let b_text =
+        crate::transcript::blocks_to_text(&normalize_blocks(&tb.blocks, Level::Full).blocks);
+    let (marked, stats) = crate::crosscheck::mark(&na.blocks, &b_text);
+    let meta = VersionMeta {
+        page_language: ta.page_language.clone(),
+        script_encoding_seen: Some(format!("{:?}", ta.script_encoding_seen).to_lowercase()),
+        notes: ta.notes.clone(),
+        parse_notes: a
+            .parse_notes
+            .iter()
+            .chain(&b.parse_notes)
+            .cloned()
+            .collect(),
+        ..Default::default()
+    };
+    let norm_meta = VersionMeta {
+        changes: na.changes,
+        warnings: na.warnings,
+        crosscheck: Some(serde_json::json!({
+            "provider_b": pid_b.as_str(),
+            "model_b": model_b,
+            "prep_b": opt(run, "prep_b", "same"),
+            "agreement": stats.agreement(),
+            "disagreements": stats.disagreements,
+            "other_text": b_text,
+        })),
+        ..meta.clone()
+    };
+    match db.insert_transcription(
+        run.page_id,
+        run.id,
+        (&ta.blocks, &meta),
+        (&marked, &norm_meta),
+    ) {
+        Ok(_) => finish(
+            "succeeded",
+            None,
+            Some(serde_json::json!([a.usage, b.usage])),
+        ),
+        Err(e) => finish(
+            "failed",
+            Some(format!("Could not save the result: {e}")),
+            None,
+        ),
+    }
+}
+
 fn process(
     db: &Db,
     storage: &Storage,
@@ -476,6 +623,18 @@ fn process(
         "analyze" => {
             req.schema = analyze::SCHEMA;
             return analyze_run(db, &*provider, &req, &run, cancel, finish);
+        }
+        "crosscheck" => {
+            return crosscheck_run(
+                db,
+                storage,
+                &*provider,
+                provider_for,
+                &req,
+                &run,
+                cancel,
+                finish,
+            );
         }
         _ => {}
     }
@@ -596,6 +755,15 @@ mod tests {
         answer: &'static str,
         delay_ms: u64,
     ) -> (Arc<Db>, Jobs, mpsc::Receiver<Event>, i64, tempfile::TempDir) {
+        setup_two(answer, answer, delay_ms)
+    }
+
+    /// Claude answers `a`, Codex answers `b`.
+    fn setup_two(
+        a: &'static str,
+        b: &'static str,
+        delay_ms: u64,
+    ) -> (Arc<Db>, Jobs, mpsc::Receiver<Event>, i64, tempfile::TempDir) {
         let dir = tempfile::tempdir().unwrap();
         let db = Arc::new(Db::open_in_memory().unwrap());
         let storage = Arc::new(Storage::new(dir.path()).unwrap());
@@ -613,9 +781,9 @@ mod tests {
         let emit: Emit = Arc::new(move |e| {
             let _ = tx.lock().unwrap().send(e);
         });
-        let pf: ProviderFor = Arc::new(move |_| {
+        let pf: ProviderFor = Arc::new(move |id| {
             Box::new(Scripted {
-                answer,
+                answer: if id == ProviderId::Codex { b } else { a },
                 delay: Duration::from_millis(delay_ms),
             })
         });
@@ -725,6 +893,29 @@ mod tests {
             prep: &PrepSettings::enhance(),
         })
         .unwrap()
+    }
+
+    #[test]
+    fn crosscheck_marks_disagreements_on_the_first_reading() {
+        const B: &str = r#"{"page_language":["my"],"script_encoding_seen":"unicode","blocks":[{"id":"b1","kind":"paragraph","text":"ရာသီဥတု စကား","region":null,"uncertain":[],"illegible":false},{"id":"b2","kind":"paragraph","text":"မြင့်တင်","region":null,"uncertain":[],"illegible":false}],"notes":""}"#;
+        const A2: &str = r#"{"page_language":["my"],"script_encoding_seen":"unicode","blocks":[{"id":"b1","kind":"paragraph","text":"ရာသီဥတု စကား","region":null,"uncertain":[],"illegible":false},{"id":"b2","kind":"paragraph","text":"မြှင့်တင်","region":null,"uncertain":[],"illegible":false}],"notes":""}"#;
+        let (db, jobs, rx, page, _d) = setup_two(A2, B, 0);
+        let run = stage_run(
+            &db,
+            page,
+            "crosscheck",
+            serde_json::json!({"provider_b": "codex", "model_b": "gpt-6-luna", "prep_b": "none"}),
+        );
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "succeeded");
+        let v = db.current_version(page).unwrap().unwrap();
+        assert_eq!(v.blocks[1].text, "မြှင့်တင်", "first reading's text is kept");
+        assert_eq!(v.blocks[1].uncertain.len(), 1);
+        assert_eq!(v.blocks[1].uncertain[0].alternatives, ["မြ"]);
+        let cc = v.meta.crosscheck.unwrap();
+        assert_eq!(cc["disagreements"], 1);
+        assert_eq!(cc["provider_b"], "codex");
+        assert!(cc["agreement"].as_f64().unwrap() > 0.8);
     }
 
     #[test]

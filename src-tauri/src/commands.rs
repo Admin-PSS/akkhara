@@ -383,6 +383,54 @@ pub async fn transcribe(
     Ok(runs)
 }
 
+/// Stage G: transcribe with a second provider (or the same one on the other
+/// preparation) and mark where the two readings disagree.
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+pub async fn crosscheck(
+    state: State<'_, AppState>,
+    page_ids: Vec<i64>,
+    provider_id: String,
+    model: Option<String>,
+    mode: String,
+    provider_b: String,
+    model_b: Option<String>,
+    prep_b: String,
+) -> Result<Vec<Run>> {
+    let id = parse_provider(&provider_id)?;
+    parse_provider(&provider_b)?;
+    if !providers::MODE_IDS.contains(&mode.as_str()) {
+        return Err(msg(format!("unknown mode {mode}")));
+    }
+    if !["same", "none", "enhance", "other"].contains(&prep_b.as_str()) {
+        return Err(msg(format!("unknown preparation {prep_b}")));
+    }
+    let db = state.db.clone();
+    let runs = blocking(move || {
+        let mut runs = Vec::new();
+        for pid in page_ids {
+            let page = db.page(pid)?;
+            runs.push(db.create_run(&NewRun {
+                page_id: pid,
+                stage: "crosscheck",
+                options: serde_json::json!({"provider_b": provider_b, "model_b": model_b, "prep_b": prep_b}),
+                provider: id.as_str(),
+                model: model.as_deref(),
+                effort: None,
+                mode: &mode,
+                prompt_version: providers::PROMPT_VERSION,
+                prep: &page.prep,
+            })?);
+        }
+        Ok(runs)
+    })
+    .await?;
+    for r in &runs {
+        state.jobs.enqueue(r.id);
+    }
+    Ok(runs)
+}
+
 #[tauri::command]
 pub async fn cancel_run(state: State<'_, AppState>, run_id: i64) -> Result<()> {
     state.jobs.cancel(run_id)
@@ -853,7 +901,7 @@ pub async fn from_zawgyi(text: String) -> Result<String> {
 
 // ---- settings
 
-const SETTING_KEYS: [&str; 14] = [
+const SETTING_KEYS: [&str; 15] = [
     "ui.lang",
     "ui.theme",
     "run.provider",
@@ -868,6 +916,7 @@ const SETTING_KEYS: [&str; 14] = [
     "translate.register",
     "translate.pali",
     "export.content",
+    "run.crosscheck",
 ];
 
 #[tauri::command]

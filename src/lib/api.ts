@@ -163,6 +163,14 @@ export interface VersionMeta {
 	parse_notes: string[];
 	changes: Change[];
 	warnings: Warning[];
+	crosscheck?: {
+		provider_b: ProviderId;
+		model_b: string | null;
+		prep_b: string;
+		agreement: number;
+		disagreements: number;
+		other_text: string;
+	} | null;
 }
 
 export interface Version {
@@ -357,6 +365,24 @@ export const api = {
 		mode: Mode,
 	) =>
 		invoke<Run[]>("transcribe", { pageIds, providerId, model, effort, mode }),
+	crosscheck: (
+		pageIds: number[],
+		providerId: ProviderId,
+		model: string | null,
+		mode: Mode,
+		providerB: ProviderId,
+		modelB: string | null,
+		prepB: "same" | "other",
+	) =>
+		invoke<Run[]>("crosscheck", {
+			pageIds,
+			providerId,
+			model,
+			mode,
+			providerB,
+			modelB,
+			prepB,
+		}),
 	cancelRun: (runId: number) => invoke<void>("cancel_run", { runId }),
 	retryRun: (runId: number) => invoke<Run>("retry_run", { runId }),
 	correct: (

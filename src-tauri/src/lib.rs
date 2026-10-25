@@ -1,6 +1,7 @@
 pub mod analyze;
 pub mod commands;
 pub mod correction;
+pub mod crosscheck;
 pub mod db;
 pub mod docx;
 pub mod error;
@@ -66,6 +67,7 @@ pub fn run() {
             commands::list_models,
             commands::set_provider_path,
             commands::transcribe,
+            commands::crosscheck,
             commands::cancel_run,
             commands::retry_run,
             commands::correct,

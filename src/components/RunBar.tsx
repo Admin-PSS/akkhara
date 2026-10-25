@@ -51,6 +51,11 @@ export function RunBar({
 	const [models, setModels] = useState<ModelInfo[]>([]);
 	const [scope, setScope] = useState<Scope>("page");
 	const [showJobs, setShowJobs] = useState(false);
+	// Second reading for a cross-check: "off", "other" (same model, other
+	// preparation) or "provider|model". Phase 4: Opus is the best partner,
+	// Codex mostly adds noise for Burmese (dev/phase-4-*.md).
+	const [check, setCheck] = useState(settings["run.crosscheck"] || "off");
+	const [codexDefault, setCodexDefault] = useState<string | null>(null);
 	const mode = (settings["run.mode"] as Mode) ?? "print";
 
 	useEffect(() => {
@@ -81,6 +86,22 @@ export function RunBar({
 		onChoice(provider ? { provider, model } : null);
 	}, [provider, model, onChoice]);
 
+	useEffect(() => {
+		if (!found.some((p) => p.id === "codex") || codexDefault !== null) return;
+		const cached = modelCache.get("codex");
+		const pick = (ms: ModelInfo[]) =>
+			setCodexDefault(ms.find((m) => m.default)?.id ?? ms[0]?.id ?? "");
+		if (cached) pick(cached);
+		else
+			api
+				.listModels("codex")
+				.then((ms) => {
+					modelCache.set("codex", ms);
+					pick(ms);
+				})
+				.catch(() => setCodexDefault(""));
+	}, [found, codexDefault]);
+
 	const targetIds =
 		scope === "all"
 			? pages.map((p) => p.id)
@@ -97,7 +118,30 @@ export function RunBar({
 	const transcribe = async () => {
 		if (!provider || !targetIds.length) return;
 		try {
-			await api.transcribe(targetIds, provider, model, null, mode);
+			if (check === "off") {
+				await api.transcribe(targetIds, provider, model, null, mode);
+			} else if (check === "other") {
+				await api.crosscheck(
+					targetIds,
+					provider,
+					model,
+					mode,
+					provider,
+					model,
+					"other",
+				);
+			} else {
+				const [pb, mb] = check.split("|") as [ProviderId, string];
+				await api.crosscheck(
+					targetIds,
+					provider,
+					model,
+					mode,
+					pb,
+					mb || null,
+					"same",
+				);
+			}
 			setShowJobs(true);
 		} catch (e) {
 			notify(errorText(e), true);
@@ -178,13 +222,40 @@ export function RunBar({
 					</option>
 					<option value="all">{t("run.scopeAll", { n: pages.length })}</option>
 				</select>
+				<label title={t("cc.hint")}>
+					{t("cc.label")}
+					<select
+						value={check}
+						onChange={(e) => {
+							setCheck(e.target.value);
+							setSetting("run.crosscheck", e.target.value);
+						}}
+					>
+						<option value="off">{t("cc.off")}</option>
+						<option value="other">{t("cc.other")}</option>
+						{found.some((p) => p.id === "claude") &&
+							(modelCache.get("claude") ?? models)
+								.filter((m) => provider !== "claude" || m.id !== model)
+								.filter((m) => m.id !== "fable")
+								.map((m) => (
+									<option key={m.id} value={`claude|${m.id}`}>
+										Claude {m.id}
+									</option>
+								))}
+						{found.some((p) => p.id === "codex") && provider !== "codex" && (
+							<option value={`codex|${codexDefault ?? ""}`}>
+								Codex ({t("cc.noisy")})
+							</option>
+						)}
+					</select>
+				</label>
 				<button
 					type="button"
 					className="primary"
 					disabled={!provider || !targetIds.length}
 					onClick={transcribe}
 				>
-					{t("run.transcribe")}
+					{check === "off" ? t("run.transcribe") : t("cc.run")}
 				</button>
 				{provider === "codex" && (
 					<span className="small" style={{ color: "var(--warn)" }}>

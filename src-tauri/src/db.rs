@@ -195,6 +195,8 @@ pub struct VersionMeta {
     pub parse_notes: Vec<String>,
     pub changes: Vec<Change>,
     pub warnings: Vec<Warning>,
+    /// Stage G: the second reading and how well it agreed.
+    pub crosscheck: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, Serialize)]
