@@ -1,0 +1,450 @@
+//! Typed Tauri commands: the frontend's only way to reach data and files.
+//! All work runs on blocking threads so the UI never stalls.
+
+use base64::Engine;
+use serde::Serialize;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use tauri::ipc::Response;
+use tauri::State;
+
+use crate::db::{Db, NewRun, Page, ProjectSummary, Run, Version};
+use crate::error::{msg, AppError, Result};
+use crate::jobs::Jobs;
+use crate::prep::PrepSettings;
+use crate::providers::{
+    self, claude::Claude, codex::Codex, ModelInfo, OcrProvider, ProviderId, ProviderStatus,
+};
+use crate::service::{self, BlockEdit};
+use crate::storage::Storage;
+
+pub struct AppState {
+    pub db: Arc<Db>,
+    pub storage: Arc<Storage>,
+    pub jobs: Jobs,
+}
+
+pub fn provider(db: &Db, id: ProviderId) -> Box<dyn OcrProvider> {
+    let override_path = db
+        .get_setting(&format!("provider_path.{}", id.as_str()))
+        .ok()
+        .flatten();
+    match id {
+        ProviderId::Claude => Box::new(Claude { override_path }),
+        ProviderId::Codex => Box::new(Codex { override_path }),
+    }
+}
+
+async fn blocking<T: Send + 'static>(f: impl FnOnce() -> Result<T> + Send + 'static) -> Result<T> {
+    tauri::async_runtime::spawn_blocking(f)
+        .await
+        .map_err(|e| msg(format!("task failed: {e}")))?
+}
+
+fn parse_provider(s: &str) -> Result<ProviderId> {
+    ProviderId::parse(s).ok_or_else(|| msg(format!("unknown provider {s}")))
+}
+
+#[derive(Serialize)]
+pub struct AppInfo {
+    version: String,
+    data_dir: String,
+    prompt_version: String,
+}
+
+#[tauri::command]
+pub async fn app_info(state: State<'_, AppState>) -> Result<AppInfo> {
+    Ok(AppInfo {
+        version: env!("CARGO_PKG_VERSION").into(),
+        data_dir: state.storage.root().display().to_string(),
+        prompt_version: providers::PROMPT_VERSION.into(),
+    })
+}
+
+// ---- projects
+
+#[tauri::command]
+pub async fn list_projects(state: State<'_, AppState>) -> Result<Vec<ProjectSummary>> {
+    let db = state.db.clone();
+    blocking(move || db.list_projects()).await
+}
+
+#[tauri::command]
+pub async fn create_project(state: State<'_, AppState>, name: String) -> Result<i64> {
+    if name.trim().is_empty() {
+        return Err(msg("Name is empty."));
+    }
+    let db = state.db.clone();
+    blocking(move || db.create_project(&name)).await
+}
+
+#[tauri::command]
+pub async fn rename_project(state: State<'_, AppState>, id: i64, name: String) -> Result<()> {
+    if name.trim().is_empty() {
+        return Err(msg("Name is empty."));
+    }
+    let db = state.db.clone();
+    blocking(move || db.rename_project(id, &name)).await
+}
+
+/// Deletes the project and the app's copies of its images. Original files
+/// elsewhere on disk are never touched.
+#[tauri::command]
+pub async fn delete_project(state: State<'_, AppState>, id: i64) -> Result<()> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        db.delete_project(id)?;
+        st.collect_garbage(&db.referenced_images()?)?;
+        Ok(())
+    })
+    .await
+}
+
+// ---- pages
+
+#[tauri::command]
+pub async fn list_pages(state: State<'_, AppState>, project_id: i64) -> Result<Vec<Page>> {
+    let db = state.db.clone();
+    blocking(move || db.list_pages(project_id)).await
+}
+
+#[derive(Serialize)]
+pub struct ImportReport {
+    added: Vec<i64>,
+    errors: Vec<ImportError>,
+}
+
+#[derive(Serialize)]
+pub struct ImportError {
+    name: String,
+    error: String,
+}
+
+fn default_prep(db: &Db) -> PrepSettings {
+    match db.get_setting("run.prep").ok().flatten().as_deref() {
+        Some("none") => PrepSettings::none(),
+        _ => PrepSettings::enhance(),
+    }
+}
+
+#[tauri::command]
+pub async fn import_files(
+    state: State<'_, AppState>,
+    project_id: i64,
+    paths: Vec<String>,
+) -> Result<ImportReport> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        let prep = default_prep(&db);
+        let mut report = ImportReport {
+            added: vec![],
+            errors: vec![],
+        };
+        for p in paths {
+            let path = PathBuf::from(&p);
+            let name = path
+                .file_name()
+                .map(|n| n.to_string_lossy().to_string())
+                .unwrap_or_else(|| p.clone());
+            match st
+                .import_file(&path)
+                .and_then(|img| db.add_page(project_id, &img, Some(&p), &name, &prep))
+            {
+                Ok(id) => report.added.push(id),
+                Err(e) => report.errors.push(ImportError {
+                    name,
+                    error: e.to_string(),
+                }),
+            }
+        }
+        Ok(report)
+    })
+    .await
+}
+
+/// Pasted image (clipboard), sent as base64.
+#[tauri::command]
+pub async fn import_image_data(
+    state: State<'_, AppState>,
+    project_id: i64,
+    name: String,
+    data_base64: String,
+) -> Result<i64> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(data_base64.as_bytes())
+            .map_err(|_| msg("Pasted data is not an image."))?;
+        let img = st.import_bytes(&bytes)?;
+        db.add_page(project_id, &img, None, &name, &default_prep(&db))
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn delete_page(state: State<'_, AppState>, page_id: i64) -> Result<()> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        db.delete_page(page_id)?;
+        st.collect_garbage(&db.referenced_images()?)?;
+        Ok(())
+    })
+    .await
+}
+
+/// Image bytes for display: "original", "prepared" or "thumb".
+#[tauri::command]
+pub async fn page_image(
+    state: State<'_, AppState>,
+    page_id: i64,
+    kind: String,
+) -> Result<Response> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        let page = db.page(page_id)?;
+        let path = match kind.as_str() {
+            "original" => st.prepared(&page.image_file, &PrepSettings::none())?,
+            "prepared" => st.prepared(&page.image_file, &page.prep)?,
+            "thumb" => st.thumbnail(&page.image_file, 240)?,
+            _ => return Err(msg("bad image kind")),
+        };
+        Ok(Response::new(std::fs::read(path)?))
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn set_prep(
+    state: State<'_, AppState>,
+    page_ids: Vec<i64>,
+    prep: PrepSettings,
+) -> Result<()> {
+    if ![0, 90, 180, 270].contains(&prep.rotate) {
+        return Err(msg("Rotation must be 0, 90, 180 or 270."));
+    }
+    let db = state.db.clone();
+    blocking(move || {
+        page_ids
+            .iter()
+            .try_for_each(|id| db.set_page_prep(*id, &prep))
+    })
+    .await
+}
+
+// ---- providers
+
+#[tauri::command]
+pub async fn provider_status(state: State<'_, AppState>) -> Result<Vec<ProviderStatus>> {
+    let db = state.db.clone();
+    blocking(move || {
+        Ok([ProviderId::Claude, ProviderId::Codex]
+            .iter()
+            .map(|id| provider(&db, *id).check())
+            .collect())
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn list_models(
+    state: State<'_, AppState>,
+    provider_id: String,
+) -> Result<Vec<ModelInfo>> {
+    let db = state.db.clone();
+    let id = parse_provider(&provider_id)?;
+    blocking(move || Ok(provider(&db, id).list_models())).await
+}
+
+#[tauri::command]
+pub async fn set_provider_path(
+    state: State<'_, AppState>,
+    provider_id: String,
+    path: Option<String>,
+) -> Result<()> {
+    let id = parse_provider(&provider_id)?;
+    if let Some(p) = &path {
+        if !Path::new(p).is_file() {
+            return Err(msg("That file does not exist."));
+        }
+    }
+    let db = state.db.clone();
+    blocking(move || {
+        db.set_setting(
+            &format!("provider_path.{}", id.as_str()),
+            path.as_deref().unwrap_or(""),
+        )
+    })
+    .await
+}
+
+// ---- runs
+
+#[tauri::command]
+pub async fn transcribe(
+    state: State<'_, AppState>,
+    page_ids: Vec<i64>,
+    provider_id: String,
+    model: Option<String>,
+    effort: Option<String>,
+    mode: String,
+) -> Result<Vec<Run>> {
+    let id = parse_provider(&provider_id)?;
+    if !providers::MODE_IDS.contains(&mode.as_str()) {
+        return Err(msg(format!("unknown mode {mode}")));
+    }
+    let db = state.db.clone();
+    let runs = blocking(move || {
+        let mut runs = Vec::new();
+        for pid in page_ids {
+            let page = db.page(pid)?;
+            runs.push(db.create_run(&NewRun {
+                page_id: pid,
+                provider: id.as_str(),
+                model: model.as_deref(),
+                effort: effort.as_deref(),
+                mode: &mode,
+                prompt_version: providers::PROMPT_VERSION,
+                prep: &page.prep,
+            })?);
+        }
+        Ok(runs)
+    })
+    .await?;
+    for r in &runs {
+        state.jobs.enqueue(r.id);
+    }
+    Ok(runs)
+}
+
+#[tauri::command]
+pub async fn cancel_run(state: State<'_, AppState>, run_id: i64) -> Result<()> {
+    state.jobs.cancel(run_id)
+}
+
+/// Run again with the same settings (and the page's current preparation).
+#[tauri::command]
+pub async fn retry_run(state: State<'_, AppState>, run_id: i64) -> Result<Run> {
+    let db = state.db.clone();
+    let run = blocking(move || {
+        let old = db.run(run_id)?;
+        let page = db.page(old.page_id)?;
+        db.create_run(&NewRun {
+            page_id: old.page_id,
+            provider: &old.provider,
+            model: old.model.as_deref(),
+            effort: old.effort.as_deref(),
+            mode: &old.mode,
+            prompt_version: providers::PROMPT_VERSION,
+            prep: &page.prep,
+        })
+    })
+    .await?;
+    state.jobs.enqueue(run.id);
+    Ok(run)
+}
+
+#[tauri::command]
+pub async fn recent_runs(state: State<'_, AppState>) -> Result<Vec<Run>> {
+    let db = state.db.clone();
+    blocking(move || db.recent_runs()).await
+}
+
+// ---- versions and text
+
+#[tauri::command]
+pub async fn current_version(state: State<'_, AppState>, page_id: i64) -> Result<Option<Version>> {
+    let db = state.db.clone();
+    blocking(move || db.current_version(page_id)).await
+}
+
+#[tauri::command]
+pub async fn list_versions(state: State<'_, AppState>, page_id: i64) -> Result<Vec<Version>> {
+    let db = state.db.clone();
+    blocking(move || db.list_versions(page_id)).await
+}
+
+#[tauri::command]
+pub async fn set_current_version(state: State<'_, AppState>, version_id: i64) -> Result<()> {
+    let db = state.db.clone();
+    blocking(move || db.set_current_version(version_id)).await
+}
+
+#[tauri::command]
+pub async fn save_edit(
+    state: State<'_, AppState>,
+    page_id: i64,
+    base_version_id: i64,
+    edits: Vec<BlockEdit>,
+) -> Result<Version> {
+    let db = state.db.clone();
+    blocking(move || service::save_edit(&db, page_id, base_version_id, &edits)).await
+}
+
+#[tauri::command]
+pub async fn page_text(state: State<'_, AppState>, page_id: i64) -> Result<String> {
+    let db = state.db.clone();
+    blocking(move || service::page_text(&db, page_id)).await
+}
+
+#[tauri::command]
+pub async fn project_text(
+    state: State<'_, AppState>,
+    project_id: i64,
+    page_breaks: bool,
+) -> Result<String> {
+    let db = state.db.clone();
+    blocking(move || service::project_text(&db, project_id, page_breaks)).await
+}
+
+#[tauri::command]
+pub async fn export_txt(
+    state: State<'_, AppState>,
+    project_id: i64,
+    path: String,
+    page_breaks: bool,
+) -> Result<()> {
+    let db = state.db.clone();
+    blocking(move || service::export_txt(&db, project_id, Path::new(&path), page_breaks)).await
+}
+
+// ---- settings
+
+const SETTING_KEYS: [&str; 7] = [
+    "ui.lang",
+    "ui.theme",
+    "run.provider",
+    "run.model",
+    "run.mode",
+    "run.effort",
+    "run.prep",
+];
+
+#[tauri::command]
+pub async fn get_settings(
+    state: State<'_, AppState>,
+) -> Result<std::collections::HashMap<String, String>> {
+    let db = state.db.clone();
+    blocking(move || {
+        let mut m = std::collections::HashMap::new();
+        for k in SETTING_KEYS
+            .iter()
+            .copied()
+            .chain(["provider_path.claude", "provider_path.codex"])
+        {
+            if let Some(v) = db.get_setting(k)? {
+                m.insert(k.to_string(), v);
+            }
+        }
+        Ok(m)
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn set_setting(state: State<'_, AppState>, key: String, value: String) -> Result<()> {
+    if !SETTING_KEYS.contains(&key.as_str()) {
+        return Err(AppError::Msg(format!("unknown setting {key}")));
+    }
+    let db = state.db.clone();
+    blocking(move || db.set_setting(&key, &value)).await
+}

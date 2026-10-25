@@ -1,0 +1,31 @@
+[package]
+name = "akkhara"
+version = "0.1.0"
+description = "Akkhara — Burmese OCR Studio"
+edition = "2021"
+
+[lib]
+name = "akkhara_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+base64 = "0.22"
+chrono = "0.4"
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "tiff", "gif", "bmp"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = "2"
+tauri-plugin-dialog = "2"
+tempfile = "3"
+thiserror = "2"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+
+[dev-dependencies]
+tempfile = "3"

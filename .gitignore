@@ -2,3 +2,6 @@ node_modules/
 spike/results/*/raw/
 spike/testset/pages/*.html
 *.log
+dist/
+src-tauri/target/
+src-tauri/gen/

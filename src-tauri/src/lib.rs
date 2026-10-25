@@ -1,0 +1,70 @@
+pub mod commands;
+pub mod db;
+pub mod error;
+pub mod grapheme;
+pub mod jobs;
+pub mod normalize;
+pub mod prep;
+pub mod providers;
+pub mod service;
+pub mod storage;
+pub mod transcript;
+
+use std::sync::Arc;
+use tauri::{Emitter, Manager};
+
+use commands::AppState;
+
+pub const EVENT: &str = "akkhara:event";
+
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .setup(|app| {
+            let dir = app.path().app_data_dir()?;
+            std::fs::create_dir_all(&dir)?;
+            let db = Arc::new(db::Db::open(&dir.join("library.db"))?);
+            db.fail_interrupted_runs()?;
+            let storage = Arc::new(storage::Storage::new(dir.join("storage"))?);
+            let handle = app.handle().clone();
+            let emit: jobs::Emit = Arc::new(move |e| {
+                let _ = handle.emit(EVENT, e);
+            });
+            let pdb = db.clone();
+            let provider_for: jobs::ProviderFor = Arc::new(move |id| commands::provider(&pdb, id));
+            let jobs = jobs::Jobs::start(db.clone(), storage.clone(), provider_for, emit);
+            app.manage(AppState { db, storage, jobs });
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            commands::app_info,
+            commands::list_projects,
+            commands::create_project,
+            commands::rename_project,
+            commands::delete_project,
+            commands::list_pages,
+            commands::import_files,
+            commands::import_image_data,
+            commands::delete_page,
+            commands::page_image,
+            commands::set_prep,
+            commands::provider_status,
+            commands::list_models,
+            commands::set_provider_path,
+            commands::transcribe,
+            commands::cancel_run,
+            commands::retry_run,
+            commands::recent_runs,
+            commands::current_version,
+            commands::list_versions,
+            commands::set_current_version,
+            commands::save_edit,
+            commands::page_text,
+            commands::project_text,
+            commands::export_txt,
+            commands::get_settings,
+            commands::set_setting,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running Akkhara");
+}

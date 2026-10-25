@@ -1,0 +1,822 @@
+//! SQLite repository. The only place that issues SQL.
+
+use rusqlite::{params, Connection, OptionalExtension, Row};
+use serde::{Deserialize, Serialize};
+use std::path::Path;
+use std::sync::{Mutex, MutexGuard};
+
+use crate::error::{AppError, Result};
+use crate::normalize::{Change, Warning};
+use crate::prep::PrepSettings;
+use crate::storage::StoredImage;
+use crate::transcript::Block;
+
+const SCHEMA_VERSION: i64 = 1;
+
+const MIGRATION_1: &str = r#"
+CREATE TABLE projects (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    source_kind TEXT NOT NULL DEFAULT 'images',
+    settings_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE pages (
+    id INTEGER PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    ordinal INTEGER NOT NULL,
+    source_path TEXT,
+    source_name TEXT NOT NULL,
+    image_hash TEXT NOT NULL,
+    image_file TEXT NOT NULL,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    prepared_image_path TEXT,
+    prep_settings_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX pages_project ON pages(project_id, ordinal);
+CREATE TABLE runs (
+    id INTEGER PRIMARY KEY,
+    page_id INTEGER NOT NULL REFERENCES pages(id) ON DELETE CASCADE,
+    stage TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    model TEXT,
+    effort TEXT,
+    mode TEXT NOT NULL,
+    prompt_version TEXT NOT NULL,
+    prep_settings_json TEXT NOT NULL,
+    status TEXT NOT NULL,
+    queued_at TEXT NOT NULL,
+    started_at TEXT,
+    finished_at TEXT,
+    error TEXT,
+    usage_json TEXT
+);
+CREATE INDEX runs_page ON runs(page_id);
+CREATE INDEX runs_status ON runs(status);
+CREATE TABLE versions (
+    id INTEGER PRIMARY KEY,
+    page_id INTEGER NOT NULL REFERENCES pages(id) ON DELETE CASCADE,
+    stage TEXT NOT NULL,
+    run_id INTEGER REFERENCES runs(id) ON DELETE SET NULL,
+    blocks_json TEXT NOT NULL,
+    meta_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL,
+    is_current INTEGER NOT NULL DEFAULT 0,
+    parent_version_id INTEGER REFERENCES versions(id) ON DELETE SET NULL
+);
+CREATE INDEX versions_page ON versions(page_id);
+CREATE UNIQUE INDEX versions_one_current ON versions(page_id) WHERE is_current = 1;
+CREATE TABLE edits (
+    id INTEGER PRIMARY KEY,
+    version_id INTEGER NOT NULL REFERENCES versions(id) ON DELETE CASCADE,
+    block_id TEXT NOT NULL,
+    before TEXT NOT NULL,
+    after TEXT NOT NULL,
+    accepted INTEGER,
+    source TEXT NOT NULL
+);
+CREATE TABLE glossary (
+    id INTEGER PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    term TEXT NOT NULL,
+    translation TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE app_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+"#;
+
+pub fn now() -> String {
+    chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ProjectSummary {
+    pub id: i64,
+    pub name: String,
+    pub created_at: String,
+    pub page_count: i64,
+    pub transcribed_count: i64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Page {
+    pub id: i64,
+    pub project_id: i64,
+    pub ordinal: i64,
+    pub source_name: String,
+    pub image_file: String,
+    pub width: i64,
+    pub height: i64,
+    pub prep: PrepSettings,
+    /// none | queued | running | done | failed | needs_review
+    pub status: String,
+    /// The current version is (or descends from) a user edit.
+    pub edited: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Run {
+    pub id: i64,
+    pub page_id: i64,
+    pub stage: String,
+    pub provider: String,
+    pub model: Option<String>,
+    pub effort: Option<String>,
+    pub mode: String,
+    pub prompt_version: String,
+    pub prep: PrepSettings,
+    pub status: String,
+    pub queued_at: String,
+    pub started_at: Option<String>,
+    pub finished_at: Option<String>,
+    pub error: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct VersionMeta {
+    pub page_language: Vec<String>,
+    pub script_encoding_seen: Option<String>,
+    pub notes: String,
+    pub needs_review: bool,
+    /// Raw provider text kept when it could not be parsed.
+    pub raw_text: Option<String>,
+    pub parse_notes: Vec<String>,
+    pub changes: Vec<Change>,
+    pub warnings: Vec<Warning>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Version {
+    pub id: i64,
+    pub page_id: i64,
+    pub stage: String,
+    pub run_id: Option<i64>,
+    pub blocks: Vec<Block>,
+    pub meta: VersionMeta,
+    pub created_at: String,
+    pub is_current: bool,
+    pub parent_version_id: Option<i64>,
+}
+
+pub struct NewRun<'a> {
+    pub page_id: i64,
+    pub provider: &'a str,
+    pub model: Option<&'a str>,
+    pub effort: Option<&'a str>,
+    pub mode: &'a str,
+    pub prompt_version: &'a str,
+    pub prep: &'a PrepSettings,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Current {
+    No,
+    IfNotEdited,
+    Always,
+}
+
+#[derive(Clone, Copy)]
+pub struct NewVersion<'a> {
+    pub page_id: i64,
+    pub stage: &'a str,
+    pub run_id: Option<i64>,
+    pub blocks: &'a [Block],
+    pub meta: &'a VersionMeta,
+    pub parent: Option<i64>,
+    pub current: Current,
+}
+
+pub struct Db {
+    conn: Mutex<Connection>,
+}
+
+fn json<T: Serialize>(v: &T) -> Result<String> {
+    Ok(serde_json::to_string(v)?)
+}
+
+fn run_from_row(r: &Row) -> rusqlite::Result<Run> {
+    let prep: String = r.get("prep_settings_json")?;
+    Ok(Run {
+        id: r.get("id")?,
+        page_id: r.get("page_id")?,
+        stage: r.get("stage")?,
+        provider: r.get("provider")?,
+        model: r.get("model")?,
+        effort: r.get("effort")?,
+        mode: r.get("mode")?,
+        prompt_version: r.get("prompt_version")?,
+        prep: serde_json::from_str(&prep).unwrap_or_default(),
+        status: r.get("status")?,
+        queued_at: r.get("queued_at")?,
+        started_at: r.get("started_at")?,
+        finished_at: r.get("finished_at")?,
+        error: r.get("error")?,
+    })
+}
+
+fn version_from_row(r: &Row) -> rusqlite::Result<Version> {
+    let blocks: String = r.get("blocks_json")?;
+    let meta: String = r.get("meta_json")?;
+    Ok(Version {
+        id: r.get("id")?,
+        page_id: r.get("page_id")?,
+        stage: r.get("stage")?,
+        run_id: r.get("run_id")?,
+        blocks: serde_json::from_str(&blocks).unwrap_or_default(),
+        meta: serde_json::from_str(&meta).unwrap_or_default(),
+        created_at: r.get("created_at")?,
+        is_current: r.get::<_, i64>("is_current")? != 0,
+        parent_version_id: r.get("parent_version_id")?,
+    })
+}
+
+const PAGE_SELECT: &str = r#"
+SELECT p.id, p.project_id, p.ordinal, p.source_name, p.image_file, p.width, p.height, p.prep_settings_json,
+  (SELECT r.status FROM runs r WHERE r.page_id = p.id ORDER BY r.id DESC LIMIT 1) AS last_run,
+  (SELECT v.meta_json FROM versions v WHERE v.page_id = p.id AND v.is_current = 1) AS cur_meta,
+  EXISTS (SELECT 1 FROM versions v WHERE v.page_id = p.id AND v.is_current = 1) AS has_version,
+  EXISTS (WITH RECURSIVE chain(id, parent, stage) AS (
+      SELECT id, parent_version_id, stage FROM versions WHERE page_id = p.id AND is_current = 1
+      UNION ALL SELECT v.id, v.parent_version_id, v.stage FROM versions v JOIN chain c ON v.id = c.parent)
+    SELECT 1 FROM chain WHERE stage = 'edit') AS edited
+FROM pages p
+"#;
+
+fn page_from_row(r: &Row) -> rusqlite::Result<Page> {
+    let prep: String = r.get("prep_settings_json")?;
+    let last_run: Option<String> = r.get("last_run")?;
+    let has_version: bool = r.get("has_version")?;
+    let needs_review = r
+        .get::<_, Option<String>>("cur_meta")?
+        .and_then(|m| serde_json::from_str::<VersionMeta>(&m).ok())
+        .is_some_and(|m| m.needs_review);
+    let status = match last_run.as_deref() {
+        Some("queued") => "queued",
+        Some("running") => "running",
+        _ if needs_review => "needs_review",
+        _ if has_version => "done",
+        Some("failed") => "failed",
+        _ => "none",
+    };
+    Ok(Page {
+        id: r.get("id")?,
+        project_id: r.get("project_id")?,
+        ordinal: r.get("ordinal")?,
+        source_name: r.get("source_name")?,
+        image_file: r.get("image_file")?,
+        width: r.get("width")?,
+        height: r.get("height")?,
+        prep: serde_json::from_str(&prep).unwrap_or_default(),
+        status: status.into(),
+        edited: r.get("edited")?,
+    })
+}
+
+impl Db {
+    pub fn open(path: &Path) -> Result<Self> {
+        Self::init(Connection::open(path)?)
+    }
+
+    pub fn open_in_memory() -> Result<Self> {
+        Self::init(Connection::open_in_memory()?)
+    }
+
+    fn init(conn: Connection) -> Result<Self> {
+        conn.execute_batch(
+            "PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;",
+        )?;
+        conn.execute_batch("CREATE TABLE IF NOT EXISTS schema_meta (version INTEGER NOT NULL);")?;
+        let v: Option<i64> = conn
+            .query_row("SELECT version FROM schema_meta", [], |r| r.get(0))
+            .optional()?;
+        match v {
+            None => {
+                conn.execute_batch(&format!(
+                    "BEGIN; {MIGRATION_1} INSERT INTO schema_meta (version) VALUES ({SCHEMA_VERSION}); COMMIT;"
+                ))?;
+            }
+            Some(v) if v > SCHEMA_VERSION => {
+                return Err(AppError::Msg(format!(
+                    "This library was created by a newer version of Akkhara (schema {v}). Please update the app."
+                )));
+            }
+            Some(_) => {}
+        }
+        Ok(Db {
+            conn: Mutex::new(conn),
+        })
+    }
+
+    fn c(&self) -> MutexGuard<'_, Connection> {
+        self.conn.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    // ---- projects
+
+    pub fn create_project(&self, name: &str) -> Result<i64> {
+        let c = self.c();
+        c.execute(
+            "INSERT INTO projects (name, created_at) VALUES (?1, ?2)",
+            params![name.trim(), now()],
+        )?;
+        Ok(c.last_insert_rowid())
+    }
+
+    pub fn list_projects(&self) -> Result<Vec<ProjectSummary>> {
+        let c = self.c();
+        let mut st = c.prepare(
+            "SELECT p.id, p.name, p.created_at,
+               (SELECT COUNT(*) FROM pages g WHERE g.project_id = p.id),
+               (SELECT COUNT(DISTINCT v.page_id) FROM versions v JOIN pages g ON g.id = v.page_id WHERE g.project_id = p.id)
+             FROM projects p ORDER BY p.id DESC",
+        )?;
+        let rows = st.query_map([], |r| {
+            Ok(ProjectSummary {
+                id: r.get(0)?,
+                name: r.get(1)?,
+                created_at: r.get(2)?,
+                page_count: r.get(3)?,
+                transcribed_count: r.get(4)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn rename_project(&self, id: i64, name: &str) -> Result<()> {
+        self.c().execute(
+            "UPDATE projects SET name = ?1 WHERE id = ?2",
+            params![name.trim(), id],
+        )?;
+        Ok(())
+    }
+
+    pub fn delete_project(&self, id: i64) -> Result<()> {
+        self.c()
+            .execute("DELETE FROM projects WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    pub fn project_name(&self, id: i64) -> Result<String> {
+        self.c()
+            .query_row("SELECT name FROM projects WHERE id = ?1", [id], |r| {
+                r.get(0)
+            })
+            .optional()?
+            .ok_or_else(|| AppError::NotFound(format!("project {id}")))
+    }
+
+    // ---- pages
+
+    pub fn add_page(
+        &self,
+        project_id: i64,
+        img: &StoredImage,
+        source_path: Option<&str>,
+        source_name: &str,
+        prep: &PrepSettings,
+    ) -> Result<i64> {
+        let c = self.c();
+        let ordinal: i64 = c.query_row(
+            "SELECT COALESCE(MAX(ordinal), 0) + 1 FROM pages WHERE project_id = ?1",
+            [project_id],
+            |r| r.get(0),
+        )?;
+        c.execute(
+            "INSERT INTO pages (project_id, ordinal, source_path, source_name, image_hash, image_file, width, height, prep_settings_json, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+            params![project_id, ordinal, source_path, source_name, img.hash, img.file, img.width, img.height, json(prep)?, now()],
+        )?;
+        Ok(c.last_insert_rowid())
+    }
+
+    pub fn list_pages(&self, project_id: i64) -> Result<Vec<Page>> {
+        let c = self.c();
+        let mut st = c.prepare(&format!(
+            "{PAGE_SELECT} WHERE p.project_id = ?1 ORDER BY p.ordinal"
+        ))?;
+        let rows = st.query_map([project_id], page_from_row)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn page(&self, id: i64) -> Result<Page> {
+        self.c()
+            .query_row(
+                &format!("{PAGE_SELECT} WHERE p.id = ?1"),
+                [id],
+                page_from_row,
+            )
+            .optional()?
+            .ok_or_else(|| AppError::NotFound(format!("page {id}")))
+    }
+
+    pub fn set_page_prep(&self, id: i64, prep: &PrepSettings) -> Result<()> {
+        self.c().execute(
+            "UPDATE pages SET prep_settings_json = ?1 WHERE id = ?2",
+            params![json(prep)?, id],
+        )?;
+        Ok(())
+    }
+
+    pub fn delete_page(&self, id: i64) -> Result<()> {
+        self.c().execute("DELETE FROM pages WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    pub fn source_paths(&self) -> Result<Vec<String>> {
+        let c = self.c();
+        let mut st =
+            c.prepare("SELECT DISTINCT source_path FROM pages WHERE source_path IS NOT NULL")?;
+        let rows = st.query_map([], |r| r.get::<_, String>(0))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn referenced_images(&self) -> Result<std::collections::HashSet<String>> {
+        let c = self.c();
+        let mut st = c.prepare("SELECT DISTINCT image_file FROM pages")?;
+        let rows = st.query_map([], |r| r.get::<_, String>(0))?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    // ---- runs
+
+    pub fn create_run(&self, n: &NewRun) -> Result<Run> {
+        let id = {
+            let c = self.c();
+            c.execute(
+                "INSERT INTO runs (page_id, stage, provider, model, effort, mode, prompt_version, prep_settings_json, status, queued_at)
+                 VALUES (?1, 'transcribe', ?2, ?3, ?4, ?5, ?6, ?7, 'queued', ?8)",
+                params![n.page_id, n.provider, n.model, n.effort, n.mode, n.prompt_version, json(n.prep)?, now()],
+            )?;
+            c.last_insert_rowid()
+        };
+        self.run(id)
+    }
+
+    pub fn run(&self, id: i64) -> Result<Run> {
+        self.c()
+            .query_row("SELECT * FROM runs WHERE id = ?1", [id], run_from_row)
+            .optional()?
+            .ok_or_else(|| AppError::NotFound(format!("run {id}")))
+    }
+
+    pub fn mark_run_started(&self, id: i64) -> Result<Run> {
+        self.c().execute("UPDATE runs SET status = 'running', started_at = ?1 WHERE id = ?2 AND status = 'queued'", params![now(), id])?;
+        self.run(id)
+    }
+
+    pub fn finish_run(
+        &self,
+        id: i64,
+        status: &str,
+        error: Option<&str>,
+        usage: Option<&serde_json::Value>,
+    ) -> Result<Run> {
+        let usage = usage.map(json).transpose()?;
+        self.c().execute(
+            "UPDATE runs SET status = ?1, error = ?2, usage_json = ?3, finished_at = ?4 WHERE id = ?5",
+            params![status, error, usage, now(), id],
+        )?;
+        self.run(id)
+    }
+
+    /// Runs shown in the job list: everything active plus the latest 50.
+    pub fn recent_runs(&self) -> Result<Vec<Run>> {
+        let c = self.c();
+        let mut st = c.prepare(
+            "SELECT * FROM runs WHERE status IN ('queued','running')
+             UNION SELECT * FROM (SELECT * FROM runs ORDER BY id DESC LIMIT 50)
+             ORDER BY id DESC",
+        )?;
+        let rows = st.query_map([], run_from_row)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// After a crash or quit, nothing is still running.
+    pub fn fail_interrupted_runs(&self) -> Result<usize> {
+        Ok(self.c().execute(
+            "UPDATE runs SET status = 'failed', error = 'Interrupted: the app was closed during this run.', finished_at = ?1
+             WHERE status IN ('queued','running')",
+            [now()],
+        )?)
+    }
+
+    // ---- versions
+
+    /// Insert a version and, per `v.current`, make it the page's current one.
+    /// `IfNotEdited` is for AI output: it never replaces the user's text.
+    pub fn insert_version(&self, v: &NewVersion) -> Result<Version> {
+        let NewVersion {
+            page_id,
+            stage,
+            run_id,
+            blocks,
+            meta,
+            parent,
+            current,
+        } = *v;
+        let edited = self.page(page_id)?.edited;
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        tx.execute(
+            "INSERT INTO versions (page_id, stage, run_id, blocks_json, meta_json, created_at, parent_version_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            params![page_id, stage, run_id, json(&blocks)?, json(meta)?, now(), parent],
+        )?;
+        let id = tx.last_insert_rowid();
+        if current == Current::Always || (current == Current::IfNotEdited && !edited) {
+            tx.execute(
+                "UPDATE versions SET is_current = 0 WHERE page_id = ?1 AND is_current = 1",
+                [page_id],
+            )?;
+            tx.execute("UPDATE versions SET is_current = 1 WHERE id = ?1", [id])?;
+        }
+        tx.commit()?;
+        drop(c);
+        self.version(id)
+    }
+
+    /// Store a finished transcription: the raw provider output and its
+    /// normalized child, in one transaction. The normalized version becomes
+    /// current unless the user has edited this page.
+    pub fn insert_transcription(
+        &self,
+        page_id: i64,
+        run_id: i64,
+        raw: (&[Block], &VersionMeta),
+        normalized: (&[Block], &VersionMeta),
+    ) -> Result<Version> {
+        let edited = self.page(page_id)?.edited;
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        let ins = "INSERT INTO versions (page_id, stage, run_id, blocks_json, meta_json, created_at, parent_version_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)";
+        tx.execute(
+            ins,
+            params![
+                page_id,
+                "transcribe",
+                run_id,
+                json(&raw.0)?,
+                json(raw.1)?,
+                now(),
+                None::<i64>
+            ],
+        )?;
+        let raw_id = tx.last_insert_rowid();
+        tx.execute(
+            ins,
+            params![
+                page_id,
+                "normalize",
+                run_id,
+                json(&normalized.0)?,
+                json(normalized.1)?,
+                now(),
+                raw_id
+            ],
+        )?;
+        let id = tx.last_insert_rowid();
+        if !edited {
+            tx.execute(
+                "UPDATE versions SET is_current = 0 WHERE page_id = ?1 AND is_current = 1",
+                [page_id],
+            )?;
+            tx.execute("UPDATE versions SET is_current = 1 WHERE id = ?1", [id])?;
+        }
+        tx.commit()?;
+        drop(c);
+        self.version(id)
+    }
+
+    pub fn version(&self, id: i64) -> Result<Version> {
+        self.c()
+            .query_row(
+                "SELECT * FROM versions WHERE id = ?1",
+                [id],
+                version_from_row,
+            )
+            .optional()?
+            .ok_or_else(|| AppError::NotFound(format!("version {id}")))
+    }
+
+    pub fn current_version(&self, page_id: i64) -> Result<Option<Version>> {
+        Ok(self
+            .c()
+            .query_row(
+                "SELECT * FROM versions WHERE page_id = ?1 AND is_current = 1",
+                [page_id],
+                version_from_row,
+            )
+            .optional()?)
+    }
+
+    pub fn list_versions(&self, page_id: i64) -> Result<Vec<Version>> {
+        let c = self.c();
+        let mut st = c.prepare("SELECT * FROM versions WHERE page_id = ?1 ORDER BY id DESC")?;
+        let rows = st.query_map([page_id], version_from_row)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The user explicitly picks a version to work on.
+    pub fn set_current_version(&self, version_id: i64) -> Result<()> {
+        let v = self.version(version_id)?;
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        tx.execute(
+            "UPDATE versions SET is_current = 0 WHERE page_id = ?1 AND is_current = 1",
+            [v.page_id],
+        )?;
+        tx.execute(
+            "UPDATE versions SET is_current = 1 WHERE id = ?1",
+            [version_id],
+        )?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    // ---- settings
+
+    pub fn get_setting(&self, key: &str) -> Result<Option<String>> {
+        Ok(self
+            .c()
+            .query_row(
+                "SELECT value FROM app_settings WHERE key = ?1",
+                [key],
+                |r| r.get(0),
+            )
+            .optional()?)
+    }
+
+    pub fn set_setting(&self, key: &str, value: &str) -> Result<()> {
+        self.c().execute(
+            "INSERT INTO app_settings (key, value) VALUES (?1, ?2) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            params![key, value],
+        )?;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn img() -> StoredImage {
+        StoredImage {
+            hash: "abc".into(),
+            file: "abc.png".into(),
+            width: 100,
+            height: 200,
+        }
+    }
+
+    fn setup() -> (Db, i64) {
+        let db = Db::open_in_memory().unwrap();
+        let p = db.create_project("ဓမ္မ စာအုပ်").unwrap();
+        let page = db
+            .add_page(
+                p,
+                &img(),
+                Some("C:/x/a.png"),
+                "a.png",
+                &PrepSettings::enhance(),
+            )
+            .unwrap();
+        (db, page)
+    }
+
+    fn blocks(t: &str) -> Vec<Block> {
+        vec![Block::text_only("b1", t)]
+    }
+
+    #[test]
+    fn project_and_page_round_trip() {
+        let (db, page) = setup();
+        let projects = db.list_projects().unwrap();
+        assert_eq!(projects[0].name, "ဓမ္မ စာအုပ်");
+        assert_eq!(projects[0].page_count, 1);
+        let p = db.page(page).unwrap();
+        assert_eq!(p.status, "none");
+        assert_eq!(p.prep, PrepSettings::enhance());
+    }
+
+    #[test]
+    fn run_lifecycle_and_page_status() {
+        let (db, page) = setup();
+        let prep = PrepSettings::enhance();
+        let run = db
+            .create_run(&NewRun {
+                page_id: page,
+                provider: "claude",
+                model: Some("sonnet"),
+                effort: None,
+                mode: "print",
+                prompt_version: "transcribe/v1",
+                prep: &prep,
+            })
+            .unwrap();
+        assert_eq!(db.page(page).unwrap().status, "queued");
+        db.mark_run_started(run.id).unwrap();
+        assert_eq!(db.page(page).unwrap().status, "running");
+        assert_eq!(db.fail_interrupted_runs().unwrap(), 1);
+        let r = db.run(run.id).unwrap();
+        assert_eq!(r.status, "failed");
+        assert_eq!(r.prompt_version, "transcribe/v1");
+        assert_eq!(db.page(page).unwrap().status, "failed");
+    }
+
+    #[test]
+    fn ai_output_never_replaces_user_edits() {
+        let (db, page) = setup();
+        let meta = VersionMeta::default();
+        let raw = db
+            .insert_version(&NewVersion {
+                page_id: page,
+                stage: "transcribe",
+                run_id: None,
+                blocks: &blocks("ဗုဒ္ဓ"),
+                meta: &meta,
+                parent: None,
+                current: Current::No,
+            })
+            .unwrap();
+        let norm = db
+            .insert_version(&NewVersion {
+                page_id: page,
+                stage: "normalize",
+                run_id: None,
+                blocks: &blocks("ဗုဒ္ဓ"),
+                meta: &meta,
+                parent: Some(raw.id),
+                current: Current::IfNotEdited,
+            })
+            .unwrap();
+        assert_eq!(db.current_version(page).unwrap().unwrap().id, norm.id);
+
+        let edit = db
+            .insert_version(&NewVersion {
+                page_id: page,
+                stage: "edit",
+                run_id: None,
+                blocks: &blocks("ဗုဒ္ဓံ"),
+                meta: &meta,
+                parent: Some(norm.id),
+                current: Current::Always,
+            })
+            .unwrap();
+        assert!(db.page(page).unwrap().edited);
+
+        // A later transcription is stored but does not become current.
+        let again = db
+            .insert_version(&NewVersion {
+                page_id: page,
+                stage: "normalize",
+                run_id: None,
+                blocks: &blocks("ဗုဒ္ဓ"),
+                meta: &meta,
+                parent: None,
+                current: Current::IfNotEdited,
+            })
+            .unwrap();
+        assert!(!again.is_current);
+        assert_eq!(db.current_version(page).unwrap().unwrap().id, edit.id);
+        assert_eq!(db.list_versions(page).unwrap().len(), 4);
+
+        // Raw transcription is kept and the user can switch explicitly.
+        db.set_current_version(again.id).unwrap();
+        assert_eq!(db.current_version(page).unwrap().unwrap().id, again.id);
+        assert!(!db.page(page).unwrap().edited);
+        assert_eq!(db.version(raw.id).unwrap().blocks[0].text, "ဗုဒ္ဓ");
+    }
+
+    #[test]
+    fn delete_project_cascades() {
+        let (db, page) = setup();
+        let pid = db.page(page).unwrap().project_id;
+        db.insert_version(&NewVersion {
+            page_id: page,
+            stage: "transcribe",
+            run_id: None,
+            blocks: &blocks("က"),
+            meta: &VersionMeta::default(),
+            parent: None,
+            current: Current::IfNotEdited,
+        })
+        .unwrap();
+        db.delete_project(pid).unwrap();
+        assert!(db.page(page).is_err());
+        assert!(db.referenced_images().unwrap().is_empty());
+    }
+
+    #[test]
+    fn refuses_newer_schema() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("lib.db");
+        drop(Db::open(&path).unwrap());
+        Connection::open(&path)
+            .unwrap()
+            .execute("UPDATE schema_meta SET version = 99", [])
+            .unwrap();
+        assert!(Db::open(&path).is_err());
+    }
+}

@@ -1,0 +1,406 @@
+//! Background job queue for transcription runs. Workers are plain threads;
+//! each run is a row in `runs`, and results are written only on success, in
+//! one transaction, so a cancel or crash never leaves a half-written version.
+
+use serde::Serialize;
+use std::collections::{HashMap, VecDeque};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Condvar, Mutex};
+use std::time::Duration;
+
+use crate::db::{Db, Run, VersionMeta};
+use crate::normalize::{normalize_blocks, Level};
+use crate::providers::{self, OcrProvider, ProviderId, RunError, StageRequest};
+use crate::storage::Storage;
+use crate::transcript::Block;
+
+pub const WORKERS: usize = 2;
+pub const RUN_TIMEOUT: Duration = Duration::from_secs(600);
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Event {
+    RunUpdated { run: Box<Run> },
+    PageUpdated { page_id: i64 },
+}
+
+pub type Emit = Arc<dyn Fn(Event) + Send + Sync>;
+pub type ProviderFor = Arc<dyn Fn(ProviderId) -> Box<dyn OcrProvider> + Send + Sync>;
+
+struct Inner {
+    queue: Mutex<VecDeque<i64>>,
+    ready: Condvar,
+    cancels: Mutex<HashMap<i64, Arc<AtomicBool>>>,
+}
+
+pub struct Jobs {
+    inner: Arc<Inner>,
+    db: Arc<Db>,
+    emit: Emit,
+}
+
+impl Jobs {
+    pub fn start(
+        db: Arc<Db>,
+        storage: Arc<Storage>,
+        provider_for: ProviderFor,
+        emit: Emit,
+    ) -> Self {
+        let inner = Arc::new(Inner {
+            queue: Mutex::default(),
+            ready: Condvar::new(),
+            cancels: Mutex::default(),
+        });
+        for _ in 0..WORKERS {
+            let (inner, db, storage, pf, emit) = (
+                inner.clone(),
+                db.clone(),
+                storage.clone(),
+                provider_for.clone(),
+                emit.clone(),
+            );
+            std::thread::spawn(move || loop {
+                let id = {
+                    let mut q = inner.queue.lock().unwrap_or_else(|e| e.into_inner());
+                    loop {
+                        if let Some(id) = q.pop_front() {
+                            break id;
+                        }
+                        q = inner.ready.wait(q).unwrap_or_else(|e| e.into_inner());
+                    }
+                };
+                let flag = inner
+                    .cancels
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .get(&id)
+                    .cloned()
+                    .unwrap_or_default();
+                process(&db, &storage, &*pf, &emit, id, &flag);
+                inner
+                    .cancels
+                    .lock()
+                    .unwrap_or_else(|e| e.into_inner())
+                    .remove(&id);
+            });
+        }
+        Jobs { inner, db, emit }
+    }
+
+    pub fn enqueue(&self, run_id: i64) {
+        self.inner
+            .cancels
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(run_id, Arc::new(AtomicBool::new(false)));
+        self.inner
+            .queue
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .push_back(run_id);
+        self.inner.ready.notify_one();
+    }
+
+    /// Cancel a queued or running run. Running ones are killed by the worker.
+    pub fn cancel(&self, run_id: i64) -> crate::error::Result<()> {
+        let was_queued = {
+            let mut q = self.inner.queue.lock().unwrap_or_else(|e| e.into_inner());
+            let before = q.len();
+            q.retain(|&x| x != run_id);
+            q.len() != before
+        };
+        if was_queued {
+            let run = self.db.finish_run(run_id, "cancelled", None, None)?;
+            self.inner
+                .cancels
+                .lock()
+                .unwrap_or_else(|e| e.into_inner())
+                .remove(&run_id);
+            (self.emit)(Event::PageUpdated {
+                page_id: run.page_id,
+            });
+            (self.emit)(Event::RunUpdated { run: Box::new(run) });
+        } else if let Some(f) = self
+            .inner
+            .cancels
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&run_id)
+        {
+            f.store(true, Ordering::SeqCst);
+        }
+        Ok(())
+    }
+}
+
+fn process(
+    db: &Db,
+    storage: &Storage,
+    provider_for: &dyn Fn(ProviderId) -> Box<dyn OcrProvider>,
+    emit: &Emit,
+    run_id: i64,
+    cancel: &AtomicBool,
+) {
+    let finish = |status: &str, error: Option<String>, usage: Option<serde_json::Value>| {
+        if let Ok(run) = db.finish_run(run_id, status, error.as_deref(), usage.as_ref()) {
+            emit(Event::PageUpdated {
+                page_id: run.page_id,
+            });
+            emit(Event::RunUpdated { run: Box::new(run) });
+        }
+    };
+    let run = match db.mark_run_started(run_id) {
+        Ok(r) if r.status == "running" => r,
+        _ => return, // cancelled before it started
+    };
+    emit(Event::PageUpdated {
+        page_id: run.page_id,
+    });
+    emit(Event::RunUpdated {
+        run: Box::new(run.clone()),
+    });
+
+    let Some(pid) = ProviderId::parse(&run.provider) else {
+        return finish(
+            "failed",
+            Some(format!("Unknown provider {}", run.provider)),
+            None,
+        );
+    };
+    let image = match db
+        .page(run.page_id)
+        .and_then(|p| storage.prepared(&p.image_file, &run.prep))
+    {
+        Ok(p) => p,
+        Err(e) => {
+            return finish(
+                "failed",
+                Some(format!("Could not prepare the image: {e}")),
+                None,
+            )
+        }
+    };
+    let provider = provider_for(pid);
+    let req = StageRequest {
+        image: &image,
+        mode: &run.mode,
+        model: run.model.as_deref(),
+        effort: run.effort.as_deref(),
+        timeout: RUN_TIMEOUT,
+    };
+    let result = providers::transcribe(&*provider, &req, cancel);
+    if cancel.load(Ordering::SeqCst) {
+        return finish("cancelled", None, None);
+    }
+    match result {
+        Err(RunError::Cancelled) => finish("cancelled", None, None),
+        Err(e) => finish("failed", Some(e.to_string()), None),
+        Ok(r) => {
+            let (blocks, mut meta) = match &r.transcription {
+                Some(t) => (
+                    t.blocks.clone(),
+                    VersionMeta {
+                        page_language: t.page_language.clone(),
+                        script_encoding_seen: Some(
+                            format!("{:?}", t.script_encoding_seen).to_lowercase(),
+                        ),
+                        notes: t.notes.clone(),
+                        ..Default::default()
+                    },
+                ),
+                None => (
+                    vec![Block::text_only("b1", &r.raw_text)],
+                    VersionMeta {
+                        needs_review: true,
+                        raw_text: Some(r.raw_text.clone()),
+                        ..Default::default()
+                    },
+                ),
+            };
+            meta.parse_notes = r.parse_notes.clone();
+            let n = normalize_blocks(&blocks, Level::Full);
+            let norm_meta = VersionMeta {
+                changes: n.changes,
+                warnings: n.warnings,
+                ..meta.clone()
+            };
+            match db.insert_transcription(
+                run.page_id,
+                run.id,
+                (&blocks, &meta),
+                (&n.blocks, &norm_meta),
+            ) {
+                Ok(_) => finish("succeeded", None, Some(r.usage)),
+                Err(e) => finish(
+                    "failed",
+                    Some(format!("Could not save the result: {e}")),
+                    None,
+                ),
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::NewRun;
+    use crate::prep::PrepSettings;
+    use crate::providers::{CallOutput, ModelInfo, ProviderStatus};
+    use std::path::Path;
+    use std::sync::mpsc;
+
+    struct Scripted {
+        answer: &'static str,
+        delay: Duration,
+    }
+
+    impl OcrProvider for Scripted {
+        fn id(&self) -> ProviderId {
+            ProviderId::Claude
+        }
+        fn check(&self) -> ProviderStatus {
+            unimplemented!()
+        }
+        fn list_models(&self) -> Vec<ModelInfo> {
+            vec![]
+        }
+        fn call(
+            &self,
+            _: &Path,
+            _: &str,
+            _: Option<&Path>,
+            _: &StageRequest,
+            cancel: &AtomicBool,
+        ) -> Result<CallOutput, RunError> {
+            let t = std::time::Instant::now();
+            while t.elapsed() < self.delay {
+                if cancel.load(Ordering::SeqCst) {
+                    return Err(RunError::Cancelled);
+                }
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            Ok(CallOutput {
+                text: self.answer.into(),
+                usage: serde_json::Value::Null,
+            })
+        }
+    }
+
+    const ANSWER: &str = r#"{"page_language":["my"],"script_encoding_seen":"unicode","blocks":[{"id":"b1","kind":"paragraph","text":"ရာသီဉတု စကားး","region":null,"uncertain":[],"illegible":false}],"notes":""}"#;
+
+    fn setup(
+        answer: &'static str,
+        delay_ms: u64,
+    ) -> (Arc<Db>, Jobs, mpsc::Receiver<Event>, i64, tempfile::TempDir) {
+        let dir = tempfile::tempdir().unwrap();
+        let db = Arc::new(Db::open_in_memory().unwrap());
+        let storage = Arc::new(Storage::new(dir.path()).unwrap());
+        let mut png = std::io::Cursor::new(Vec::new());
+        image::DynamicImage::new_rgb8(20, 10)
+            .write_to(&mut png, image::ImageFormat::Png)
+            .unwrap();
+        let img = storage.import_bytes(png.get_ref()).unwrap();
+        let project = db.create_project("t").unwrap();
+        let page = db
+            .add_page(project, &img, None, "p.png", &PrepSettings::enhance())
+            .unwrap();
+        let (tx, rx) = mpsc::channel();
+        let tx = Mutex::new(tx);
+        let emit: Emit = Arc::new(move |e| {
+            let _ = tx.lock().unwrap().send(e);
+        });
+        let pf: ProviderFor = Arc::new(move |_| {
+            Box::new(Scripted {
+                answer,
+                delay: Duration::from_millis(delay_ms),
+            })
+        });
+        let jobs = Jobs::start(db.clone(), storage, pf, emit);
+        (db, jobs, rx, page, dir)
+    }
+
+    fn new_run(db: &Db, page: i64) -> Run {
+        db.create_run(&NewRun {
+            page_id: page,
+            provider: "claude",
+            model: None,
+            effort: None,
+            mode: "print",
+            prompt_version: providers::PROMPT_VERSION,
+            prep: &PrepSettings::enhance(),
+        })
+        .unwrap()
+    }
+
+    fn wait_status(rx: &mpsc::Receiver<Event>, id: i64, want: &str) -> Run {
+        loop {
+            if let Event::RunUpdated { run } =
+                rx.recv_timeout(Duration::from_secs(20)).expect("event")
+            {
+                if run.id == id && run.status == want {
+                    return *run;
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn successful_run_stores_raw_and_normalized_versions() {
+        let (db, jobs, rx, page, _d) = setup(ANSWER, 0);
+        let run = new_run(&db, page);
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "succeeded");
+        let versions = db.list_versions(page).unwrap();
+        assert_eq!(versions.len(), 2);
+        let cur = db.current_version(page).unwrap().unwrap();
+        assert_eq!(cur.stage, "normalize");
+        assert_eq!(cur.blocks[0].text, "ရာသီဥတု စကား");
+        assert_eq!(cur.meta.changes.len(), 2);
+        let raw = db.version(cur.parent_version_id.unwrap()).unwrap();
+        assert_eq!(
+            raw.blocks[0].text, "ရာသီဉတု စကားး",
+            "raw transcription is kept as returned"
+        );
+        assert_eq!(db.page(page).unwrap().status, "done");
+    }
+
+    #[test]
+    fn cancel_while_running_writes_nothing() {
+        let (db, jobs, rx, page, _d) = setup(ANSWER, 3000);
+        let run = new_run(&db, page);
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "running");
+        jobs.cancel(run.id).unwrap();
+        wait_status(&rx, run.id, "cancelled");
+        assert!(db.list_versions(page).unwrap().is_empty());
+    }
+
+    #[test]
+    fn cancel_while_queued() {
+        let (db, jobs, rx, page, _d) = setup(ANSWER, 1500);
+        let runs: Vec<Run> = (0..3).map(|_| new_run(&db, page)).collect();
+        for r in &runs {
+            jobs.enqueue(r.id);
+        }
+        // Two workers take the first two; the third waits in the queue.
+        jobs.cancel(runs[2].id).unwrap();
+        wait_status(&rx, runs[2].id, "cancelled");
+        assert_eq!(db.run(runs[2].id).unwrap().started_at, None);
+    }
+
+    #[test]
+    fn unparseable_output_is_kept_for_review() {
+        let (db, jobs, rx, page, _d) = setup("I cannot help with that.", 0);
+        let run = new_run(&db, page);
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "succeeded");
+        let cur = db.current_version(page).unwrap().unwrap();
+        assert!(cur.meta.needs_review);
+        assert_eq!(
+            cur.meta.raw_text.as_deref(),
+            Some("I cannot help with that.")
+        );
+        assert_eq!(db.page(page).unwrap().status, "needs_review");
+    }
+}
