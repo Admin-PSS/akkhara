@@ -16,6 +16,7 @@ use unicode_normalization::UnicodeNormalization;
 
 use crate::grapheme;
 use crate::transcript::Block;
+use crate::zawgyi;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Level {
@@ -323,6 +324,34 @@ fn latin_warnings(text: &str, block_id: &str) -> Vec<Warning> {
 }
 
 pub fn normalize_text(text: &str, level: Level, block_id: &str, log: &mut Vec<Change>) -> String {
+    let zg = level == Level::Full && zawgyi::is_zawgyi(text);
+    normalize_one(text, level, zg, block_id, log)
+}
+
+fn normalize_one(
+    text: &str,
+    level: Level,
+    convert_zawgyi: bool,
+    block_id: &str,
+    log: &mut Vec<Change>,
+) -> String {
+    // Zawgyi first: the other passes assume Unicode. Only for provider output;
+    // typed text is flagged instead (see `normalize_blocks`).
+    let converted;
+    let text = if convert_zawgyi {
+        converted = zawgyi::zawgyi_to_unicode(text);
+        log.push(Change {
+            block_id: block_id.into(),
+            rule: "zawgyi_to_unicode".into(),
+            before: text.into(),
+            after: converted.clone(),
+            at: 0,
+            visible: true,
+        });
+        converted.as_str()
+    } else {
+        text
+    };
     let nfc: String = text.nfc().collect();
     if nfc != text {
         log.push(Change {
@@ -354,17 +383,47 @@ pub struct Normalized {
 pub fn normalize_blocks(blocks: &[Block], level: Level) -> Normalized {
     let mut changes = Vec::new();
     let mut warnings = Vec::new();
+    let texts: Vec<&str> = blocks.iter().map(|b| b.text.as_str()).collect();
+    let zg = zawgyi::zawgyi_blocks(&texts);
     let blocks = blocks
         .iter()
-        .map(|b| {
+        .zip(zg)
+        .map(|(b, is_zg)| {
             let mut nb = b.clone();
             let before = changes.len();
-            nb.text = normalize_text(&b.text, level, &b.id, &mut changes);
+            nb.text = normalize_one(
+                &b.text,
+                level,
+                level == Level::Full && is_zg,
+                &b.id,
+                &mut changes,
+            );
             // Uncertain spans point at graphemes; drop them if the count moved.
             if changes.len() != before && grapheme::count(&nb.text) != grapheme::count(&b.text) {
                 nb.uncertain.retain(|u| u.end <= grapheme::count(&nb.text));
             }
             warnings.extend(latin_warnings(&nb.text, &b.id));
+            let suspect = match level {
+                Level::Full => zawgyi::is_zawgyi(&nb.text),
+                Level::Canonical => is_zg,
+            };
+            if suspect {
+                // Full level: conversion did not clear it. Canonical: the user
+                // typed or pasted Zawgyi. Either way, ask; never guess.
+                let kind = if level == Level::Full {
+                    "zawgyi_remaining"
+                } else {
+                    "zawgyi_suspected"
+                };
+                warnings.push(Warning {
+                    block_id: b.id.clone(),
+                    kind: kind.into(),
+                    text: String::new(),
+                    start: 0,
+                    end: grapheme::count(&nb.text),
+                    utf16: (0, 0),
+                });
+            }
             nb
         })
         .collect();
@@ -477,6 +536,30 @@ mod tests {
     }
 
     #[test]
+    fn zawgyi_provider_output_is_converted_and_recorded() {
+        // "ကျွန်ုပ် မြှင့်တင်" typed in Zawgyi.
+        let zg = crate::zawgyi::unicode_to_zawgyi("ကျွန်ုပ်တို့သည် မြန်မာနိုင်ငံသားများ ဖြစ်ကြသည်။");
+        let blocks = vec![Block::text_only("b1", &zg)];
+        let n = normalize_blocks(&blocks, Level::Full);
+        assert_eq!(n.blocks[0].text, "ကျွန်ုပ်တို့သည် မြန်မာနိုင်ငံသားများ ဖြစ်ကြသည်။");
+        assert_eq!(n.changes[0].rule, "zawgyi_to_unicode");
+        assert_eq!(n.changes[0].before, zg);
+        assert!(
+            n.warnings.is_empty(),
+            "no Zawgyi may remain: {:?}",
+            n.warnings
+        );
+    }
+
+    #[test]
+    fn zawgyi_in_user_edits_is_flagged_not_converted() {
+        let zg = crate::zawgyi::unicode_to_zawgyi("ကျွန်ုပ်တို့သည် မြန်မာနိုင်ငံသားများ ဖြစ်ကြသည်။");
+        let n = normalize_blocks(&[Block::text_only("b1", &zg)], Level::Canonical);
+        assert_eq!(n.blocks[0].text, zg);
+        assert_eq!(n.warnings[0].kind, "zawgyi_suspected");
+    }
+
+    #[test]
     fn phase0_ground_truth_is_a_fixed_point() {
         // Correct text must pass through untouched: no false "fixes".
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../spike/testset/gt");
@@ -486,6 +569,10 @@ mod tests {
             for line in text.lines() {
                 let (out, log) = full(line);
                 assert_eq!(out, line, "{:?}: {log:?}", f.file_name());
+                assert!(
+                    !crate::zawgyi::is_zawgyi(line),
+                    "detector false positive: {line}"
+                );
             }
             n += 1;
         }

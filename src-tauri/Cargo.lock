@@ -37,6 +37,7 @@ dependencies = [
  "chrono",
  "hex",
  "image",
+ "regex",
  "rusqlite",
  "serde",
  "serde_json",

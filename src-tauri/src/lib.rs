@@ -9,6 +9,7 @@ pub mod providers;
 pub mod service;
 pub mod storage;
 pub mod transcript;
+pub mod zawgyi;
 
 use std::sync::Arc;
 use tauri::{Emitter, Manager};
