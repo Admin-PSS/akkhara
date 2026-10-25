@@ -26,6 +26,10 @@ pub struct AppState {
     pub emit: crate::jobs::Emit,
     /// Folders to look for the bundled PDFium library.
     pub pdfium_dirs: Vec<PathBuf>,
+    /// App data folder (evaluation reports live in `evals/`).
+    pub data_dir: PathBuf,
+    /// Cancel flag of the running evaluation, if any.
+    pub eval_cancel: Arc<std::sync::Mutex<Option<Arc<std::sync::atomic::AtomicBool>>>>,
 }
 
 pub fn provider(db: &Db, id: ProviderId) -> Box<dyn OcrProvider> {
@@ -693,6 +697,115 @@ pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: Strin
         service::export_pdf(&db, &st, pdfium, project_id, Path::new(&path))
     })
     .await
+}
+
+// ---- test-set evaluation (dev tools, SPEC §11)
+
+/// Start evaluating a test-set folder in the background. Progress and the
+/// final report arrive as events; the report is also saved under evals/.
+#[tauri::command]
+pub async fn eval_start(
+    state: State<'_, AppState>,
+    folder: String,
+    provider_id: String,
+    model: Option<String>,
+    prep: String,
+) -> Result<usize> {
+    use std::sync::atomic::AtomicBool;
+    let id = parse_provider(&provider_id)?;
+    if !["enhance", "none"].contains(&prep.as_str()) {
+        return Err(msg("prep must be enhance or none"));
+    }
+    let items = crate::eval::discover(Path::new(&folder))?;
+    let total = items.len();
+    let cancel = Arc::new(AtomicBool::new(false));
+    {
+        let mut slot = state.eval_cancel.lock().unwrap_or_else(|e| e.into_inner());
+        if slot.is_some() {
+            return Err(msg("An evaluation is already running."));
+        }
+        *slot = Some(cancel.clone());
+    }
+    let (db, emit, dir) = (
+        state.db.clone(),
+        state.emit.clone(),
+        state.data_dir.join("evals"),
+    );
+    let slot = state.eval_cancel.clone();
+    std::thread::spawn(move || {
+        let cfg = crate::eval::Config {
+            provider: id.as_str().into(),
+            model,
+            prep,
+        };
+        let p = provider(&db, id);
+        let started = crate::db::now();
+        let mut pages = Vec::new();
+        for (i, item) in items.iter().enumerate() {
+            if cancel.load(std::sync::atomic::Ordering::SeqCst) {
+                break;
+            }
+            let score = crate::eval::score_page(&*p, item, &cfg, &cancel);
+            emit(crate::jobs::Event::EvalProgress {
+                done: i + 1,
+                total: items.len(),
+                page: Box::new(score.clone()),
+            });
+            pages.push(score);
+        }
+        let cancelled = cancel.load(std::sync::atomic::Ordering::SeqCst);
+        let report =
+            crate::eval::summarize(cfg, Path::new(&folder), started.clone(), pages, cancelled);
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join(format!("{}.json", started.replace([':', '.'], "-")));
+        let _ = std::fs::write(
+            &path,
+            serde_json::to_string_pretty(&report).unwrap_or_default(),
+        );
+        emit(crate::jobs::Event::EvalDone {
+            report: Box::new(report),
+            path: path.display().to_string(),
+        });
+        *slot.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    });
+    Ok(total)
+}
+
+#[tauri::command]
+pub async fn eval_cancel(state: State<'_, AppState>) -> Result<()> {
+    if let Some(c) = state
+        .eval_cancel
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .as_ref()
+    {
+        c.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+    Ok(())
+}
+
+/// Saved reports, newest first (at most 30).
+#[tauri::command]
+pub async fn eval_reports(state: State<'_, AppState>) -> Result<Vec<crate::eval::Report>> {
+    let dir = state.data_dir.join("evals");
+    blocking(move || {
+        let mut files: Vec<PathBuf> = std::fs::read_dir(&dir)
+            .map(|d| d.flatten().map(|e| e.path()).collect())
+            .unwrap_or_default();
+        files.sort();
+        files.reverse();
+        Ok(files
+            .iter()
+            .take(30)
+            .filter_map(|f| serde_json::from_str(&std::fs::read_to_string(f).ok()?).ok())
+            .collect())
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn eval_markdown(report: crate::eval::Report) -> Result<String> {
+    Ok(crate::eval::markdown(&report))
 }
 
 // ---- translation (Stage E)

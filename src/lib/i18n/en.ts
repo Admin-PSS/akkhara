@@ -252,6 +252,20 @@ export const en = {
 	"export.pdf": "Searchable PDF (.pdf)",
 	"export.pdfHint":
 		"Page images with the transcript as invisible text you can search and copy. The text sits on the right paragraph, not always on the exact word.",
+	"ev.title": "Evaluate a test set",
+	"ev.open": "Developer: evaluate test set",
+	"ev.choose": "Choose folder…",
+	"ev.hint":
+		"A folder with pages/ and gt/ (like spike/testset) or image + .txt pairs. Pages are only read.",
+	"ev.prep": "Preparation",
+	"ev.run": "Run evaluation",
+	"ev.cancel": "Stop",
+	"ev.progress": "{done} of {total} pages",
+	"ev.overall": "Overall CER {cer} (raw {raw})",
+	"ev.copy": "Copy as Markdown",
+	"ev.past": "Earlier reports",
+	"ev.none": "No reports yet.",
+	"ev.cancelled": "stopped early",
 };
 
 export type Key = keyof typeof en;

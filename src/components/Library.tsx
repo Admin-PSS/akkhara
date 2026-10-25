@@ -1,13 +1,25 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Notify } from "../App";
-import { type ProjectSummary, api, errorText } from "../lib/api";
+import {
+	type ProjectSummary,
+	type ProviderStatus,
+	api,
+	errorText,
+} from "../lib/api";
 import { useT } from "../lib/i18n";
+import { EvalPanel } from "./EvalPanel";
 
 export function Library({
 	notify,
 	onOpen,
-}: { notify: Notify; onOpen: (id: number, name: string) => void }) {
+	providers,
+}: {
+	notify: Notify;
+	onOpen: (id: number, name: string) => void;
+	providers: ProviderStatus[] | null;
+}) {
 	const t = useT();
+	const [showEval, setShowEval] = useState(false);
 	const [projects, setProjects] = useState<ProjectSummary[] | null>(null);
 	const [name, setName] = useState("");
 	const [renaming, setRenaming] = useState<{ id: number; name: string } | null>(
@@ -59,7 +71,26 @@ export function Library({
 
 	return (
 		<main className="library">
-			<h1>{t("library.title")}</h1>
+			<div className="row">
+				<h1 className="grow">{t("library.title")}</h1>
+				{/* Dev tools only in dev builds (SPEC §11). */}
+				{import.meta.env.DEV && (
+					<button
+						type="button"
+						className="ghost small"
+						onClick={() => setShowEval(true)}
+					>
+						{t("ev.open")}
+					</button>
+				)}
+			</div>
+			{showEval && (
+				<EvalPanel
+					providers={providers}
+					notify={notify}
+					onClose={() => setShowEval(false)}
+				/>
+			)}
 			<form
 				className="row"
 				onSubmit={(e) => {

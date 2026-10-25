@@ -141,6 +141,7 @@ export function App() {
 
 				{view.kind === "library" ? (
 					<Library
+						providers={providers}
 						notify={notify}
 						onOpen={(id, name) =>
 							setView({ kind: "workspace", projectId: id, name })

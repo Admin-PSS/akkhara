@@ -34,6 +34,16 @@ pub enum Event {
         done: usize,
         total: usize,
     },
+    /// Test-set evaluation progress (dev tools).
+    EvalProgress {
+        done: usize,
+        total: usize,
+        page: Box<crate::eval::PageScore>,
+    },
+    EvalDone {
+        report: Box<crate::eval::Report>,
+        path: String,
+    },
 }
 
 pub type Emit = Arc<dyn Fn(Event) + Send + Sync>;

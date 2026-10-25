@@ -218,7 +218,33 @@ export type AppEvent =
 			project_id: number;
 			done: number;
 			total: number;
-	  };
+	  }
+	| { kind: "eval_progress"; done: number; total: number; page: PageScore }
+	| { kind: "eval_done"; report: EvalReport; path: string };
+
+export interface PageScore {
+	id: string;
+	category: string;
+	mode: string;
+	graphemes: number;
+	cer_raw: number | null;
+	cer: number | null;
+	seconds: number;
+	error: string | null;
+}
+
+export interface EvalReport {
+	config: { provider: ProviderId; model: string | null; prep: string };
+	prompt_version: string;
+	app_version: string;
+	started_at: string;
+	folder: string;
+	pages: PageScore[];
+	overall: number;
+	overall_raw: number;
+	by_category: Record<string, number>;
+	cancelled: boolean;
+}
 
 export type Standard = "mlc" | "keep_original";
 export const DPIS = [150, 200, 300] as const;
@@ -523,6 +549,16 @@ export const api = {
 	newChat: (projectId: number) => invoke<number>("new_chat", { projectId }),
 	exportPdf: (projectId: number, path: string) =>
 		invoke<void>("export_pdf", { projectId, path }),
+	evalStart: (
+		folder: string,
+		providerId: ProviderId,
+		model: string | null,
+		prep: "enhance" | "none",
+	) => invoke<number>("eval_start", { folder, providerId, model, prep }),
+	evalCancel: () => invoke<void>("eval_cancel"),
+	evalReports: () => invoke<EvalReport[]>("eval_reports"),
+	evalMarkdown: (report: EvalReport) =>
+		invoke<string>("eval_markdown", { report }),
 	toZawgyi: (text: string) => invoke<string>("to_zawgyi", { text }),
 	fromZawgyi: (text: string) => invoke<string>("from_zawgyi", { text }),
 	getSettings: () => invoke<Record<string, string>>("get_settings"),

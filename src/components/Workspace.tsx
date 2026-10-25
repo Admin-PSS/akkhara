@@ -147,7 +147,7 @@ export function Workspace({
 					setProgress(
 						e.done < e.total ? { done: e.done, total: e.total } : null,
 					);
-			} else {
+			} else if (e.kind === "page_updated") {
 				loadPages();
 				if (e.page_id === activeRef.current) setVersionTick((n) => n + 1);
 			}

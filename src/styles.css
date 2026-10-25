@@ -872,3 +872,7 @@ details.changes summary {
 .workspace.with-drawer {
 	margin-right: min(460px, 92vw);
 }
+
+.dialog.wide {
+	width: min(860px, 94vw);
+}

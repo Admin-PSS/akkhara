@@ -5,6 +5,7 @@ pub mod crosscheck;
 pub mod db;
 pub mod docx;
 pub mod error;
+pub mod eval;
 pub mod grapheme;
 pub mod jobs;
 pub mod normalize;
@@ -43,6 +44,8 @@ pub fn run() {
             let provider_for: jobs::ProviderFor = Arc::new(move |id| commands::provider(&pdb, id));
             let jobs = jobs::Jobs::start(db.clone(), storage.clone(), provider_for, emit.clone());
             app.manage(AppState {
+                data_dir: dir.clone(),
+                eval_cancel: Arc::new(std::sync::Mutex::new(None)),
                 db,
                 storage,
                 jobs,
@@ -84,6 +87,10 @@ pub fn run() {
             commands::export_txt,
             commands::export_docx,
             commands::export_pdf,
+            commands::eval_start,
+            commands::eval_cancel,
+            commands::eval_reports,
+            commands::eval_markdown,
             commands::translate,
             commands::translation,
             commands::save_translation,
