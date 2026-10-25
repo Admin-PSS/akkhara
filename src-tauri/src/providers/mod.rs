@@ -3,6 +3,7 @@
 //! Least privilege: Claude Code gets no tools at all (the image travels in the
 //! stream-JSON message); Codex runs read-only with shell and web disabled.
 
+pub mod api;
 pub mod claude;
 pub mod codex;
 pub mod discover;
@@ -110,6 +111,11 @@ pub fn build_repair_prompt(raw: &str) -> String {
 pub enum ProviderId {
     Claude,
     Codex,
+    /// API-key providers (keys from environment variables only).
+    Anthropic,
+    #[serde(rename = "openai")]
+    OpenAi,
+    Gemini,
 }
 
 impl ProviderId {
@@ -117,6 +123,9 @@ impl ProviderId {
         match self {
             ProviderId::Claude => "claude",
             ProviderId::Codex => "codex",
+            ProviderId::Anthropic => "anthropic",
+            ProviderId::OpenAi => "openai",
+            ProviderId::Gemini => "gemini",
         }
     }
 
@@ -124,6 +133,9 @@ impl ProviderId {
         match s {
             "claude" => Some(ProviderId::Claude),
             "codex" => Some(ProviderId::Codex),
+            "anthropic" => Some(ProviderId::Anthropic),
+            "openai" => Some(ProviderId::OpenAi),
+            "gemini" => Some(ProviderId::Gemini),
             _ => None,
         }
     }
@@ -196,6 +208,7 @@ pub trait OcrProvider: Send + Sync {
     ) -> Result<CallOutput, RunError>;
 }
 
+#[derive(Debug, PartialEq)]
 pub struct CallOutput {
     /// The model's final answer (JSON text when all went well).
     pub text: String,

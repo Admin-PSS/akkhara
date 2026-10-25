@@ -40,6 +40,15 @@ pub fn provider(db: &Db, id: ProviderId) -> Box<dyn OcrProvider> {
     match id {
         ProviderId::Claude => Box::new(Claude { override_path }),
         ProviderId::Codex => Box::new(Codex { override_path }),
+        ProviderId::Anthropic => Box::new(providers::api::ApiProvider {
+            api: providers::api::Api::Anthropic,
+        }),
+        ProviderId::OpenAi => Box::new(providers::api::ApiProvider {
+            api: providers::api::Api::OpenAi,
+        }),
+        ProviderId::Gemini => Box::new(providers::api::ApiProvider {
+            api: providers::api::Api::Gemini,
+        }),
     }
 }
 
@@ -306,10 +315,16 @@ pub async fn set_prep(
 pub async fn provider_status(state: State<'_, AppState>) -> Result<Vec<ProviderStatus>> {
     let db = state.db.clone();
     blocking(move || {
-        Ok([ProviderId::Claude, ProviderId::Codex]
-            .iter()
-            .map(|id| provider(&db, *id).check())
-            .collect())
+        Ok([
+            ProviderId::Claude,
+            ProviderId::Codex,
+            ProviderId::Anthropic,
+            ProviderId::OpenAi,
+            ProviderId::Gemini,
+        ]
+        .iter()
+        .map(|id| provider(&db, *id).check())
+        .collect())
     })
     .await
 }

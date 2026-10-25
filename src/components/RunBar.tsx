@@ -4,6 +4,7 @@ import {
 	MODES,
 	type Mode,
 	type ModelInfo,
+	PROVIDER_NAMES,
 	type Page,
 	type ProviderId,
 	type ProviderStatus,
@@ -180,7 +181,7 @@ export function RunBar({
 					>
 						{found.map((p) => (
 							<option key={p.id} value={p.id}>
-								{p.id === "claude" ? "Claude Code" : "Codex"}
+								{PROVIDER_NAMES[p.id]}
 							</option>
 						))}
 					</select>
@@ -257,6 +258,11 @@ export function RunBar({
 				>
 					{check === "off" ? t("run.transcribe") : t("cc.run")}
 				</button>
+				{(provider === "openai" || provider === "gemini") && (
+					<span className="small" style={{ color: "var(--warn)" }}>
+						{t("setup.experimental")}
+					</span>
+				)}
 				{provider === "codex" && (
 					<span className="small" style={{ color: "var(--warn)" }}>
 						{t("run.codexNote")}

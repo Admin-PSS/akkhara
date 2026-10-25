@@ -261,4 +261,7 @@ export const my: Record<Key, string> = {
 	"ev.past": "ယခင် အစီရင်ခံစာများ",
 	"ev.none": "အစီရင်ခံစာ မရှိသေးပါ။",
 	"ev.cancelled": "စောစီးစွာ ရပ်ခဲ့သည်",
+	"setup.apiHelp":
+		"အသုံးပြုသလောက် ငွေပေးရသော API – {var} environment variable တွင် သင့် key ကို ထည့်ပြီး Akkhara ကို ပြန်ဖွင့်ပါ။ Key ကို environment မှသာ ဖတ်ပြီး Akkhara က မည်သည့်နေရာတွင်မှ မသိမ်းပါ။",
+	"setup.experimental": "စမ်းသပ်ဆဲ ဝန်ဆောင်မှု – key အစစ်ဖြင့် မစမ်းရသေးပါ။",
 };

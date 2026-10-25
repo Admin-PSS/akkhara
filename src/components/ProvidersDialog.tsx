@@ -1,6 +1,8 @@
 import { open } from "@tauri-apps/plugin-dialog";
 import type { Notify } from "../App";
 import {
+	API_KEY_VARS,
+	PROVIDER_NAMES,
 	type ProviderId,
 	type ProviderStatus,
 	api,
@@ -8,10 +10,7 @@ import {
 } from "../lib/api";
 import { useT } from "../lib/i18n";
 
-const NAMES: Record<ProviderId, string> = {
-	claude: "Claude Code",
-	codex: "Codex",
-};
+const NAMES = PROVIDER_NAMES;
 
 export function ProvidersDialog({
 	providers,
@@ -70,24 +69,30 @@ export function ProvidersDialog({
 							</span>
 							{p.version && <span className="small muted">{p.version}</span>}
 							<div className="grow" />
-							<button type="button" onClick={() => choose(p.id)}>
-								{t("setup.choosePath")}
-							</button>
-							<button
-								type="button"
-								className="ghost"
-								onClick={() => auto(p.id)}
-							>
-								{t("setup.autoPath")}
-							</button>
+							{!API_KEY_VARS[p.id] && (
+								<>
+									<button type="button" onClick={() => choose(p.id)}>
+										{t("setup.choosePath")}
+									</button>
+									<button
+										type="button"
+										className="ghost"
+										onClick={() => auto(p.id)}
+									>
+										{t("setup.autoPath")}
+									</button>
+								</>
+							)}
 						</div>
 						{p.path && <code>{p.path}</code>}
 						{p.warning && <div className="banner small">{p.warning}</div>}
 						{!p.found && (
 							<div className="small muted" style={{ marginTop: 4 }}>
-								{p.id === "claude"
-									? t("setup.claudeHelp")
-									: t("setup.codexHelp")}
+								{API_KEY_VARS[p.id]
+									? t("setup.apiHelp", { var: API_KEY_VARS[p.id] ?? "" })
+									: p.id === "claude"
+										? t("setup.claudeHelp")
+										: t("setup.codexHelp")}
 							</div>
 						)}
 					</div>

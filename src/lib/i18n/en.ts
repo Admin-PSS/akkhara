@@ -266,6 +266,10 @@ export const en = {
 	"ev.past": "Earlier reports",
 	"ev.none": "No reports yet.",
 	"ev.cancelled": "stopped early",
+	"setup.apiHelp":
+		"Pay-per-use API: set the environment variable {var} to your key and restart Akkhara. The key is only read from the environment; Akkhara never stores it.",
+	"setup.experimental":
+		"Experimental provider: not yet tested with a live key.",
 };
 
 export type Key = keyof typeof en;

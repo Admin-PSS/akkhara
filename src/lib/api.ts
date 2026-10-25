@@ -3,7 +3,20 @@
 import { invoke } from "@tauri-apps/api/core";
 import { type UnlistenFn, listen } from "@tauri-apps/api/event";
 
-export type ProviderId = "claude" | "codex";
+export type ProviderId = "claude" | "codex" | "anthropic" | "openai" | "gemini";
+/** CLI providers use the user's subscription; API providers read a key from the environment. */
+export const PROVIDER_NAMES: Record<ProviderId, string> = {
+	claude: "Claude Code",
+	codex: "Codex",
+	anthropic: "Anthropic API",
+	openai: "OpenAI API",
+	gemini: "Gemini API",
+};
+export const API_KEY_VARS: Partial<Record<ProviderId, string>> = {
+	anthropic: "ANTHROPIC_API_KEY",
+	openai: "OPENAI_API_KEY",
+	gemini: "GEMINI_API_KEY",
+};
 export type Mode =
 	| "print"
 	| "old_print"
