@@ -1,0 +1,84 @@
+{
+  "page": "04-clean-farming",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဦးစီးချုပ်ရေးရာ\nမြန်မာနိုင်ငံသည် ဦးစီးချုပ်ရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ရေတော်မြစ်တစ်စင်းပေါ်အထက်မှာကို အဓိက ဦးစီးချုပ်ကြီး အဓုအထက် မိဖုရား နန်းနှင့် ကြီး တို့ကို ဦးစီးချုပ်ကြသည်။\nတောင့်လူလယ်သမားများသည် မိုးရာသီ အစောတွင် ကျွဲ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ရွာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဦးစီးချုပ်ရေးရာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.14,
+          "w": 0.15,
+          "h": 0.13
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာနိုင်ငံသည် ဦးစီးချုပ်ရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ရေတော်မြစ်တစ်စင်းပေါ်အထက်မှာကို အဓိက ဦးစီးချုပ်ကြီး အဓုအထက် မိဖုရား နန်းနှင့် ကြီး တို့ကို ဦးစီးချုပ်ကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.82,
+          "h": 0.21
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 19,
+            "alternatives": [
+              "မြန်မာနိုင်ငံသည်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "တောင့်လူလယ်သမားများသည် မိုးရာသီ အစောတွင် ကျွဲ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ရွာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.58,
+          "w": 0.82,
+          "h": 0.2
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 17,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12099,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11874,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 380,
+    "reasoning_output_tokens": 0
+  }
+}

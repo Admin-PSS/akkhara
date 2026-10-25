@@ -1,0 +1,4 @@
+node_modules/
+spike/results/*/raw/
+spike/testset/pages/*.html
+*.log

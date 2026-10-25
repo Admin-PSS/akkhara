@@ -1,0 +1,167 @@
+{
+  "page": "13-mixed-vocab",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "English – Myanmar Vocabulary\napple – ပန်းသီး\nbook – စာအုပ်\ncomputer – ကွန်ပျူတာ\nschool – ကျောင်း\nship – သင်္ဘော\nteacher – ဆရာ\nwater – ရေ",
+  "parsed": {
+    "page_language": [
+      "en",
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "English – Myanmar Vocabulary",
+        "region": {
+          "x": 0.082,
+          "y": 0.11,
+          "w": 0.4,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "apple – ပန်းသီး",
+        "region": {
+          "x": 0.082,
+          "y": 0.23,
+          "w": 0.14,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "book – စာအုပ်",
+        "region": {
+          "x": 0.082,
+          "y": 0.323,
+          "w": 0.135,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "computer – ကွန်ပျူတာ",
+        "region": {
+          "x": 0.082,
+          "y": 0.419,
+          "w": 0.21,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "school – ကျောင်း",
+        "region": {
+          "x": 0.082,
+          "y": 0.513,
+          "w": 0.16,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "ship – သင်္ဘော",
+        "region": {
+          "x": 0.082,
+          "y": 0.608,
+          "w": 0.135,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "teacher – ဆရာ",
+        "region": {
+          "x": 0.082,
+          "y": 0.702,
+          "w": 0.14,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "list_item",
+        "text": "water – ရေ",
+        "region": {
+          "x": 0.082,
+          "y": 0.798,
+          "w": 0.105,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The page is a clean, printed English–Myanmar vocabulary list in Unicode. There's one heading and seven list items, listed top to bottom. The word for \"ship\" is written with a kinzi (သင်္ဘော), and that's how it's transcribed. I didn't find any characters I wasn't sure about."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14306,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.040438800000000004,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2292,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1080,
+      "output_tokens_details": {
+        "thinking_tokens": 234
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2292,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1080,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 2292,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2292
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 12227
+  }
+}

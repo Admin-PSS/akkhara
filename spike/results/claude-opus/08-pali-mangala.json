@@ -1,0 +1,115 @@
+{
+  "page": "08-pali-mangala",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလသုတ်\nဧဝံ မေ သုတံ – ဧကံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။\nအသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။\nပူဇာ စ ပူဇနေယျာနံ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+  "parsed": {
+    "page_language": [
+      "pi",
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလသုတ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.15,
+          "w": 0.16,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဧဝံ မေ သုတံ – ဧကံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.32,
+          "w": 0.82,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.57,
+          "w": 0.4,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပူဇာ စ ပူဇနေယျာနံ၊ ဧတံ မင်္ဂလမုတ္တမံ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.68,
+          "w": 0.4,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed Pali text in Myanmar script (opening of the Maṅgala Sutta). The first paragraph wraps between အာရာ and မေ; the two lines are joined. Stacked consonants and kinzi are kept as printed. The heading is printed as မင်္ဂလသုတ်, without the ာ vowel."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 19022,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.047106800000000004,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2013,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1525,
+      "output_tokens_details": {
+        "thinking_tokens": 775
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2013,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1525,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 2013,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2013
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 16809
+  }
+}

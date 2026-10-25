@@ -1,0 +1,111 @@
+{
+  "page": "08-pali-mangala",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မင်္ဂလာတ\nမိုး မေ သူ့ - ကို သမယ် ဘာကို သာတစ်ခု ဝိပရာတိ စေတောနေ အနတ္တပိကာသ အရာ\nဝေ။\nအသောတန မ ဟလာနံ၊ ပဋိတတာန ဓု သောတနံ။\nပုတ မ ပုဒေနယံ၊ တော မင်္ဂလတဿ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလာတ",
+        "region": {
+          "x": 0.082,
+          "y": 0.138,
+          "w": 0.13,
+          "h": 0.089
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 6,
+            "alternatives": [
+              "မင်္ဂလာတ",
+              "မင်္ဂလာတင်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မိုး မေ သူ့ - ကို သမယ် ဘာကို သာတစ်ခု ဝိပရာတိ စေတောနေ အနတ္တပိကာသ အရာ",
+        "region": {
+          "x": 0.081,
+          "y": 0.329,
+          "w": 0.81,
+          "h": 0.081
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 79,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ဝေ။",
+        "region": {
+          "x": 0.082,
+          "y": 0.448,
+          "w": 0.041,
+          "h": 0.031
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "အသောတန မ ဟလာနံ၊ ပဋိတတာန ဓု သောတနံ။",
+        "region": {
+          "x": 0.082,
+          "y": 0.554,
+          "w": 0.37,
+          "h": 0.069
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ပုတ မ ပုဒေနယံ၊ တော မင်္ဂလတဿ။",
+        "region": {
+          "x": 0.082,
+          "y": 0.674,
+          "w": 0.334,
+          "h": 0.074
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "စာသားအချို့ကို မရှင်းလင်းစွာဖတ်ရသဖြင့် အကောင်းဆုံးဖတ်ရှုထားသည်။"
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12234,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13359,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 440,
+    "reasoning_output_tokens": 0
+  }
+}

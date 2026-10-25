@@ -1,0 +1,17 @@
+{
+  "page": "22-oldsim-king",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 616,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

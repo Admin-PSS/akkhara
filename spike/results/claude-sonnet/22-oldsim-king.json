@@ -1,0 +1,75 @@
+{
+  "page": "22-oldsim-king",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ထိုမင်းကြီးသည် တိုင်းပြည်ကို တရားနှင့်အညီ အုပ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည်လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြရလေသည်။ နန်းတော်အနီးတွင် စေတီတော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "ထိုမင်းကြီးသည် တိုင်းပြည်ကို တရားနှင့်အညီ အုပ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည်လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြရလေသည်။ နန်းတော်အနီးတွင် စေတီတော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.82,
+          "h": 0.5
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Slightly blurred but legible; transcribed as Unicode."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8045,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.011603099999999998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1841,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 399,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1841,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 399,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1841,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1841
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 5855
+  }
+}

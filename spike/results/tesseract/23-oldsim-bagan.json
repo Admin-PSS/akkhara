@@ -1,0 +1,17 @@
+{
+  "page": "23-oldsim-bagan",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "yee\r\n\r\nBEDE ပံမြို့ွင် စေတီပုထိုး ထောငပေါင်းများစာ Goch အခော်ရထာမင်းလက်ထက်တွင် ထေရဝါဒ ဗုဒ္ဓဘာသာ ထွန်းကားလာခဲ့",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 534,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

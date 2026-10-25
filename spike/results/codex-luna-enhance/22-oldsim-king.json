@@ -1,0 +1,61 @@
+{
+  "page": "22-oldsim-king",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "တိုင်းကြီးသည့် တိုင်းပြည်ကို တရားနည်းအတိုင်း အုပ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည်လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြရလေသည်။ နန်းတော်အတွင်းတွင် စေတီတော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "တိုင်းကြီးသည့် တိုင်းပြည်ကို တရားနည်းအတိုင်း အုပ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည်လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြရလေသည်။ နန်းတော်အတွင်းတွင် စေတီတော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.8,
+          "h": 0.49
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "တိုင်းကြီးသည့်",
+              "တိုင်းပြည်ကြီးသည့်"
+            ]
+          },
+          {
+            "start": 123,
+            "end": 135,
+            "alternatives": [
+              "စေတီတော်ကြီး",
+              "စေတော်ကြီး"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 30889,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12774,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1391,
+    "reasoning_output_tokens": 1155
+  }
+}

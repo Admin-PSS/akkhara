@@ -1,0 +1,174 @@
+{
+  "page": "20-form-prices",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ဆေးနှုန်းစာရင်း\nပစ္စည်း\nဈေးနှုန်း\nဆန် (၁ ပြည်)\n၂၁၀၀ ကျပ်\nဆီ (၁ ပိဿာ)\n၃၂၀၀ ကျပ်\nကြက်ဥ (၁၀ လုံး)\n၄၅၀၀ ကျပ်\nသကြား (၁ ပိဿာ)\n၁၀၀၀ ကျပ်",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆေးနှုန်းစာရင်း",
+        "region": {
+          "x": 0.082,
+          "y": 0.134,
+          "w": 0.141,
+          "h": 0.054
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "table_cell",
+        "text": "ပစ္စည်း",
+        "region": {
+          "x": 0.082,
+          "y": 0.246,
+          "w": 0.336,
+          "h": 0.095
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "table_cell",
+        "text": "ဈေးနှုန်း",
+        "region": {
+          "x": 0.418,
+          "y": 0.246,
+          "w": 0.227,
+          "h": 0.095
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "table_cell",
+        "text": "ဆန် (၁ ပြည်)",
+        "region": {
+          "x": 0.082,
+          "y": 0.341,
+          "w": 0.336,
+          "h": 0.092
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "table_cell",
+        "text": "၂၁၀၀ ကျပ်",
+        "region": {
+          "x": 0.418,
+          "y": 0.341,
+          "w": 0.227,
+          "h": 0.092
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "table_cell",
+        "text": "ဆီ (၁ ပိဿာ)",
+        "region": {
+          "x": 0.082,
+          "y": 0.433,
+          "w": 0.336,
+          "h": 0.093
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "table_cell",
+        "text": "၃၂၀၀ ကျပ်",
+        "region": {
+          "x": 0.418,
+          "y": 0.433,
+          "w": 0.227,
+          "h": 0.093
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "table_cell",
+        "text": "ကြက်ဥ (၁၀ လုံး)",
+        "region": {
+          "x": 0.082,
+          "y": 0.526,
+          "w": 0.336,
+          "h": 0.091
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b9",
+        "kind": "table_cell",
+        "text": "၄၅၀၀ ကျပ်",
+        "region": {
+          "x": 0.418,
+          "y": 0.526,
+          "w": 0.227,
+          "h": 0.091
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b10",
+        "kind": "table_cell",
+        "text": "သကြား (၁ ပိဿာ)",
+        "region": {
+          "x": 0.082,
+          "y": 0.617,
+          "w": 0.336,
+          "h": 0.094
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b11",
+        "kind": "table_cell",
+        "text": "၁၀၀၀ ကျပ်",
+        "region": {
+          "x": 0.418,
+          "y": 0.617,
+          "w": 0.227,
+          "h": 0.094
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14865,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13517,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 653,
+    "reasoning_output_tokens": 0
+  }
+}

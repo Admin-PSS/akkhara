@@ -1,0 +1,17 @@
+{
+  "page": "27-sign-shop",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "sign",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မင်္ဂလာ စတိုးဆိုင်\r\n\r\nL\r\nဖုန်း ၀၉ ၇၈၉ ၄၅၆ ၁၂၃",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 733,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

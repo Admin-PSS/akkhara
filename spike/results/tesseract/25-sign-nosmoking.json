@@ -1,0 +1,17 @@
+{
+  "page": "25-sign-nosmoking",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 384,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

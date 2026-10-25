@@ -1,0 +1,17 @@
+{
+  "page": "06-clean-health",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "¢ 6 ¢\r\nကျန်းမာရေး အကြံပြုချက်များ\r\noll manent C င့် ညီညွတ်သော အစားအစာများကို စားသုံးပါ\r\n\r\nရျ Cc ရျ A]\r\nGil လကကု ဆပ င မ ခဏ ခဆေးခေ oll\r\n\r\n၅1 တစ်ညလျှင် 2 နာရီမှ (>) နာရီအထိ အိပ်စက်ပါ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1453,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

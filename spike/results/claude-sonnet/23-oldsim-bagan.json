@@ -1,0 +1,103 @@
+{
+  "page": "23-oldsim-bagan",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ပုဂံ\nသမိုင်းဝင် ပုဂံမြို့တွင် စေတီပုထိုး ထောင်ပေါင်းများစွာ ရှိသည်။ အနော်ရထာမင်းလက်ထက်တွင် ထေရဝါဒ ဗုဒ္ဓဘာသာ ထွန်းကားလာခဲ့သည်။ ကျန်စစ်သားမင်းသည် အာနန္ဒာဘုရားကို တည်ထားခဲ့သည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပုဂံ",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.05,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သမိုင်းဝင် ပုဂံမြို့တွင် စေတီပုထိုး ထောင်ပေါင်းများစွာ ရှိသည်။ အနော်ရထာမင်းလက်ထက်တွင် ထေရဝါဒ ဗုဒ္ဓဘာသာ ထွန်းကားလာခဲ့သည်။ ကျန်စစ်သားမင်းသည် အာနန္ဒာဘုရားကို တည်ထားခဲ့သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.4,
+          "w": 0.84,
+          "h": 0.28
+        },
+        "uncertain": [
+          {
+            "start": 60,
+            "end": 66,
+            "alternatives": [
+              "အနော်ရထာ"
+            ]
+          },
+          {
+            "start": 105,
+            "end": 115,
+            "alternatives": [
+              "ကျန်စစ်သား"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Faded small print; reading mostly clear but some words doubtful."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8246,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0116951,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1529,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 533,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1529,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 533,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1529,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1529
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6083
+  }
+}

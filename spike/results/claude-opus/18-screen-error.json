@@ -1,0 +1,114 @@
+{
+  "page": "18-screen-error",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ချိတ်ဆက်မှု မအောင်မြင်ပါ\nအင်တာနက် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။\nပယ်ဖျက်မည်\nထပ်ကြိုးစားမည်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ချိတ်ဆက်မှု မအောင်မြင်ပါ",
+        "region": {
+          "x": 0.08,
+          "y": 0.25,
+          "w": 0.62,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "အင်တာနက် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံကြိုးစားပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.38,
+          "w": 0.8,
+          "h": 0.16
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "other",
+        "text": "ပယ်ဖျက်မည်",
+        "region": {
+          "x": 0.41,
+          "y": 0.66,
+          "w": 0.22,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "ထပ်ကြိုးစားမည်",
+        "region": {
+          "x": 0.69,
+          "y": 0.66,
+          "w": 0.27,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "This is a screenshot of an app dialog with one heading, one message and two buttons. Everything was clearly readable, so no characters are marked as uncertain. The text is Unicode, not Zawgyi."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11013,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.029262800000000002,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1555,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 816,
+      "output_tokens_details": {
+        "thinking_tokens": 247
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1555,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 816,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1555,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1555
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 8846
+  }
+}

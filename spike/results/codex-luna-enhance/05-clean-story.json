@@ -1,0 +1,117 @@
+{
+  "page": "05-clean-story",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ရွှေရောင်လေး\nရွေးအခါ တောအုပ်ကြီးတစ်အုပ်တွင် ရွာလေးတစ်ရွာ ရှိသည်။ ထိုရွာတွင် ကျွဲကျောင်းသား လုပ်ယက်တစ်ဦး နေထိုင်သည်။\nသူသည် နေ့စဉ် နံနက်စောစော ထ၍ ကျွဲများကို မြက်ခင်းပြင်သို့ မောင်းနှင်သွားလေ့ရှိသည်။ တစ်နေ့တွင် သူသည် မြက်ခင်းတစ်တွင် ရွှေရောင်လေးလက်တစ်ကောင်ကို တွေ့ရှိသည်။\nဤလေးက “ကျွန်မကို ကယ်ပါ” ဟု ပြောသဖြင့် လူငယ်သည် အံ့ဩသွားသည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရွှေရောင်လေး",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.13,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရွေးအခါ တောအုပ်ကြီးတစ်အုပ်တွင် ရွာလေးတစ်ရွာ ရှိသည်။ ထိုရွာတွင် ကျွဲကျောင်းသား လုပ်ယက်တစ်ဦး နေထိုင်သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.37,
+          "w": 0.76,
+          "h": 0.08
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": [
+              "ရွှေအခါ",
+              "ရွေးအခါ"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 13,
+            "alternatives": [
+              "တောအုပ်ကြီး",
+              "တောအုပ်ကြီး"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "သူသည် နေ့စဉ် နံနက်စောစော ထ၍ ကျွဲများကို မြက်ခင်းပြင်သို့ မောင်းနှင်သွားလေ့ရှိသည်။ တစ်နေ့တွင် သူသည် မြက်ခင်းတစ်တွင် ရွှေရောင်လေးလက်တစ်ကောင်ကို တွေ့ရှိသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.49,
+          "w": 0.83,
+          "h": 0.16
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "သူသည်",
+              "သူသည့်"
+            ]
+          },
+          {
+            "start": 74,
+            "end": 83,
+            "alternatives": [
+              "ရွှေရောင်လေး",
+              "ရွှေရောင်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဤလေးက “ကျွန်မကို ကယ်ပါ” ဟု ပြောသဖြင့် လူငယ်သည် အံ့ဩသွားသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.68,
+          "w": 0.49,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 17786,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12977,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 499,
+    "reasoning_output_tokens": 0
+  }
+}

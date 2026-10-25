@@ -1,0 +1,17 @@
+{
+  "page": "20-form-prices",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ပစ္စည်း စျေးနှုန်\r\n\r\nဆန် (၁ ပြည်) ၃၅၀၀ ကျပ်\r\nဆီ (၁ ပိဿာ) ၈၂၀၀ ကျပ်\r\nကြက်ဥ (၁၀ လုံး) ၄၅၀၀ ကျပ်\r\nသကြား (၁ ပိဿာ) ၅၀၀၀ ကျပ်",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 514,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

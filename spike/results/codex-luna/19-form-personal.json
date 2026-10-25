@@ -1,0 +1,109 @@
+{
+  "page": "19-form-personal",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ကိုယ်ရေးအချက်အလက်\nအမည် – ဦးအောင်ကျော်မြင့်\nမွေးသက္ကရာဇ် – ၁၂-၀၂-၁၉၇၃\nဖုန်း – ၀၉-၄၁၀ ၁၂၃ ၉၆၅\nလိပ်စာ – အမှတ် ၇၉၊ မိုးလုံခြုံ၊ ၇ လမ်း၊ ကန်တော်နီမြို့နယ်\nဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "h1",
+        "kind": "heading",
+        "text": "ကိုယ်ရေးအချက်အလက်",
+        "region": {
+          "x": 0.08,
+          "y": 0.07,
+          "w": 0.27,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "p1",
+        "kind": "paragraph",
+        "text": "အမည် – ဦးအောင်ကျော်မြင့်",
+        "region": {
+          "x": 0.08,
+          "y": 0.135,
+          "w": 0.24,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "p2",
+        "kind": "paragraph",
+        "text": "မွေးသက္ကရာဇ် – ၁၂-၀၂-၁၉၇၃",
+        "region": {
+          "x": 0.08,
+          "y": 0.197,
+          "w": 0.25,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "p3",
+        "kind": "paragraph",
+        "text": "ဖုန်း – ၀၉-၄၁၀ ၁၂၃ ၉၆၅",
+        "region": {
+          "x": 0.08,
+          "y": 0.26,
+          "w": 0.25,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "p4",
+        "kind": "paragraph",
+        "text": "လိပ်စာ – အမှတ် ၇၉၊ မိုးလုံခြုံ၊ ၇ လမ်း၊ ကန်တော်နီမြို့နယ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.32,
+          "w": 0.53,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "p5",
+        "kind": "paragraph",
+        "text": "ဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.385,
+          "w": 0.36,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14099,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12002,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 434,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "page": "16-screen-settings",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ဆက်တင်များ\nဘာသာစကား\nမြန်မာ\nအကြောင်းကြားချက်များ\nကိုယ်ရေးအချက်အလက် လုံခြုံရေး\nအကူအညီနှင့် တုံ့ပြန်ချက်\nအကောင့် ထွက်မည်",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆက်တင်များ",
+        "region": {
+          "x": 0.05,
+          "y": 0.075,
+          "w": 0.31,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "table_cell",
+        "text": "ဘာသာစကား",
+        "region": {
+          "x": 0.05,
+          "y": 0.26,
+          "w": 0.22,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "table_cell",
+        "text": "မြန်မာ",
+        "region": {
+          "x": 0.86,
+          "y": 0.25,
+          "w": 0.09,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "table_cell",
+        "text": "အကြောင်းကြားချက်များ",
+        "region": {
+          "x": 0.05,
+          "y": 0.41,
+          "w": 0.38,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "table_cell",
+        "text": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေး",
+        "region": {
+          "x": 0.05,
+          "y": 0.55,
+          "w": 0.54,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "table_cell",
+        "text": "အကူအညီနှင့် တုံ့ပြန်ချက်",
+        "region": {
+          "x": 0.05,
+          "y": 0.7,
+          "w": 0.4,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "table_cell",
+        "text": "အကောင့် ထွက်မည်",
+        "region": {
+          "x": 0.05,
+          "y": 0.85,
+          "w": 0.34,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13791,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11697,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 428,
+    "reasoning_output_tokens": 0
+  }
+}

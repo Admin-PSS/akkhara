@@ -1,0 +1,101 @@
+{
+  "page": "01-clean-language",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မြန်မာဘာသာစကား\nမြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။\nစာလုံးများသည် စက်ဝိုင်းပုံသဏ္ဌာန် ရှိကြပြီး ဗျည်း၊ သရ နှင့် ဗျည်းတွဲများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စကားလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြန်မာဘာသာစကား",
+        "region": {
+          "x": 0.07,
+          "y": 0.17,
+          "w": 0.27,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။",
+        "region": {
+          "x": 0.07,
+          "y": 0.34,
+          "w": 0.85,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာလုံးများသည် စက်ဝိုင်းပုံသဏ္ဌာန် ရှိကြပြီး ဗျည်း၊ သရ နှင့် ဗျည်းတွဲများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စကားလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+        "region": {
+          "x": 0.07,
+          "y": 0.6,
+          "w": 0.85,
+          "h": 0.22
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The page is clean printed Myanmar Unicode with one heading and two paragraphs. Each paragraph's wrapped lines are joined into one line. The page has no digits, Latin text or embedded instructions. The stacked consonants in အက္ခရာ and သဏ္ဌာန် are kept as printed."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 18919,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.059824,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4487,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1196,
+      "output_tokens_details": {
+        "thinking_tokens": 455
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4487,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1196,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 4487,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4487
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 15310
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "page": "04-clean-farming",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "စိုက်ပျိုးရေး\nမြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ဧရာဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နှမ်း နှင့် ကြံ တို့ကို စိုက်ပျိုးကြသည်။\nတောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကျွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ရွာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စိုက်ပျိုးရေး",
+        "region": {
+          "x": 0.07,
+          "y": 0.15,
+          "w": 0.17,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ဧရာဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နှမ်း နှင့် ကြံ တို့ကို စိုက်ပျိုးကြသည်။",
+        "region": {
+          "x": 0.07,
+          "y": 0.33,
+          "w": 0.83,
+          "h": 0.22
+        },
+        "uncertain": [
+          {
+            "start": 31,
+            "end": 32,
+            "alternatives": [
+              "၀"
+            ]
+          },
+          {
+            "start": 36,
+            "end": 37,
+            "alternatives": [
+              "၀"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "တောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကျွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ရွာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+        "region": {
+          "x": 0.07,
+          "y": 0.58,
+          "w": 0.78,
+          "h": 0.22
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed Myanmar Unicode text: one heading and two paragraphs. In ဧရာဝတီ and မြစ်ဝကျွန်း, the letter ဝ looks a lot like the digit ၀. I transcribed it as the letter ဝ and flagged both spots as uncertain."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 22835,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.054938799999999996,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1972,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1933,
+      "output_tokens_details": {
+        "thinking_tokens": 1116
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1972,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1933,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1972,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1972
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 20605
+  }
+}

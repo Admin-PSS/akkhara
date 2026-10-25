@@ -1,0 +1,17 @@
+{
+  "page": "12-mixed-meeting",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "¢ Qo ?¢\r\nအစညးအဝေး ဖတ ကားလွှာ\r\n\r\nရက်စွဲ - Monday, 4 November 2026\r\n\r\nဝ\r\noc ဂျူ စြ ဓ\r\nအချန - နနက 90:00 $9)\r\nနေရာ - Conference Room Bi 2 a\r\n\r\nငင ဓ (ရျ\r\nအခေ ကြာင်းအရာ - Project budget review နှင့် လာမည္ခနှစ် အစအစဉဥများ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1400,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

@@ -1,0 +1,83 @@
+{
+  "page": "05-clean-story",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ရွေးကောင်း:လေး:\nရွေးအာက တောအပြင်ကြီးတစ်ဆင့်အထိ ရွယ်လက်တတ်ရ ရှိသည့်။ ထိုတွင် ကျောက်သား လုပ်တတ်မြှိ နေထိုင်သည်။\nသုသု နေ့ နံနက်စောစော တစ်ခု ကျုးကို မြင်ခင်ပြီးမှ မောနက်သွားမယ်သိ။ တစ်ဆင့်တင် သုသု မြင်ကာမှန်း ရွေးကောင်း: လေးတတ်ကာကို ရွေးခဲ့သည်။\nဦးလေးက “ကျွန်မကို ကယ်ပါ” ဟု ပြောသဖြင့် လုယက်သူသည် အိမ်ရှာလေသည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရွေးကောင်း:လေး:",
+        "region": {
+          "x": 0.081,
+          "y": 0.22,
+          "w": 0.129,
+          "h": 0.059
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရွေးအာက တောအပြင်ကြီးတစ်ဆင့်အထိ ရွယ်လက်တတ်ရ ရှိသည့်။ ထိုတွင် ကျောက်သား လုပ်တတ်မြှိ နေထိုင်သည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.375,
+          "w": 0.744,
+          "h": 0.065
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "သုသု နေ့ နံနက်စောစော တစ်ခု ကျုးကို မြင်ခင်ပြီးမှ မောနက်သွားမယ်သိ။ တစ်ဆင့်တင် သုသု မြင်ကာမှန်း ရွေးကောင်း: လေးတတ်ကာကို ရွေးခဲ့သည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.505,
+          "w": 0.844,
+          "h": 0.14
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဦးလေးက “ကျွန်မကို ကယ်ပါ” ဟု ပြောသဖြင့် လုယက်သူသည် အိမ်ရှာလေသည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.694,
+          "w": 0.49,
+          "h": 0.067
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10029,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11398,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 398,
+    "reasoning_output_tokens": 0
+  }
+}

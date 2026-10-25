@@ -1,0 +1,17 @@
+{
+  "page": "20-form-prices",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 627,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

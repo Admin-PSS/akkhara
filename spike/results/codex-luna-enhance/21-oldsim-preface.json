@@ -1,0 +1,74 @@
+{
+  "page": "21-oldsim-preface",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "နိဒါန်း\nကျေးဇူးကို မြန်မာသက္ကရာဇ် ၁၂၆၀ ပြည့်နှစ်တွင် မိမိထုတ်ဝေသည်။ စာတည်းသူသည် ကျေးဇူးကို ရတနာတစ် မတ်ရကြားတတ်။ ကျွန်ုပ် မတ်ခြင်းဖြင့် အကျိုးမရှိစွာ ရှိလေမည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နိဒါန်း",
+        "region": {
+          "x": 0.082,
+          "y": 0.17,
+          "w": 0.07,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ကျေးဇူးကို မြန်မာသက္ကရာဇ် ၁၂၆၀ ပြည့်နှစ်တွင် မိမိထုတ်ဝေသည်။ စာတည်းသူသည် ကျေးဇူးကို ရတနာတစ် မတ်ရကြားတတ်။ ကျွန်ုပ် မတ်ခြင်းဖြင့် အကျိုးမရှိစွာ ရှိလေမည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.42,
+          "w": 0.78,
+          "h": 0.3
+        },
+        "uncertain": [
+          {
+            "start": 91,
+            "end": 102,
+            "alternatives": [
+              "မတ်ရကြားတတ်",
+              "မတတ်ကြားတတ်"
+            ]
+          },
+          {
+            "start": 111,
+            "end": 114,
+            "alternatives": [
+              "မတ်",
+              "မတတ်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 28594,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12772,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 893,
+    "reasoning_output_tokens": 626
+  }
+}

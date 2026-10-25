@@ -1,0 +1,101 @@
+{
+  "page": "10-pali-nissaya",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "ပဉ္စ နိသယ\nသဒ္ဓါ = ယုံကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။\nမိမိ မိဘ ဆရာသမားတို့ကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။\nဤ၌ သီလ၊ သမာဓိ၊ ပညာတို့ကို နေ့စဉ် ပွားများအားထုတ်ကြရမည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပဉ္စ နိသယ",
+        "region": {
+          "x": 0.08,
+          "y": 0.18,
+          "w": 0.14,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": [
+              "ပဉ္စ",
+              "ပဉ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဒ္ဓါ = ယုံကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။",
+        "region": {
+          "x": 0.08,
+          "y": 0.36,
+          "w": 0.54,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မိမိ မိဘ ဆရာသမားတို့ကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.51,
+          "w": 0.52,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဤ၌ သီလ၊ သမာဓိ၊ ပညာတို့ကို နေ့စဉ် ပွားများအားထုတ်ကြရမည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.67,
+          "w": 0.59,
+          "h": 0.09
+        },
+        "uncertain": [
+          {
+            "start": 10,
+            "end": 16,
+            "alternatives": [
+              "သမာဓိ၊ ပညာ",
+              "ဘာသာ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 28947,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11834,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2756,
+    "reasoning_output_tokens": 2367
+  }
+}

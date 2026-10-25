@@ -1,0 +1,135 @@
+{
+  "page": "19-form-personal",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ကိုယ်ရေးအကျဉ်းအလတ်\nအမည် – ဦးအောင်ကျော်မြင့်\nမွေးသက္ကရာဇ် – ၁၃-၀၂-၁၉၇၃\nဖုန်း – ၀၉-၄၂၀ ၁၂၂ ၉၆၀\nလိပ်စာ – အမှတ် ၇၃၊ မိုးလုံးချယ်လမ်း၊ ၂ ရပ်ကွက်၊ ဗိုလ်တထောင်မြို့နယ်\nဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည့်။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကိုယ်ရေးအကျဉ်းအလတ်",
+        "region": {
+          "x": 0.082,
+          "y": 0.145,
+          "w": 0.265,
+          "h": 0.068
+        },
+        "uncertain": [
+          {
+            "start": 4,
+            "end": 7,
+            "alternatives": [
+              "ကိုယ်ရေးအချက်အလက်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "အမည် – ဦးအောင်ကျော်မြင့်",
+        "region": {
+          "x": 0.082,
+          "y": 0.281,
+          "w": 0.227,
+          "h": 0.067
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မွေးသက္ကရာဇ် – ၁၃-၀၂-၁၉၇၃",
+        "region": {
+          "x": 0.082,
+          "y": 0.421,
+          "w": 0.25,
+          "h": 0.066
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဖုန်း – ၀၉-၄၂၀ ၁၂၂ ၉၆၀",
+        "region": {
+          "x": 0.082,
+          "y": 0.538,
+          "w": 0.203,
+          "h": 0.067
+        },
+        "uncertain": [
+          {
+            "start": 5,
+            "end": 18,
+            "alternatives": [
+              "၀၉-၄၂၀ ၁၂၂ ၉၆၀",
+              "၀၉-၄၂၀ ၁၂၂ ၉၆၆"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "လိပ်စာ – အမှတ် ၇၃၊ မိုးလုံးချယ်လမ်း၊ ၂ ရပ်ကွက်၊ ဗိုလ်တထောင်မြို့နယ်",
+        "region": {
+          "x": 0.082,
+          "y": 0.64,
+          "w": 0.493,
+          "h": 0.064
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည့်။",
+        "region": {
+          "x": 0.082,
+          "y": 0.762,
+          "w": 0.37,
+          "h": 0.067
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "ဦးဝင်းနိုင်၏",
+              "ဦးထွန်းနိုင်၏"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": " "
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 19181,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13672,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 536,
+    "reasoning_output_tokens": 0
+  }
+}

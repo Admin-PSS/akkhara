@@ -1,0 +1,74 @@
+{
+  "page": "27-sign-shop",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မက်လာ စတိုးဆိုင်\nဖုန်း ၀၉ ၇၉၇ ၁၉၆ ၁၁၂",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မက်လာ စတိုးဆိုင်",
+        "region": {
+          "x": 0.18,
+          "y": 0.31,
+          "w": 0.62,
+          "h": 0.32
+        },
+        "uncertain": [
+          {
+            "start": 1,
+            "end": 2,
+            "alternatives": [
+              "င်္"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဖုန်း ၀၉ ၇၉၇ ၁၉၆ ၁၁၂",
+        "region": {
+          "x": 0.29,
+          "y": 0.71,
+          "w": 0.42,
+          "h": 0.14
+        },
+        "uncertain": [
+          {
+            "start": 9,
+            "end": 10,
+            "alternatives": [
+              "၆",
+              "၈"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 17088,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11569,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 706,
+    "reasoning_output_tokens": 516
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "page": "14-mixed-tech",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "နည်းပညာ သတင်း\nSmartphone အသုံးပြုသူ အရေးအထွက်သည့် မြန်မာနိုင်ငံတွင် လျှပ်စစ်မီး တိုက်ရိုက်လက်ခံသည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လည်းကြည့်မရသည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နည်းပညာ သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.21,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြုသူ အရေးအထွက်သည့် မြန်မာနိုင်ငံတွင် လျှပ်စစ်မီး တိုက်ရိုက်လက်ခံသည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လည်းကြည့်မရသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.36,
+          "w": 0.75,
+          "h": 0.23
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.64,
+          "w": 0.67,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12028,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12585,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 267,
+    "reasoning_output_tokens": 0
+  }
+}

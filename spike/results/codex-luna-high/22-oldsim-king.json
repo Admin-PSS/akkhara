@@ -1,0 +1,53 @@
+{
+  "page": "22-oldsim-king",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "တိုင်းကြီးသည် တိုင်းပြည်ကို တရားနည်းအရ အုပ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည်လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြလေသည်။ နန်းတော်အတွင်း စေတော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "တိုင်းကြီးသည် တိုင်းပြည်ကို တရားနည်းအရ အုပ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည်လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြလေသည်။ နန်းတော်အတွင်း စေတော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.25,
+          "w": 0.84,
+          "h": 0.52
+        },
+        "uncertain": [
+          {
+            "start": 49,
+            "end": 52,
+            "alternatives": [
+              "စေတော်ကြီး",
+              "စေတော်အကြီး"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 31415,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11341,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2253,
+    "reasoning_output_tokens": 2053
+  }
+}

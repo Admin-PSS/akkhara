@@ -1,0 +1,17 @@
+{
+  "page": "10-pali-nissaya",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ပါဠိ နိဿယ\r\n\r\n°°\r\nဝ\r\n\r\nရတနာသု\r\n\r\nogi ဓမ္မ! သံဃာ\r\n\r\nLo\r\n\r\nဒါန သီလၢ ဘာဝနာ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 738,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

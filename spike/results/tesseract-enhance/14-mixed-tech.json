@@ -1,0 +1,17 @@
+{
+  "page": "14-mixed-tech",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "နည်းဗညာ သတင်း\r\n\r\n° ဝ္သ မျူ. ၂၂ ၂၃ ဝ္ဝ ° င္သ လျ ဇ\r\nSmartphone အသိုးဝြုသူ အရေအတွတသည ဓြန်ဓာနိုင်ငံတွင် လျင်မြန်စွာ တုးတတလာခွသည1\r\n\r\nFacebook! Viber နှင့် Telegram BR လူကြိုက်များသည်!\r\n\r\nWi-Fi ချိတ်ဆက်ရန် Settings > Network 8 သွားငြီး password တို ရိုက်ထ $6 I\r\n\r\nio\r\n\r\nဝ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1691,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

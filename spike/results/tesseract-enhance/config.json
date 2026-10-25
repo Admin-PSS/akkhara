@@ -1,0 +1,7 @@
+{
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "auto",
+  "prep": "enhance"
+}

@@ -1,0 +1,83 @@
+{
+  "page": "10-pali-nissaya",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ပေါင်း နိသယ\nသုဓီ = ယိုကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။\nပုဓိ၊ မေ၊ သီဟ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။\nဤနေ၊ သီလ၊ ဘာသာတရားတို့ကို နေ့စဉ် ပူဇော်အာစထက်ကြရမည်။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပေါင်း နိသယ",
+        "region": {
+          "x": 0.08,
+          "y": 0.18,
+          "w": 0.15,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သုဓီ = ယိုကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။",
+        "region": {
+          "x": 0.08,
+          "y": 0.37,
+          "w": 0.55,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ပုဓိ၊ မေ၊ သီဟ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.51,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဤနေ၊ သီလ၊ ဘာသာတရားတို့ကို နေ့စဉ် ပူဇော်အာစထက်ကြရမည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.68,
+          "w": 0.59,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13643,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12662,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 342,
+    "reasoning_output_tokens": 0
+  }
+}

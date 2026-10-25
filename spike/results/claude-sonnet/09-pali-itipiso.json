@@ -1,0 +1,101 @@
+{
+  "page": "09-pali-itipiso",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားဂုဏ်တော်\nဣတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္buddhော ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။\nမနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားဂုဏ်တော်",
+        "region": {
+          "x": 0.08,
+          "y": 0.24,
+          "w": 0.19,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဣတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္buddhော ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.43,
+          "w": 0.84,
+          "h": 0.25
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.72,
+          "w": 0.37,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Second block contains an error-prone span; reading of the Pali is approximate."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8973,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0135451,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1874,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 580,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1874,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 580,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1874,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1874
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6733
+  }
+}

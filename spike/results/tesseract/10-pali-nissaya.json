@@ -1,0 +1,17 @@
+{
+  "page": "10-pali-nissaya",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ပါဠိ နိဿယ\r\n\r\nသဒ္ဓါ = ယုံကြည်ခြင်း, သီလ = စောင့်ထိန်းခြင်း; ပညာ = သိမြင်ခြင်း;\r\nဗုဒ္ဓ ဓမ္မ သံဃာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ\r\n\r\nဒါန သီ ဝင ဝ္ဝ မျ င ရ်\r\nဒါနၢ သံလၢ ဘာဝနာ ကုသုံလံတရားတို့ကုု SHOP ပွားများအားထုတ်ကြရာဇါ [|",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1186,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

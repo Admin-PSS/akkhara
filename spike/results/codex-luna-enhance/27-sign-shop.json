@@ -1,0 +1,57 @@
+{
+  "page": "27-sign-shop",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "sign",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မင်းလှ စတိုးဆိုင်\nဖုန်း ဝ၉ ၂၈၅ ၆၁၆ ၁၂",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်းလှ စတိုးဆိုင်",
+        "region": {
+          "x": 0.18,
+          "y": 0.25,
+          "w": 0.63,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဖုန်း ဝ၉ ၂၈၅ ၆၁၆ ၁၂",
+        "region": {
+          "x": 0.29,
+          "y": 0.58,
+          "w": 0.41,
+          "h": 0.11
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10742,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11944,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 152,
+    "reasoning_output_tokens": 0
+  }
+}

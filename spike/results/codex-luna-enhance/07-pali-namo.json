@@ -1,0 +1,131 @@
+{
+  "page": "07-pali-namo",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "စာစီစာကုံး\nငါတို့ တစ်သားတည်း ဘဝကောင်း အရေးပါတော့ သင်ခန်းစာများဖြစ်သည်။\nမိုး သရက် ကစားမည်။\nစိုင်း သရက် ကစားမည်။\nသစ် သရက် ကစားမည်။\nအတူတူ မိုး သရက် ကစားမည်။\nတစ်ယောက်မျိုး မိုး သရက် ကစားမည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စာစီစာကုံး",
+        "region": {
+          "x": 0.44,
+          "y": 0.12,
+          "w": 0.12,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ငါတို့ တစ်သားတည်း ဘဝကောင်း အရေးပါတော့ သင်ခန်းစာများဖြစ်သည်။",
+        "region": {
+          "x": 0.24,
+          "y": 0.28,
+          "w": 0.51,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 3,
+            "alternatives": [
+              "ငါတို့",
+              "နောင်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "မိုး သရက် ကစားမည်။",
+        "region": {
+          "x": 0.41,
+          "y": 0.38,
+          "w": 0.18,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "စိုင်း သရက် ကစားမည်။",
+        "region": {
+          "x": 0.41,
+          "y": 0.49,
+          "w": 0.18,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "သစ် သရက် ကစားမည်။",
+        "region": {
+          "x": 0.4,
+          "y": 0.6,
+          "w": 0.2,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "အတူတူ မိုး သရက် ကစားမည်။",
+        "region": {
+          "x": 0.37,
+          "y": 0.72,
+          "w": 0.26,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "တစ်ယောက်မျိုး မိုး သရက် ကစားမည်။",
+        "region": {
+          "x": 0.36,
+          "y": 0.83,
+          "w": 0.28,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15715,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13891,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 486,
+    "reasoning_output_tokens": 0
+  }
+}

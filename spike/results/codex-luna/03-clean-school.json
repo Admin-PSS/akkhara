@@ -1,0 +1,70 @@
+{
+  "page": "03-clean-school",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ကျောင်းတက်စဉ်\nကျောင်းသားများသည် နံနက် ကိုးနာရီခွဲတွင် စာသင်ခန်းထဲသို့ ဝင်ရောက်ကြသည်။ ဆရာမက ပြဋ္ဌာန်းစာ၊ သင်္ချာ၊ အင်္ဂလိပ်စာ နှင့် သိပ္ပံ ဘာသာရပ်များကို သင်ကြားပေးသည်။\nပညာရေး အဆင့်အတန်း မြင့်တင်ရေးအတွက် တက်ကြွစွာ အားပေးအဆင့်များ တတ်မြောက်တတ်သည်။ ကျောင်းဆင်းချိန်တွင် ကလေးများသည် ပျော်ရွှင်စွာ အိမ်ပြန်ကြသည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကျောင်းတက်စဉ်",
+        "region": {
+          "x": 0.082,
+          "y": 0.16,
+          "w": 0.179,
+          "h": 0.112
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ကျောင်းသားများသည် နံနက် ကိုးနာရီခွဲတွင် စာသင်ခန်းထဲသို့ ဝင်ရောက်ကြသည်။ ဆရာမက ပြဋ္ဌာန်းစာ၊ သင်္ချာ၊ အင်္ဂလိပ်စာ နှင့် သိပ္ပံ ဘာသာရပ်များကို သင်ကြားပေးသည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.34,
+          "w": 0.82,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ပညာရေး အဆင့်အတန်း မြင့်တင်ရေးအတွက် တက်ကြွစွာ အားပေးအဆင့်များ တတ်မြောက်တတ်သည်။ ကျောင်းဆင်းချိန်တွင် ကလေးများသည် ပျော်ရွှင်စွာ အိမ်ပြန်ကြသည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.614,
+          "w": 0.78,
+          "h": 0.18
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15870,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11486,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 340,
+    "reasoning_output_tokens": 0
+  }
+}

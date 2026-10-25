@@ -1,0 +1,17 @@
+{
+  "page": "01-clean-language",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မြန်မာဘာသာစကား\r\n\r\noe\"\r\nဂ္စာ\r\nge\r\n6\r\n5\r\nပ္ဟ-\r\n~\r\nပဂ္ဂ]\r\n3\r\n(ဒီ =\r\n~ ¢Q)\r\nt\r\nဓ\r\nBe ဝာ\r\nဂ\r\n3 §\r\noe\r\nOm ve\r\nပဂ္ဂ] ဂ\r\nဂ္ဂ 2\r\n30 ငှာ\r\nဠိ ဂိ.\r\nဓ @\r\nင\r\n8 ဂ္ဂိ\r\nဂိ “So\r\n\r\nင\r\n\r\n2004)\r\nလေ့ရှိသည်\r\n\r\nင\r\nင\r\n\r\n၀\r\n°\r\n\r\nပေါ\r\nရေ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1944,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

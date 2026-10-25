@@ -1,0 +1,17 @@
+{
+  "page": "08-pali-mangala",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "€ ¢\r\nဓမလသုတ\r\n28 Go သှတႆ - ဧတႆ 008 ဘဝဝါ anced ဝိတရတိ ဇဧေတ၀နေ အနာထဝိဏိကဿ အာ\r\nသု 8 ရ န MOOT ရာ\r\nsoll\r\n\r\nအသေဝနာ စ ဗာလာနႆ! ၀ဏ္ဍိတာနဉ္စ သေဝနား\r\n\r\ngre ဂူဧနေယျာနံ! ဧတံ မင်္ဂလဓုတ္တမံ!",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1450,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

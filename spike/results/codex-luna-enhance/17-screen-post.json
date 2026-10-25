@@ -1,0 +1,118 @@
+{
+  "page": "17-screen-post",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မြို့တော် စာကြည့်တိုက်\n၂ နာရီ\nစာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်ပါသည်။ ကလေးများအတွက် ပုံပြင်စာအုပ်များ၊ ကွန်ပျူတာသင်တန်း နှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်။ အားလုံးကို မိတ်ကြားအပ်ပါသည်။\nLike\nComment\nShare",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြို့တော် စာကြည့်တိုက်",
+        "region": {
+          "x": 0.067,
+          "y": 0.115,
+          "w": 0.318,
+          "h": 0.074
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "၂ နာရီ",
+        "region": {
+          "x": 0.068,
+          "y": 0.219,
+          "w": 0.08,
+          "h": 0.042
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်ပါသည်။ ကလေးများအတွက် ပုံပြင်စာအုပ်များ၊ ကွန်ပျူတာသင်တန်း နှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်။ အားလုံးကို မိတ်ကြားအပ်ပါသည်။",
+        "region": {
+          "x": 0.067,
+          "y": 0.36,
+          "w": 0.865,
+          "h": 0.36
+        },
+        "uncertain": [
+          {
+            "start": 131,
+            "end": 134,
+            "alternatives": [
+              "ဖိတ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "Like",
+        "region": {
+          "x": 0.157,
+          "y": 0.868,
+          "w": 0.071,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "Comment",
+        "region": {
+          "x": 0.402,
+          "y": 0.868,
+          "w": 0.17,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "Share",
+        "region": {
+          "x": 0.749,
+          "y": 0.868,
+          "w": 0.095,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 24395,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11960,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1022,
+    "reasoning_output_tokens": 580
+  }
+}

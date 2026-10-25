@@ -1,0 +1,101 @@
+{
+  "page": "01-clean-language",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မြန်မာဘာသာစကား\nမြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။\nစာလုံးများသည် စက်ဝိုင်းပုံသဏ္ဌာန် ရှိကြပြီး ဗျည်း၊ သရ နှင့် ဗျည်းတွဲများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စကားလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြန်မာဘာသာစကား",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.26,
+          "h": 0.11
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.37,
+          "w": 0.82,
+          "h": 0.19
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာလုံးများသည် စက်ဝိုင်းပုံသဏ္ဌာန် ရှိကြပြီး ဗျည်း၊ သရ နှင့် ဗျည်းတွဲများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စကားလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.62,
+          "w": 0.84,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed page, clear."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 9781,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.020781099999999997,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 3518,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 646,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 3518,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 646,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 3518,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3518
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6771
+  }
+}

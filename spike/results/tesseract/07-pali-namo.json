@@ -1,0 +1,17 @@
+{
+  "page": "07-pali-namo",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားရှိခိုး\r\nုရားရှခုး\r\nနမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ\r\nခ စြ °\r\nဗဒ သရဏ ဂစာမါ\r\n[ဓ ဆ\r\nစ ရ °\r\nဓမ သရဏ ဂစာမႈ||\r\nမ ဆ\r\n\r\nee e fe}\r\nသဃ သရဏ ဂစ္ဆာမႈ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1095,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

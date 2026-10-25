@@ -1,0 +1,89 @@
+{
+  "page": "25-sign-nosmoking",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဆေးလိပ် မသောက်ရ\nNo Smoking",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆေးလိပ် မသောက်ရ",
+        "region": {
+          "x": 0.15,
+          "y": 0.33,
+          "w": 0.71,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "caption",
+        "text": "No Smoking",
+        "region": {
+          "x": 0.37,
+          "y": 0.6,
+          "w": 0.26,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Red sign with white text. The Burmese text means \"No smoking\" and is followed by the English \"No Smoking\". The Burmese is Unicode-style text with standard rendering."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 7578,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.021282799999999998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1700,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 359,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1700,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 359,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1700,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1700
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 5454
+  }
+}

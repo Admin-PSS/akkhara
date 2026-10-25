@@ -1,0 +1,17 @@
+{
+  "page": "17-screen-post",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မြို့တော် စာကြည့်တိုက်\r\n\r\n၂ နာရီ\r\n\r\n3,\r\n\r\nပါသည်: ဂ ကလေးများအတွက် “Geng .\r\n\r\nဌီ 23\r\nBS\r\nပိ\r\n+\r\n\r\nင 9 Cc\r\nနှင့ စာဖတ်ဝိုင်း များ ပါဝင်ပါသည်# အားလုံးကို ဖ ကြားအပ်\r\n\r\nပါသည်#\r\n\r\nLike Comment Share",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 750,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

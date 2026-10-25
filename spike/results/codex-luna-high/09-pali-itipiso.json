@@ -1,0 +1,70 @@
+{
+  "page": "09-pali-itipiso",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားဂုဏ်တော်\n…\nမနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+  "parsed": {
+    "page_language": [
+      "မြန်မာ"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားဂုဏ်တော်",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.17,
+          "h": 0.14
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "…",
+        "region": {
+          "x": 0.08,
+          "y": 0.44,
+          "w": 0.84,
+          "h": 0.22
+        },
+        "uncertain": [],
+        "illegible": true
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.77,
+          "w": 0.43,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 35068,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11836,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2750,
+    "reasoning_output_tokens": 2525
+  }
+}

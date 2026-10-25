@@ -1,0 +1,70 @@
+{
+  "page": "03-clean-school",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ကျောင်းတစ်နေ့\nကျောင်းသားများသည် နံနက် ကိုးနာရီတွင် စာသင်ခန်းထဲသို့ ဝင်ရောက်ကြသည်။ ဆရာမက မြန်မာစာ၊ သင်္ချာ၊ အင်္ဂလိပ်စာ နှင့် သိပ္ပံ ဘာသာရပ်များကို သင်ကြားပေးသည်။\nပညာရေး အဆင့်အတန်း မြှင့်တင်ရေးအတွက် စာကြည့်တိုက်တွင် စာအုပ်အသစ်များ တပ်မံ ပြည့်စုံထားသည်။ ကျောင်းဆင်းချိန်တွင် ကလေးများသည် ပျော်ရွှင်စွာ အိမ်ပြန်ကြသည်။",
+  "parsed": {
+    "page_language": [
+      "မြန်မာ"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကျောင်းတစ်နေ့",
+        "region": {
+          "x": 0.08,
+          "y": 0.16,
+          "w": 0.18,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ကျောင်းသားများသည် နံနက် ကိုးနာရီတွင် စာသင်ခန်းထဲသို့ ဝင်ရောက်ကြသည်။ ဆရာမက မြန်မာစာ၊ သင်္ချာ၊ အင်္ဂလိပ်စာ နှင့် သိပ္ပံ ဘာသာရပ်များကို သင်ကြားပေးသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.34,
+          "w": 0.82,
+          "h": 0.19
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ပညာရေး အဆင့်အတန်း မြှင့်တင်ရေးအတွက် စာကြည့်တိုက်တွင် စာအုပ်အသစ်များ တပ်မံ ပြည့်စုံထားသည်။ ကျောင်းဆင်းချိန်တွင် ကလေးများသည် ပျော်ရွှင်စွာ အိမ်ပြန်ကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.59,
+          "w": 0.8,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 20629,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13288,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 851,
+    "reasoning_output_tokens": 516
+  }
+}

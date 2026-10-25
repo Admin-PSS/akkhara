@@ -1,0 +1,107 @@
+{
+  "page": "12-mixed-meeting",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "အစည်းအဝေး မှတ်တမ်း\nရက်စွဲ – Monday, 4 November 2026\nအချိန် – နံနက် ၁၀:၀၀ နာရီ\nနေရာ – Conference Room Bl ၂ လွှာ\nအစည်းအဝေးအကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+  "parsed": {
+    "page_language": [
+      "Myanmar",
+      "English"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အစည်းအဝေး မှတ်တမ်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.16,
+          "w": 0.3,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရက်စွဲ – Monday, 4 November 2026",
+        "region": {
+          "x": 0.08,
+          "y": 0.29,
+          "w": 0.33,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အချိန် – နံနက် ၁၀:၀၀ နာရီ",
+        "region": {
+          "x": 0.08,
+          "y": 0.4,
+          "w": 0.23,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "နေရာ – Conference Room Bl ၂ လွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.31,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 26,
+            "end": 27,
+            "alternatives": [
+              "၈",
+              "၁",
+              "I"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "အစည်းအဝေးအကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+        "region": {
+          "x": 0.08,
+          "y": 0.62,
+          "w": 0.6,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13830,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13044,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 375,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "page": "07-pali-namo",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "ဘာသာရေး\nနမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။\nဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nဓမ္မံ သရဏံ ဂစ္ဆာမိ။\nသင်္ဃံ သရဏံ ဂစ္ဆာမိ။\nဒုတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nတတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "1",
+        "kind": "heading",
+        "text": "ဘာသာရေး",
+        "region": {
+          "x": 0.44,
+          "y": 0.12,
+          "w": 0.13,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "2",
+        "kind": "paragraph",
+        "text": "နမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။",
+        "region": {
+          "x": 0.24,
+          "y": 0.26,
+          "w": 0.52,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "3",
+        "kind": "list_item",
+        "text": "ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.41,
+          "y": 0.36,
+          "w": 0.18,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "4",
+        "kind": "list_item",
+        "text": "ဓမ္မံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.41,
+          "y": 0.47,
+          "w": 0.18,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "5",
+        "kind": "list_item",
+        "text": "သင်္ဃံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.4,
+          "y": 0.58,
+          "w": 0.2,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "6",
+        "kind": "list_item",
+        "text": "ဒုတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.37,
+          "y": 0.69,
+          "w": 0.27,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "7",
+        "kind": "list_item",
+        "text": "တတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.36,
+          "y": 0.8,
+          "w": 0.29,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 35617,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12172,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2061,
+    "reasoning_output_tokens": 1552
+  }
+}

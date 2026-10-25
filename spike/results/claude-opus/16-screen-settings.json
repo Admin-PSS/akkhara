@@ -1,0 +1,153 @@
+{
+  "page": "16-screen-settings",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဆက်တင်များ\nဘာသာစကား\nမြန်မာ\nအကြောင်းကြားချက်များ\nကိုယ်ရေးအချက်အလက် လုံခြုံရေး\nအကူအညီ နှင့် တုံ့ပြန်ချက်\nအကောင့်မှ ထွက်မည်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆက်တင်များ",
+        "region": {
+          "x": 0.04,
+          "y": 0.07,
+          "w": 0.3,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "ဘာသာစကား",
+        "region": {
+          "x": 0.04,
+          "y": 0.24,
+          "w": 0.22,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "other",
+        "text": "မြန်မာ",
+        "region": {
+          "x": 0.85,
+          "y": 0.24,
+          "w": 0.12,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "အကြောင်းကြားချက်များ",
+        "region": {
+          "x": 0.04,
+          "y": 0.39,
+          "w": 0.38,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေး",
+        "region": {
+          "x": 0.04,
+          "y": 0.53,
+          "w": 0.55,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "အကူအညီ နှင့် တုံ့ပြန်ချက်",
+        "region": {
+          "x": 0.04,
+          "y": 0.68,
+          "w": 0.48,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "other",
+        "text": "အကောင့်မှ ထွက်မည်",
+        "region": {
+          "x": 0.04,
+          "y": 0.83,
+          "w": 0.34,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Dark-themed settings menu screenshot. \"မြန်မာ\" is the current language value, shown in blue on the right of the language row."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14085,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0336828,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1585,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1025,
+      "output_tokens_details": {
+        "thinking_tokens": 288
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1585,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1025,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1585,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1585
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 12000
+  }
+}

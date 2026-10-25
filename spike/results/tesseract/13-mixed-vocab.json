@@ -1,0 +1,17 @@
+{
+  "page": "13-mixed-vocab",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "English - Myanmar Vocabulary\r\napple - ပန်းသီး\r\n\r\nbook - စာအုပ်\r\n\r\ncomputer — ကွန်ပျူတာ\r\n\r\nschool - ကျောင်း\r\n\r\nship - သင်္ဘော\r\n\r\nteacher - ဆရာ\r\n\r\nwater — ရေ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 987,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

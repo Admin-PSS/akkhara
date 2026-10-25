@@ -1,0 +1,17 @@
+{
+  "page": "02-clean-weather",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "038007 သတင်း\r\nရာသဥတု\r\n\r\ncog င္လ ကျ Q, ငင ငလူ. င္ဝ. င ဓ ye\r\nရန်ကုန်မြို့တွင် ယနေ့ နံနကပုငံးခွ မုံးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယံပုင်းတွငံ ရာသံဥတု သာယာခဲ့သည်#\r\n\r\nဝ့ c cf. 8.8, S ခန္ဗ်မန်းခက် ၃ မျ ကျး\r\n\r\nမုံးလေဝသနှင့် ဇလဗေဒ ညွှနံကှားမှုဦးစံးဌာန~ဓါ ခန့မှနးချက်အရ လာမညံ့ သုံးရက်အတွင်း ကမႈရုံးတန်း\r\nင္ဝ ce မျူ is 2 er co ec’\r\n\r\nဒေသများတွငံ မုံးသည်းထနံစွာ ရွာနုငံသည်# ရေကြောငးသွားလာမှုကုု သတိပြုရန် လုံအပသညံ#",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1924,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

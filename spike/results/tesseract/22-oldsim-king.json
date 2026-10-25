@@ -1,0 +1,17 @@
+{
+  "page": "22-oldsim-king",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ထိုမင်းကြီးသည် တိုင်းပြည်ကို တရားနှင့်အညီ အုပ်ချုပ်တော်မူစါး ပြည်သူပြည်သားတို့သည်\r\nတည်ထားကိုးကွယ်တော်မူစါး",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 637,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

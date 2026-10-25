@@ -1,0 +1,17 @@
+{
+  "page": "11-mixed-unicode",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "Myanmar Unicode\r\n\r\n) သည် Unicode Standard ဇ် Myanmar block\r\n\r\nQo\r\n\r\nMyanmar Unicode (မြန်မာယူနီကု\r\n\r\nZawagyi font ကိ ၂၀၁၉ ခနှစ် မတိင်မီက အ အပြား အသုံးပြ ခဲ့ကြသ Si ယခအခါ Unicode သိ\r\ngy ဥ ၂၀၁၉ ခုနှ i များ ° ပြု့ ည ဘ to\r\n\r\nမ\r\nပြောင်းလဲ အသုံးပြုနေကြပြီ ဖြစ်သည်;",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1367,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

@@ -1,0 +1,88 @@
+{
+  "page": "23-oldsim-bagan",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ပုဂံ\nသမိုင်းဝင် ပုဂံမြို့တွင် စေတီပုထိုး ထောင်ပေါင်းများစွာ ရှိသည်။ အနော်ရထာမင်းလက်ထက်တွင် ထေရဝါဒ ဗုဒ္ဓဘာသာ ထွန်းကားလာခဲ့သည်။ ကျန်စစ်သားမင်းသည် အာနန္ဒာဘုရားကို တည်ထားခဲ့သည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပုဂံ",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.04,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သမိုင်းဝင် ပုဂံမြို့တွင် စေတီပုထိုး ထောင်ပေါင်းများစွာ ရှိသည်။ အနော်ရထာမင်းလက်ထက်တွင် ထေရဝါဒ ဗုဒ္ဓဘာသာ ထွန်းကားလာခဲ့သည်။ ကျန်စစ်သားမင်းသည် အာနန္ဒာဘုရားကို တည်ထားခဲ့သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.42,
+          "w": 0.84,
+          "h": 0.27
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Slightly noisy image; text fairly clear."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8369,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0128531,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1986,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 466,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1986,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 466,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1986,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1986
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6243
+  }
+}

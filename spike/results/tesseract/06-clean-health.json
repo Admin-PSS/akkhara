@@ -1,0 +1,17 @@
+{
+  "page": "06-clean-health",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "¢ Dy ချ\r\niy င ဓ. Q S20]\r\n၁# ကျန်းမာရေးနှင့် ညံညွတံသော အစားအစာများကို စားသုးပါ#\r\n\r\nမျး ¢ c.f, Sol\r\nJl နေ့စဉ် မဲနစံ ၃၀ ခနဲ့ လေ့ကျငံ်ခနံး ပြုလုပ်ပါ I\r\nင\r\n\r\nQu ရေကို ကျိုချက်ပြီးမှ သောက်သုံးပါ\r\n\r\nမျိုး c I\r\n၄႔ COMA) 800) ငဲ့ မက္ဘာခဏ ဆေးကြောပါ!\r\n\r\nင c 2 ဓ 9 oC ¢\r\n၅# တစညလျှငဲ ၇ နာရမှ ၈ နာရဲအထံ အံပ်စကပါ#",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 2103,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

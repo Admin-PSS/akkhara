@@ -1,0 +1,7 @@
+{
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "auto",
+  "prep": "none"
+}

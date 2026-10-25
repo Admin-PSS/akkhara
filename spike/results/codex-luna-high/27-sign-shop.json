@@ -1,0 +1,66 @@
+{
+  "page": "27-sign-shop",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာ စတိုးဆိုင်\nဖုန်း: ၀၉ ၇၉၆ ၁၉၆ ၁၂",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလာ စတိုးဆိုင်",
+        "region": {
+          "x": 0.18,
+          "y": 0.25,
+          "w": 0.63,
+          "h": 0.27
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဖုန်း: ၀၉ ၇၉၆ ၁၉၆ ၁၂",
+        "region": {
+          "x": 0.29,
+          "y": 0.59,
+          "w": 0.41,
+          "h": 0.12
+        },
+        "uncertain": [
+          {
+            "start": 7,
+            "end": 10,
+            "alternatives": [
+              "၇၉၆",
+              "၇၉၈"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 22700,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11571,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 904,
+    "reasoning_output_tokens": 724
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "page": "02-clean-weather",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "င\r\nOD သတငး\r\n\r\nရာသီဥ\r\n\r\nင\r\n\r\nလ\r\n\r\nင\r\n\r\nခုကအရ လာမ\r\n\r\n°\r\n၀\r\n\r\n$05\r\n\r\nဓ\r\nစ\r\n\r\nညွှန်ကြားမှုဦ\r\n\r\nင\r\nလေဝသနှင့ ဇလဗေဒ\r\n\r\n°\r\nဝ\r\n\r\nဝ\r\nမူ\r\nl\r\n\r\nဝ\r\n၀\r\n\r\nသာ\r\nဝ\r\n\r\n°\r\nဝ\r\n\r\nင\r\nင\r\n\r\nကြာ\r\n\r\nသည်; eae\r\n\r\nင\r\nCc\r\n\r\nOw",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1702,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

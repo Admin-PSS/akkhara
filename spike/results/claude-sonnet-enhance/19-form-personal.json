@@ -1,0 +1,167 @@
+{
+  "page": "19-form-personal",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ကိုယ်ရေးအချက်အလက်\nအမည် – ဦးအောင်ကျော်မြင့်\nမွေးသက္ကရာဇ် – ၁၂-၀၃-၁၉၈၅\nဖုန်း – ၀၉-၄၂၀ ၁၂၃ ၄၅၆\nလိပ်စာ – အမှတ် ၄၅၊ ဗိုလ်ချုပ်လမ်း၊ ၇ ရပ်ကွက်၊ ဝါးတန်းမြို့နယ်\nဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကိုယ်ရေးအချက်အလက်",
+        "region": {
+          "x": 0.082,
+          "y": 0.14,
+          "w": 0.26,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "အမည် – ဦးအောင်ကျော်မြင့်",
+        "region": {
+          "x": 0.082,
+          "y": 0.28,
+          "w": 0.22,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မွေးသက္ကရာဇ် – ၁၂-၀၃-၁၉၈၅",
+        "region": {
+          "x": 0.082,
+          "y": 0.4,
+          "w": 0.24,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 19,
+            "end": 25,
+            "alternatives": [
+              "၁၂-၀၃-၁၉၈၅",
+              "၁၂-၀၃-၁၉၈၅"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဖုန်း – ၀၉-၄၂၀ ၁၂၃ ၄၅၆",
+        "region": {
+          "x": 0.082,
+          "y": 0.52,
+          "w": 0.2,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 7,
+            "end": 22,
+            "alternatives": [
+              "၀၉-၄၂၀ ၁၂၃ ၄၅၆",
+              "၀၉-၄၂၀ ၁၂၃ ၄၅၆"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "လိပ်စာ – အမှတ် ၄၅၊ ဗိုလ်ချုပ်လမ်း၊ ၇ ရပ်ကွက်၊ ဝါးတန်းမြို့နယ်",
+        "region": {
+          "x": 0.082,
+          "y": 0.63,
+          "w": 0.5,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 15,
+            "end": 17,
+            "alternatives": [
+              "၄၅",
+              "၄၅"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+        "region": {
+          "x": 0.082,
+          "y": 0.75,
+          "w": 0.36,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Digits in the date, phone and address are small and hard to read, so those readings are best guesses."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10877,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0253811,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 3878,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 962,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 3878,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 962,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 3878,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3878
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 8840
+  }
+}

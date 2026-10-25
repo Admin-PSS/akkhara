@@ -1,0 +1,280 @@
+{
+	"version": 1,
+	"notes": "Synthetic pages are rendered from gt/*.txt by spike/scripts/render.ts, so their ground truth is exact. Real pages must be photographed or scanned and transcribed by hand; drop the image in pages/ and the transcription in gt/.",
+	"pages": [
+		{
+			"id": "01-clean-language",
+			"category": "clean_print",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "noto",
+			"size": 26
+		},
+		{
+			"id": "02-clean-weather",
+			"category": "clean_print",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "padauk",
+			"size": 24
+		},
+		{
+			"id": "03-clean-school",
+			"category": "clean_print",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "mmtext",
+			"size": 24
+		},
+		{
+			"id": "04-clean-farming",
+			"category": "clean_print",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "notoserif",
+			"size": 24
+		},
+		{
+			"id": "05-clean-story",
+			"category": "clean_print",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "padauk",
+			"size": 18
+		},
+		{
+			"id": "06-clean-health",
+			"category": "clean_print",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "noto",
+			"size": 22
+		},
+		{
+			"id": "07-pali-namo",
+			"category": "pali",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "padauk",
+			"size": 28,
+			"align": "center"
+		},
+		{
+			"id": "08-pali-mangala",
+			"category": "pali",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "notoserif",
+			"size": 24
+		},
+		{
+			"id": "09-pali-itipiso",
+			"category": "pali",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "noto",
+			"size": 24
+		},
+		{
+			"id": "10-pali-nissaya",
+			"category": "pali",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "mmtext",
+			"size": 22
+		},
+		{
+			"id": "11-mixed-unicode",
+			"category": "mixed",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "noto",
+			"size": 24
+		},
+		{
+			"id": "12-mixed-meeting",
+			"category": "mixed",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "padauk",
+			"size": 24
+		},
+		{
+			"id": "13-mixed-vocab",
+			"category": "mixed",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "mmtext",
+			"size": 24
+		},
+		{
+			"id": "14-mixed-tech",
+			"category": "mixed",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "notoserif",
+			"size": 22
+		},
+		{
+			"id": "15-screen-chat",
+			"category": "screenshot",
+			"source": "synthetic",
+			"template": "chat",
+			"font": "mmtext",
+			"size": 17
+		},
+		{
+			"id": "16-screen-settings",
+			"category": "screenshot",
+			"source": "synthetic",
+			"template": "settings",
+			"font": "noto",
+			"size": 16,
+			"dark": true
+		},
+		{
+			"id": "17-screen-post",
+			"category": "screenshot",
+			"source": "synthetic",
+			"template": "post",
+			"font": "padauk",
+			"size": 16
+		},
+		{
+			"id": "18-screen-error",
+			"category": "screenshot",
+			"source": "synthetic",
+			"template": "dialog",
+			"font": "mmtext",
+			"size": 16
+		},
+		{
+			"id": "19-form-personal",
+			"category": "form",
+			"source": "synthetic",
+			"template": "form",
+			"font": "noto",
+			"size": 22
+		},
+		{
+			"id": "20-form-prices",
+			"category": "form",
+			"source": "synthetic",
+			"template": "table",
+			"font": "padauk",
+			"size": 22
+		},
+		{
+			"id": "21-oldsim-preface",
+			"category": "old_print_sim",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "notoserif",
+			"size": 22,
+			"degrade": {
+				"blur": 0.7,
+				"contrast": 0.75,
+				"sepia": 0.6,
+				"noise": 0.35,
+				"rotate": 1.2
+			}
+		},
+		{
+			"id": "22-oldsim-king",
+			"category": "old_print_sim",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "padauk",
+			"size": 20,
+			"degrade": {
+				"blur": 1.0,
+				"contrast": 0.6,
+				"sepia": 0.8,
+				"noise": 0.45,
+				"rotate": -0.8
+			}
+		},
+		{
+			"id": "23-oldsim-bagan",
+			"category": "old_print_sim",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "mmtext",
+			"size": 18,
+			"degrade": {
+				"blur": 0.6,
+				"contrast": 0.55,
+				"sepia": 0.5,
+				"noise": 0.3,
+				"rotate": 2.0,
+				"scale": 0.6
+			}
+		},
+		{
+			"id": "24-oldsim-metta",
+			"category": "old_print_sim",
+			"source": "synthetic",
+			"template": "doc",
+			"font": "notoserif",
+			"size": 24,
+			"degrade": {
+				"blur": 1.3,
+				"contrast": 0.5,
+				"sepia": 0.9,
+				"noise": 0.5,
+				"rotate": -1.5
+			}
+		},
+		{
+			"id": "25-sign-nosmoking",
+			"category": "sign",
+			"source": "synthetic",
+			"template": "sign",
+			"font": "padauk",
+			"size": 64,
+			"colors": ["#c62828", "#ffffff"],
+			"degrade": { "blur": 0.5, "noise": 0.25, "skew": 8 }
+		},
+		{
+			"id": "26-sign-street",
+			"category": "sign",
+			"source": "synthetic",
+			"template": "sign",
+			"font": "noto",
+			"size": 54,
+			"colors": ["#1b5e20", "#ffffff"],
+			"degrade": { "blur": 0.8, "noise": 0.3, "skew": -12 }
+		},
+		{
+			"id": "27-sign-shop",
+			"category": "sign",
+			"source": "synthetic",
+			"template": "sign",
+			"font": "mmtext",
+			"size": 58,
+			"colors": ["#fdd835", "#1a237e"],
+			"degrade": { "blur": 0.6, "noise": 0.3, "skew": 6 }
+		},
+		{
+			"id": "28-real-handwriting-1",
+			"category": "handwriting",
+			"source": "real",
+			"status": "needed",
+			"want": "A handwritten Burmese note or letter, phone photo, 5-10 lines."
+		},
+		{
+			"id": "29-real-handwriting-2",
+			"category": "handwriting",
+			"source": "real",
+			"status": "needed",
+			"want": "Handwriting in a different hand, e.g. a notebook page or form filled by hand."
+		},
+		{
+			"id": "30-real-zawgyi-era-scan",
+			"category": "zawgyi_era_scan",
+			"source": "real",
+			"status": "needed",
+			"want": "A scan of a page printed in the Zawgyi era (roughly 2005-2019) or an older letterpress book."
+		}
+	]
+}

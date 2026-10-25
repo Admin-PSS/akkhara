@@ -1,0 +1,17 @@
+{
+  "page": "11-mixed-unicode",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "Myanmar Unicode\r\n\r\nMyanmar Unicode (မြန်မာယူနီကုဒ်) သည် Unicode Standard ef Myanmar block\r\nင ချ င\r\n\r\n(၂+1000-(၂+109[5) တွငံ ပါဝင်သည်!\r\n\r\nZawgyi font ကို၂၀၁၉ ခုနှစ် မတိုင်မီက အများအပြား အသုံးပြုခဲ့ကြသည်; ယခုအခါ Unicode သို့\r\n\r\nပြောင်းလဲ အသုံးပြုနေကြပြီ ဖြစ်သည်;",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1221,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

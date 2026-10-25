@@ -1,0 +1,76 @@
+{
+  "page": "24-oldsim-metta",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "မေတ္တာပိုင်း\nသဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီဃာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+  "parsed": {
+    "page_language": [
+      "Burmese",
+      "Pali"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မေတ္တာပိုင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.28,
+          "w": 0.11,
+          "h": 0.25
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "မေတ္တာပိုင်း",
+              "မေတ္တာပို့"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီဃာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+        "region": {
+          "x": 0.08,
+          "y": 0.56,
+          "w": 0.82,
+          "h": 0.2
+        },
+        "uncertain": [
+          {
+            "start": 31,
+            "end": 34,
+            "alternatives": [
+              "ဇ္ဇာ",
+              "ဇ္ဈာ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 31896,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11299,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1693,
+    "reasoning_output_tokens": 1439
+  }
+}

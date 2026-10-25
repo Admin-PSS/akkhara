@@ -1,0 +1,17 @@
+{
+  "page": "24-oldsim-metta",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ခေတ္တာငို့\r\n\r\nသဗ္ဗေ သတ္တာ အဝေရာ တောန္တုး အဗျာ၀ဇ္ဇာ တောန္ဘူး အနိဃာ တောင္ဘု သုစိ အတ္တာနံ ၀ရိတရန္တုး",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 922,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

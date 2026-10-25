@@ -1,0 +1,17 @@
+{
+  "page": "18-screen-error",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ချိတ်ဆက်မှု မအောင်မြင်ပါ\r\n\r\nင င ၀ ¢ ¢ ၀ င ဓ Ce\r\nအငတာနက ချတဆကဓမှုကု စစဆေးပပု ထပမ\r\n\r\nကြိုးစားပါ# |\r\n\r\nပယ်ဖျက်မည် ထပ်ကြိုးစားမည်",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 856,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

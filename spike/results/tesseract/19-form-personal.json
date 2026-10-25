@@ -1,0 +1,17 @@
+{
+  "page": "19-form-personal",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ကိုယ်ရေးအချက်အလက်\r\ni ရးအချ\r\n\r\nင္သ ဓ င္လ ်မြင့်\r\nအမည - ဦးအောငကျော မြင့်\r\n\r\nမွေးသက္ကရာဇ် - ၁၂-၀၃-၁၉၈၅\r\n\r\nSon. ချြ\r\nဖုန်း -- ၀၉၄၂၀ ၁၂၃ ၄၅\r\n\r\noc c Qc ¢ oc Sa051 ဝါးတန်းမြိနယ်\r\nလပစာ — အမှတံ ၄၅! ဗုုလံချုပ်လမႈ ၇ ရပကွကၢ ဝ းတန်းမြို့နယ်\r\n\r\nဦးဝင်းနိုင် ကိုယ်စား လက်မှတ်ရေးထိုးသည်#\r\nဦးဝငးနုင၈ၢ ကုယစား မှတရေးထုးသည",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1233,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

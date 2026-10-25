@@ -1,0 +1,17 @@
+{
+  "page": "15-screen-chat",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "€ J ဓ ¢ oc လျှ\r\nမဂလာပ နေ့ ဘယအချန 6OQ000\r\n\r\n5:12 PM\r\n\r\n၀\r\nပ\r\n\r\ncs\r\n\r\nCc င\r\nဟုတ်ကဲ့ ခဏနေ တွေ့မယ်",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 785,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

@@ -1,0 +1,17 @@
+{
+  "page": "21-oldsim-preface",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "နိဒါန်း\r\n\r\nဤတျင်းတို မြန်ဓာသတ္တရာဇိ ၁၂၉၀ pias စံနိင်ထုတိဧ၀သည်# စာဖတ်သူတို့သည် ဤကျမ်းထို\r\n၀ရုတစိုတ် ဖတ်ရှုတြဝါတုန်ၢ ဤသို့ ဖတ်ရှုခြင်းဖြင့် အကျိုးများစွာ ရရှိဝေလိမ့်မည်း",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 735,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

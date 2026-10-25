@@ -1,0 +1,17 @@
+{
+  "page": "08-pali-mangala",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "€ ¢\r\nဓမပလသုတ\r\n\r\n@6 စေ သတိံ - စတီ 20003 ဘဝဝါ သာဝတ္သီလံ ဝိတရတိ ဧေတဝနေ အနာထဝိဏိကဿ အာ\r\nသု တ္ထ ရ န အနာထဝတ္ဍ ရာ\r\n\r\nGoll\r\n\r\nအသေဝနာ >) ဗာလာနႆ! ပဏ္ဍိတာနဉ္စ သေဝနာ1\r\n\r\nဂူဇာ စ ဂူဇနေယျာနံ! ဧတံ 6009926",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1298,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

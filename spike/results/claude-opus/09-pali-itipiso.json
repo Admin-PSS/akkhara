@@ -1,0 +1,111 @@
+{
+  "page": "09-pali-itipiso",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားဂုဏ်တော်\nဣတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္ဗုဒ္ဓေါ ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။\nမနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "pi"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားဂုဏ်တော်",
+        "region": {
+          "x": 0.08,
+          "y": 0.23,
+          "w": 0.2,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဣတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္ဗုဒ္ဓေါ ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.4,
+          "w": 0.83,
+          "h": 0.23
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.69,
+          "w": 0.4,
+          "h": 0.09
+        },
+        "uncertain": [
+          {
+            "start": 4,
+            "end": 7,
+            "alternatives": [
+              "ဗ္ဗင်္ဂ",
+              "ဗ္ဗဂ်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "I transcribed the page as Unicode. It has a heading and two Pali passages: the Itipiso verse and the opening line of Dhammapada verse 1. In \"ပုဗ္ဗင်္ဂမာ\" the kinzi rendering on ဂ is a little unclear, so I recorded it as uncertain."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 17112,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0423068,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1893,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1333,
+      "output_tokens_details": {
+        "thinking_tokens": 578
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1893,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1333,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1893,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1893
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 14627
+  }
+}

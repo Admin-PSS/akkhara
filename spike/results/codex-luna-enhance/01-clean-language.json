@@ -1,0 +1,70 @@
+{
+  "page": "01-clean-language",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မြန်မာဘာသာစကား:\nမြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။\nစာလုံးများသည် စက်ဝိုင်းပုံသဏ္ဌာန် ရှိကြပြီး မြန်မာ၊ သရ နှင့် မြန်မာ့တူများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စာလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြန်မာဘာသာစကား:",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.26,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.82,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာလုံးများသည် စက်ဝိုင်းပုံသဏ္ဌာန် ရှိကြပြီး မြန်မာ၊ သရ နှင့် မြန်မာ့တူများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စာလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.55,
+          "w": 0.83,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13868,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13363,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 325,
+    "reasoning_output_tokens": 0
+  }
+}

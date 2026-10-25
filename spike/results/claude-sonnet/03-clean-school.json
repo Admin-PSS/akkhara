@@ -1,0 +1,101 @@
+{
+  "page": "03-clean-school",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ကျောင်းတစ်နေ့\nကျောင်းသားများသည် နံနက် ကိုးနာရီတွင် စာသင်ခန်းထဲသို့ ဝင်ရောက်ကြသည်။ ဆရာမက မြန်မာစာ၊ သင်္ချာ၊ အင်္ဂလိပ်စာ နှင့် သိပ္ပံ ဘာသာရပ်များကို သင်ကြားပေးသည်။\nပညာရေး အဆင့်အတန်း မြင့်တင်ရေးအတွက် စာကြည့်တိုက်တွင် စာအုပ်အသစ်များ ထပ်မံဖြည့်စွက်ထားသည်။ ကျောင်းဆင်းချိန်တွင် ကလေးများသည် ပျော်ရွှင်စွာ အိမ်ပြန်ကြသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကျောင်းတစ်နေ့",
+        "region": {
+          "x": 0.08,
+          "y": 0.19,
+          "w": 0.18,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ကျောင်းသားများသည် နံနက် ကိုးနာရီတွင် စာသင်ခန်းထဲသို့ ဝင်ရောက်ကြသည်။ ဆရာမက မြန်မာစာ၊ သင်္ချာ၊ အင်္ဂလိပ်စာ နှင့် သိပ္ပံ ဘာသာရပ်များကို သင်ကြားပေးသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.35,
+          "w": 0.83,
+          "h": 0.19
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ပညာရေး အဆင့်အတန်း မြင့်တင်ရေးအတွက် စာကြည့်တိုက်တွင် စာအုပ်အသစ်များ ထပ်မံဖြည့်စွက်ထားသည်။ ကျောင်းဆင်းချိန်တွင် ကလေးများသည် ပျော်ရွှင်စွာ အိမ်ပြန်ကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.6,
+          "w": 0.83,
+          "h": 0.19
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13188,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.014541100000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1953,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 648,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1953,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 648,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1953,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1953
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 9785
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "page": "01-clean-language",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မြန်မာဘာသာစကား\r\n\r\n¢ စြ ဖျ ¢ ဝ 4 2 onde. ° is is ¢ °\r\nမြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံဇါ ဒီသုးဘာသာစကား ဖြစ်သည်; မြန်မာအက္ခရာကို\r\nပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်#\r\n\r\nငြ ၁ င္သ COC 2 ဖျ. ° င ဗျ ဖျာ ek és\r\nကွက်\r\n\r\nရေးသားကြသည်# စကားလုံးများကြားတွင်\r\n\r\n(ဤ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1199,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

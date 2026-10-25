@@ -1,0 +1,71 @@
+{
+  "page": "11-mixed-unicode",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "Myanmar Unicode\nMyanmar Unicode (မြန်မာယူနီကုဒ်) သည် Unicode Standard ၏ Myanmar block (U+1000–U+109F) တွင် ပါဝင်သည်။\nZawgyi font ကို ၂၀၀၀ ခုနှစ် နောက်ပိုင်းက အများအပြား အသုံးပြုခဲ့ကြသည်။ ယနေ့အထိ Unicode သို့ ပြောင်းလဲ အသုံးပြုနေကြပြီ ဖြစ်သည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese",
+      "English"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "Myanmar Unicode",
+        "region": {
+          "x": 0.08,
+          "y": 0.19,
+          "w": 0.26,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Myanmar Unicode (မြန်မာယူနီကုဒ်) သည် Unicode Standard ၏ Myanmar block (U+1000–U+109F) တွင် ပါဝင်သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.35,
+          "w": 0.74,
+          "h": 0.19
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Zawgyi font ကို ၂၀၀၀ ခုနှစ် နောက်ပိုင်းက အများအပြား အသုံးပြုခဲ့ကြသည်။ ယနေ့အထိ Unicode သို့ ပြောင်းလဲ အသုံးပြုနေကြပြီ ဖြစ်သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.59,
+          "w": 0.83,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13336,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13284,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 273,
+    "reasoning_output_tokens": 0
+  }
+}

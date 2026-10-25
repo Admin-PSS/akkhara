@@ -1,0 +1,69 @@
+{
+  "page": "24-oldsim-metta",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ဝေဒနာ\nသမု သမု အစေတော ဘော။ အမျိုးတော ဘော။ အနိစ္စတော ဘော။ သု အတ္တနိ ပဝိတရဉာ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unknown",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဝေဒနာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.26,
+          "w": 0.1,
+          "h": 0.22
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သမု သမု အစေတော ဘော။ အမျိုးတော ဘော။ အနိစ္စတော ဘော။ သု အတ္တနိ ပဝိတရဉာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.51,
+          "w": 0.82,
+          "h": 0.2
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 39,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "ပုံနှိပ်စာလုံးများ မှုန်ဝါးနေသဖြင့် စာသားကို သေချာမဖတ်နိုင်ပါ။"
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 24601,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12618,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1026,
+    "reasoning_output_tokens": 786
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "page": "25-sign-nosmoking",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "sign",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ဆေးလိပ် မသောက်ရ\nNo Smoking",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆေးလိပ် မသောက်ရ",
+        "region": {
+          "x": 0.157,
+          "y": 0.294,
+          "w": 0.671,
+          "h": 0.249
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "No Smoking",
+        "region": {
+          "x": 0.38,
+          "y": 0.604,
+          "w": 0.239,
+          "h": 0.082
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11343,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12576,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 140,
+    "reasoning_output_tokens": 0
+  }
+}

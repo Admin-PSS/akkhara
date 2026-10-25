@@ -1,0 +1,140 @@
+{
+  "page": "19-form-personal",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ကိုယ်ရေးအချက်အလက်\nအမည် – ဦးအောင်ကျော်မြင့်\nမွေးသက္ကရာဇ် – ၁၂-၀၃-၁၉၈၅\nဖုန်း – ၀၉-၄၂၀ ၁၂၃ ၄၅၆\nလိပ်စာ – အမှတ် ၄၅၊ ဗိုလ်ချုပ်လမ်း၊ ၇ ရပ်ကွက်၊ ဝါးတန်းမြို့နယ်\nဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကိုယ်ရေးအချက်အလက်",
+        "region": {
+          "x": 0.08,
+          "y": 0.16,
+          "w": 0.27,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "အမည် – ဦးအောင်ကျော်မြင့်",
+        "region": {
+          "x": 0.08,
+          "y": 0.28,
+          "w": 0.23,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "မွေးသက္ကရာဇ် – ၁၂-၀၃-၁၉၈၅",
+        "region": {
+          "x": 0.08,
+          "y": 0.4,
+          "w": 0.25,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "ဖုန်း – ၀၉-၄၂၀ ၁၂၃ ၄၅၆",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.21,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "လိပ်စာ – အမှတ် ၄၅၊ ဗိုလ်ချုပ်လမ်း၊ ၇ ရပ်ကွက်၊ ဝါးတန်းမြို့နယ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.64,
+          "w": 0.51,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.76,
+          "w": 0.37,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The page is a personal details form in Myanmar Unicode. It has a heading, four fields (name, date of birth, phone and address) and a closing line saying the form was signed on someone else's behalf. In the address, \"၇ ရပ်ကွက်\" is read as the digit ၇ and \"ဝါးတန်း\" starts with the letter ဝ. No text looked like instructions."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 18707,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0460468,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2093,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1440,
+      "output_tokens_details": {
+        "thinking_tokens": 551
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2093,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1440,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 2093,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2093
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 16617
+  }
+}

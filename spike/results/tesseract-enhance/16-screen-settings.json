@@ -1,0 +1,17 @@
+{
+  "page": "16-screen-settings",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ဘာသာစကား\r\n\r\n32093208 င့် တုံ့ပြန် က်\r\nအည နှင့ တျပြနချ\r\n\r\nင္လ cof",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 718,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

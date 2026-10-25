@@ -1,0 +1,17 @@
+{
+  "page": "21-oldsim-preface",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "နိဒါန်း\r\n\r\nDAE မြန်မာသတ္ကရာဇိ ၁၂၉၀ ငြည့်နှစ်တွင် ဂုံနှိဝ်ထုတ်ဝေသည်# စာဖတ်သူတို့သည် ဤကျမ်းတို",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 984,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

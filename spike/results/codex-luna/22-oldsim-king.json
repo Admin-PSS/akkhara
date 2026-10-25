@@ -1,0 +1,73 @@
+{
+  "page": "22-oldsim-king",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "တိုင်းကြီးသည် တိုင်းပြည်ကို တရားနည်းနည်း အနှစ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည် လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြလေသည်။ နှင်းတောအိမ်တွင် စိတ်တော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "တိုင်းကြီးသည် တိုင်းပြည်ကို တရားနည်းနည်း အနှစ်ချုပ်တော်မူ၏။ ပြည်သူပြည်သားတို့သည် လည်း ငြိမ်းချမ်းစွာ နေထိုင်ကြလေသည်။ နှင်းတောအိမ်တွင် စိတ်တော်ကြီး တစ်ဆူကို တည်ထားကိုးကွယ်တော်မူ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.24,
+          "w": 0.79,
+          "h": 0.47
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "တိုင်းပြည်"
+            ]
+          },
+          {
+            "start": 18,
+            "end": 30,
+            "alternatives": [
+              "တရားနည်းနာ"
+            ]
+          },
+          {
+            "start": 48,
+            "end": 56,
+            "alternatives": [
+              "တော်မူသည်"
+            ]
+          },
+          {
+            "start": 103,
+            "end": 112,
+            "alternatives": [
+              "နှင်းတော်အိမ်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13016,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11339,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 249,
+    "reasoning_output_tokens": 0
+  }
+}

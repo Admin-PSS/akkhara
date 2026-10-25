@@ -1,0 +1,84 @@
+{
+  "page": "08-pali-mangala",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာသုတ်\nဧဝံ မေ သုတံ – ဧကံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။\nအထခေါ အညတရာ ဒေဝတာ။\nယေန ဘဂဝါ တေနုပသင်္ကမိ။",
+  "parsed": {
+    "page_language": [
+      "Burmese",
+      "Pali"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလာသုတ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.14,
+          "w": 0.13,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဧဝံ မေ သုတံ – ဧကံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.32,
+          "w": 0.82,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အထခေါ အညတရာ ဒေဝတာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.57,
+          "w": 0.4,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ယေန ဘဂဝါ တေနုပသင်္ကမိ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.72,
+          "w": 0.35,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 42326,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11526,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2594,
+    "reasoning_output_tokens": 2266
+  }
+}

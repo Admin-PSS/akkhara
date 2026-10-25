@@ -1,0 +1,155 @@
+{
+  "page": "24-oldsim-metta",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "စေတော်ကို\nသမ္မ သတ္တ အဝေတေ ကောတေ။ အဓိရတော ကောတေ။ အနိယာ ကောတေ။ သုဓ အတ္ထိ ရိဂတေ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စေတော်ကို",
+        "region": {
+          "x": 0.08,
+          "y": 0.29,
+          "w": 0.11,
+          "h": 0.25
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 6,
+            "alternatives": [
+              "စေတော်ကို",
+              "စေတော်ပို"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သမ္မ သတ္တ အဝေတေ ကောတေ။ အဓိရတော ကောတေ။ အနိယာ ကောတေ။ သုဓ အတ္ထိ ရိဂတေ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.57,
+          "w": 0.84,
+          "h": 0.17
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": [
+              "သမ္မ",
+              "သမ"
+            ]
+          },
+          {
+            "start": 5,
+            "end": 9,
+            "alternatives": [
+              "သတ္တ",
+              "သတ္"
+            ]
+          },
+          {
+            "start": 10,
+            "end": 15,
+            "alternatives": [
+              "အဝေတေ",
+              "အဝေတေ"
+            ]
+          },
+          {
+            "start": 16,
+            "end": 22,
+            "alternatives": [
+              "ကောတေ",
+              "ကောတေ"
+            ]
+          },
+          {
+            "start": 23,
+            "end": 31,
+            "alternatives": [
+              "အဓိရတော",
+              "အဓိရတော"
+            ]
+          },
+          {
+            "start": 32,
+            "end": 38,
+            "alternatives": [
+              "ကောတေ",
+              "ကောတေ"
+            ]
+          },
+          {
+            "start": 39,
+            "end": 46,
+            "alternatives": [
+              "အနိယာ",
+              "အနိယာ"
+            ]
+          },
+          {
+            "start": 47,
+            "end": 53,
+            "alternatives": [
+              "ကောတေ",
+              "ကောတေ"
+            ]
+          },
+          {
+            "start": 54,
+            "end": 57,
+            "alternatives": [
+              "သုဓ",
+              "သုဓ"
+            ]
+          },
+          {
+            "start": 58,
+            "end": 63,
+            "alternatives": [
+              "အတ္ထိ",
+              "အတ္ထိ"
+            ]
+          },
+          {
+            "start": 64,
+            "end": 71,
+            "alternatives": [
+              "ရိဂတေ",
+              "ရိဂတေ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14286,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11297,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 458,
+    "reasoning_output_tokens": 0
+  }
+}

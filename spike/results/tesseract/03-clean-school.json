@@ -1,0 +1,17 @@
+{
+  "page": "03-clean-school",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "င္လ ဗျ\r\nကျောငးတစနေ့\r\nကျောင်းသားများသည် နံနက် ် ကိုး နား ရီတွင် စာသင်ခန်း 20508, ဖို့ ဝင်ရောက်ကြသည်; ဆရာမက မြန်မာ\r\n\r\nင 8 oc ချြ ငု ဝ ငက\r\nစား သချား အဂလပစာ နှင့ သပ္ပ ဘာသာရပများကု သင်ကြားပေးသည်#\r\n\r\nင one င coc i ¢ ငု c Co\r\nပညာရေး အဆင့္အတနႈး မြှင့်တင်ရေးအတွက် စာကြည့်တိုက်တွင် စာအပအသစမှား ထပမ\r\n> Je ဝံ i ဝ t",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1447,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

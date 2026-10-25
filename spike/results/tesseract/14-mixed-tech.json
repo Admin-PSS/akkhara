@@ -1,0 +1,17 @@
+{
+  "page": "14-mixed-tech",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "နည်းစညာ သတင်း\r\n\r\n2 ရ < eOCe _ ene io} sg x ချ\r\n\r\nSmartphone အသုံးဝြုသူ အရေအတွက်သည် ခြန်မာနိုင်ငံတွင် လျင်စြန်စွာ တိုးတတ်လာခဲ့သညံး\r\n‘| ¢ 29 og <\r\nFacebook! Viber နှင့ Telegram ope opleReSqpeaogSu\r\n\r\nWi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားငြီး password တို ရိုက်ထည့်ပါ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1257,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

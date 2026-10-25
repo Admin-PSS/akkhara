@@ -1,0 +1,57 @@
+{
+  "page": "23-oldsim-bagan",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "…\n…",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unknown",
+    "blocks": [
+      {
+        "id": "1",
+        "kind": "heading",
+        "text": "…",
+        "region": {
+          "x": 0.08,
+          "y": 0.2,
+          "w": 0.04,
+          "h": 0.14
+        },
+        "uncertain": [],
+        "illegible": true
+      },
+      {
+        "id": "2",
+        "kind": "paragraph",
+        "text": "…",
+        "region": {
+          "x": 0.08,
+          "y": 0.42,
+          "w": 0.82,
+          "h": 0.25
+        },
+        "uncertain": [],
+        "illegible": true
+      }
+    ],
+    "notes": "The text is too small and degraded to transcribe reliably."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 20920,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11466,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1136,
+    "reasoning_output_tokens": 994
+  }
+}

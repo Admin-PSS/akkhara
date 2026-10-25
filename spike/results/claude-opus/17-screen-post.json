@@ -1,0 +1,141 @@
+{
+  "page": "17-screen-post",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မြို့တော် စာကြည့်တိုက်\n၂ နာရီ\nစာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်ပါသည်။ ကလေးများအတွက် ပုံပြင်စာအုပ်များ၊ ကွန်ပျူတာခန်းနှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်။ အားလုံးကို ဖိတ်ကြားအပ်ပါသည်။\nLike\nComment\nShare",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြို့တော် စာကြည့်တိုက်",
+        "region": {
+          "x": 0.07,
+          "y": 0.11,
+          "w": 0.4,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "၂ နာရီ",
+        "region": {
+          "x": 0.07,
+          "y": 0.2,
+          "w": 0.12,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်ပါသည်။ ကလေးများအတွက် ပုံပြင်စာအုပ်များ၊ ကွန်ပျူတာခန်းနှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်။ အားလုံးကို ဖိတ်ကြားအပ်ပါသည်။",
+        "region": {
+          "x": 0.07,
+          "y": 0.33,
+          "w": 0.87,
+          "h": 0.36
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "Like",
+        "region": {
+          "x": 0.14,
+          "y": 0.82,
+          "w": 0.08,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "Comment",
+        "region": {
+          "x": 0.4,
+          "y": 0.82,
+          "w": 0.17,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "Share",
+        "region": {
+          "x": 0.77,
+          "y": 0.82,
+          "w": 0.11,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Social media post card. The timestamp starts with the Myanmar digit ၂, which is different from the letter ၂-like forms. The text is clear Unicode, and no readings were uncertain."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14847,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.038022799999999995,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1555,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1254,
+      "output_tokens_details": {
+        "thinking_tokens": 403
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1555,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1254,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1555,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1555
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 12866
+  }
+}

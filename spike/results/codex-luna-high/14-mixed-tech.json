@@ -1,0 +1,96 @@
+{
+  "page": "14-mixed-tech",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "အခြေပြု သတင်း\nSmartphone အသုံးပြု၍ အရေးအထောက်သည့် မြန်မာနိုင်ငံတွင် လျှပ်မြန်နှုန်း တိုးတက်လာသည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လုပ်ကြည့်ရမည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network ကို သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+  "parsed": {
+    "page_language": [
+      "မြန်မာ",
+      "English"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အခြေပြု သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.2,
+          "w": 0.21,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြု၍ အရေးအထောက်သည့် မြန်မာနိုင်ငံတွင် လျှပ်မြန်နှုန်း တိုးတက်လာသည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လုပ်ကြည့်ရမည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.38,
+          "w": 0.76,
+          "h": 0.2
+        },
+        "uncertain": [
+          {
+            "start": 22,
+            "end": 37,
+            "alternatives": [
+              "အရေးအထောက်အကူဖြစ်စေ",
+              "အရေးအထောက်သည့်"
+            ]
+          },
+          {
+            "start": 58,
+            "end": 69,
+            "alternatives": [
+              "လျှပ်စစ်မီး",
+              "လျှပ်မြန်နှုန်း"
+            ]
+          },
+          {
+            "start": 102,
+            "end": 117,
+            "alternatives": [
+              "လုပ်ကြည့်ရမည်",
+              "လုပ်ကြည့်ရသည်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network ကို သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.65,
+          "w": 0.67,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 28200,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11400,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2130,
+    "reasoning_output_tokens": 1771
+  }
+}

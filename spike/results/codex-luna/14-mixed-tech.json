@@ -1,0 +1,71 @@
+{
+  "page": "14-mixed-tech",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "အခြားသူ စကားဝှက်\nSmartphone အသုံးပြု၍ အရေးအကြောင်းသည့် မြန်မာနိုင်ငံတွင် လျှပ်စစ်နဲ့ တိုက်တက်လာသည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လုပ်ကြံရမည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network ကို သွားပြီး password ကို ရိုက်ထည့်။",
+  "parsed": {
+    "page_language": [
+      "Myanmar",
+      "English"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အခြားသူ စကားဝှက်",
+        "region": {
+          "x": 0.08,
+          "y": 0.2,
+          "w": 0.21,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြု၍ အရေးအကြောင်းသည့် မြန်မာနိုင်ငံတွင် လျှပ်စစ်နဲ့ တိုက်တက်လာသည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လုပ်ကြံရမည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.38,
+          "w": 0.75,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network ကို သွားပြီး password ကို ရိုက်ထည့်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.66,
+          "w": 0.69,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13373,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11400,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 265,
+    "reasoning_output_tokens": 0
+  }
+}

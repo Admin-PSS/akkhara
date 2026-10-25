@@ -1,0 +1,98 @@
+{
+  "page": "23-oldsim-bagan",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "၉။\nမင်းတုန်းမင်းကြီးက စေတီတော် ကောင်းကင်မြှောက်ရှိသည်။ အရင်ခေတ်ကလည်းတတ်နိုင် ရှေးက အရာရာ ကြွင်းကျန်သော သည် ကြွင်းလောင်းသမျှ အနုရူပတို့ကို တည်ဆောက်သည့်။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "၉။",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.03,
+          "h": 0.11
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မင်းတုန်းမင်းကြီးက စေတီတော် ကောင်းကင်မြှောက်ရှိသည်။ အရင်ခေတ်ကလည်းတတ်နိုင် ရှေးက အရာရာ ကြွင်းကျန်သော သည် ကြွင်းလောင်းသမျှ အနုရူပတို့ကို တည်ဆောက်သည့်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.44,
+          "w": 0.84,
+          "h": 0.22
+        },
+        "uncertain": [
+          {
+            "start": 12,
+            "end": 16,
+            "alternatives": [
+              "မင်းတုန်း",
+              "မင်းတုန်းမင်း"
+            ]
+          },
+          {
+            "start": 31,
+            "end": 35,
+            "alternatives": [
+              "စေတီတော်",
+              "စေတီတော်ကို"
+            ]
+          },
+          {
+            "start": 42,
+            "end": 48,
+            "alternatives": [
+              "ကောင်းကင်မြှောက်",
+              "ကောင်းကင်မျှောက်"
+            ]
+          },
+          {
+            "start": 75,
+            "end": 82,
+            "alternatives": [
+              "ကြွင်းကျန်သော",
+              "ကြွင်းကျန်တော်"
+            ]
+          },
+          {
+            "start": 108,
+            "end": 115,
+            "alternatives": [
+              "အနုရူပတို့",
+              "အနုရုပ်တို့"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "The degraded lettering makes several words uncertain; the transcription follows the visible glyphs as closely as possible."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 16714,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11072,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 360,
+    "reasoning_output_tokens": 0
+  }
+}

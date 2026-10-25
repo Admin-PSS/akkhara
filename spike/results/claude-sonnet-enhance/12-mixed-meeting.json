@@ -1,0 +1,137 @@
+{
+  "page": "12-mixed-meeting",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "အစည်းအဝေး ဖိတ်ကြားလွှာ\nရက်စွဲ – Monday, 4 November 2026\nအချိန် – နံနက် ၁၀:၀၀ နာရီ\nနေရာ – Conference Room B၊ ၃ လွှာ\nအကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အစည်းအဝေး ဖိတ်ကြားလွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.16,
+          "w": 0.3,
+          "h": 0.11
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရက်စွဲ – Monday, 4 November 2026",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.32,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အချိန် – နံနက် ၁၀:၀၀ နာရီ",
+        "region": {
+          "x": 0.08,
+          "y": 0.46,
+          "w": 0.23,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "နေရာ – Conference Room B၊ ၃ လွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.59,
+          "w": 0.32,
+          "h": 0.08
+        },
+        "uncertain": [
+          {
+            "start": 29,
+            "end": 30,
+            "alternatives": [
+              "၃",
+              "၃"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "အကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+        "region": {
+          "x": 0.08,
+          "y": 0.72,
+          "w": 0.6,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed page. In the venue line, the comma-like mark after B was read as ၊ and the digit as ၃ (it looks like ၃ in the image, slightly stylized)."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8740,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0215051,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 3589,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 690,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 3589,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 690,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 3589,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3589
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6487
+  }
+}

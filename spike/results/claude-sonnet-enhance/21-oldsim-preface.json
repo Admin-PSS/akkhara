@@ -1,0 +1,97 @@
+{
+  "page": "21-oldsim-preface",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "နိဒါန်း\nဤကျမ်းကို မြန်မာသက္ကရာဇ် ၁၂၉၀ ပြည့်နှစ်တွင် ပုံနှိပ်ထုတ်ဝေသည်။ စာဖတ်သူတို့သည် ဤကျမ်းကို ဂရုတစိုက် ဖတ်ရှုကြပါကုန်။ ဤသို့ ဖတ်ရှုခြင်းဖြင့် အကျိုးများစွာ ရရှိပေလိမ့်မည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နိဒါန်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.07,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဤကျမ်းကို မြန်မာသက္ကရာဇ် ၁၂၉၀ ပြည့်နှစ်တွင် ပုံနှိပ်ထုတ်ဝေသည်။ စာဖတ်သူတို့သည် ဤကျမ်းကို ဂရုတစိုက် ဖတ်ရှုကြပါကုန်။ ဤသို့ ဖတ်ရှုခြင်းဖြင့် အကျိုးများစွာ ရရှိပေလိမ့်မည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.44,
+          "w": 0.78,
+          "h": 0.23
+        },
+        "uncertain": [
+          {
+            "start": 22,
+            "end": 26,
+            "alternatives": [
+              "၁၃၉၀",
+              "၁၂၉၀"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Clean print, Unicode transcription. The year digits are slightly uncertain."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 9139,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0171771,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2917,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 526,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2917,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 526,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 2917,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2917
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 7036
+  }
+}

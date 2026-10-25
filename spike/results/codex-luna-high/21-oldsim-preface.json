@@ -1,0 +1,66 @@
+{
+  "page": "21-oldsim-preface",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "အမှာစာ\nဤကျမ်းကို မြန်မာသက္ကရာဇ် ၁၂၈၀ ပြည့်နှစ်တွင် ပုံနှိပ်ထုတ်ဝေသည်။ … အကျိုးများစွာ ရရှိလေမည်။",
+  "parsed": {
+    "page_language": [
+      "မြန်မာ"
+    ],
+    "script_encoding_seen": "unknown",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အမှာစာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.07,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဤကျမ်းကို မြန်မာသက္ကရာဇ် ၁၂၈၀ ပြည့်နှစ်တွင် ပုံနှိပ်ထုတ်ဝေသည်။ … အကျိုးများစွာ ရရှိလေမည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.41,
+          "w": 0.79,
+          "h": 0.29
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 8,
+            "alternatives": [
+              "ဤကျမ်းကို",
+              "ဤကြမ်းကို"
+            ]
+          }
+        ],
+        "illegible": true
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 29688,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11733,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1940,
+    "reasoning_output_tokens": 1730
+  }
+}

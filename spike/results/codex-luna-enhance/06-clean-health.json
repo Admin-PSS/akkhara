@@ -1,0 +1,117 @@
+{
+  "page": "06-clean-health",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ကျန်းမာရေး အကြံပြုချက်များ\n၁။ ကျန်းမာရေးနှင့် ညီညွတ်သော အစားအစာများကို စားသုံးပါ။\n၂။ နေ့စဉ် မိနစ် ၃၀ ခန့် လေ့ကျင့်ခန်း ပြုလုပ်ပါ။\n၃။ ရေကို ကျန်းကျန်းပြည့်မီ သောက်သုံးပါ။\n၄။ လက်ကို ဆပ်ပြာဖြင့် မကြာခဏ ဆေးကြောပါ။\n၅။ တစ်နေ့လျှင် ၇ နာရီမှ ၈ နာရီအထိ အိပ်စက်ပါ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကျန်းမာရေး အကြံပြုချက်များ",
+        "region": {
+          "x": 0.08,
+          "y": 0.14,
+          "w": 0.34,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "၁။ ကျန်းမာရေးနှင့် ညီညွတ်သော အစားအစာများကို စားသုံးပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.28,
+          "w": 0.49,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "၂။ နေ့စဉ် မိနစ် ၃၀ ခန့် လေ့ကျင့်ခန်း ပြုလုပ်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.39,
+          "w": 0.36,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "၃။ ရေကို ကျန်းကျန်းပြည့်မီ သောက်သုံးပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.5,
+          "w": 0.31,
+          "h": 0.06
+        },
+        "uncertain": [
+          {
+            "start": 8,
+            "end": 19,
+            "alternatives": [
+              "ကျန်းမာရေးနှင့် ညီညွတ်စွာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "၄။ လက်ကို ဆပ်ပြာဖြင့် မကြာခဏ ဆေးကြောပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.61,
+          "w": 0.39,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "၅။ တစ်နေ့လျှင် ၇ နာရီမှ ၈ နာရီအထိ အိပ်စက်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.72,
+          "w": 0.39,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 24435,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 13592,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1118,
+    "reasoning_output_tokens": 623
+  }
+}

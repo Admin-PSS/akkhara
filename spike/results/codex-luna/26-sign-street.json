@@ -1,0 +1,58 @@
+{
+  "page": "26-sign-street",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ရွှေတိဂုံဘုရားလမ်း\nShwedagon Pagoda Road",
+  "parsed": {
+    "page_language": [
+      "Burmese",
+      "English"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "1",
+        "kind": "other",
+        "text": "ရွှေတိဂုံဘုရားလမ်း",
+        "region": {
+          "x": 0.204,
+          "y": 0.314,
+          "w": 0.614,
+          "h": 0.24
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "2",
+        "kind": "other",
+        "text": "Shwedagon Pagoda Road",
+        "region": {
+          "x": 0.271,
+          "y": 0.593,
+          "w": 0.474,
+          "h": 0.078
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11494,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11573,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 344,
+    "reasoning_output_tokens": 194
+  }
+}

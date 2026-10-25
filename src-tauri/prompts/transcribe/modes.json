@@ -1,0 +1,7 @@
+{
+	"print": "Mode: printed page.",
+	"old_print": "Mode: old or degraded print. Expect faded ink, broken glyphs, stains and older letterforms. Mark doubtful characters as uncertain instead of guessing.",
+	"handwriting": "Mode: handwriting. Letter shapes vary; medials (ျ ြ ွ ှ) and vowel signs are often merged or abbreviated. Mark doubtful characters as uncertain.",
+	"sign": "Mode: photo of a sign or label. Ignore background clutter; transcribe only the sign text, largest text first.",
+	"screenshot": "Mode: screenshot of an app or web page. Transcribe visible text labels, messages and buttons in visual order, including timestamps. Ignore icons."
+}

@@ -1,0 +1,83 @@
+{
+  "page": "18-screen-error",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ချိတ်ဆက်မှု မအောင်မြင်ပါ\nအင်တာနက် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံ ကြိုးစားပါ။\nပယ်ဖျက်ရန်\nထပ်ကြိုးစားမည်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ချိတ်ဆက်မှု မအောင်မြင်ပါ",
+        "region": {
+          "x": 0.1,
+          "y": 0.24,
+          "w": 0.48,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "အင်တာနက် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံ ကြိုးစားပါ။",
+        "region": {
+          "x": 0.1,
+          "y": 0.41,
+          "w": 0.69,
+          "h": 0.18
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "other",
+        "text": "ပယ်ဖျက်ရန်",
+        "region": {
+          "x": 0.39,
+          "y": 0.65,
+          "w": 0.2,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "ထပ်ကြိုးစားမည်",
+        "region": {
+          "x": 0.64,
+          "y": 0.65,
+          "w": 0.27,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10513,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11482,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 273,
+    "reasoning_output_tokens": 0
+  }
+}

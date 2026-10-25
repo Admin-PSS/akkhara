@@ -1,0 +1,153 @@
+{
+  "page": "16-screen-settings",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ဆက်တင်များ\nဘာသာစကား\nမြန်မာ\nအကြောင်းကြားချက်များ\nကိုယ်ရေးအချက်အလက် လုံခြုံရေး\nအကူအညီ နှင့် တုံ့ပြန်ချက်\nအကောင့်မှ ထွက်မည်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆက်တင်များ",
+        "region": {
+          "x": 0.05,
+          "y": 0.09,
+          "w": 0.31,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "ဘာသာစကား",
+        "region": {
+          "x": 0.05,
+          "y": 0.26,
+          "w": 0.22,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "မြန်မာ",
+        "region": {
+          "x": 0.85,
+          "y": 0.26,
+          "w": 0.11,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "အကြောင်းကြားချက်များ",
+        "region": {
+          "x": 0.05,
+          "y": 0.41,
+          "w": 0.37,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေး",
+        "region": {
+          "x": 0.05,
+          "y": 0.56,
+          "w": 0.52,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "အကူအညီ နှင့် တုံ့ပြန်ချက်",
+        "region": {
+          "x": 0.05,
+          "y": 0.71,
+          "w": 0.39,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "အကောင့်မှ ထွက်မည်",
+        "region": {
+          "x": 0.05,
+          "y": 0.86,
+          "w": 0.33,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8851,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.015967099999999998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2167,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 705,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2167,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 705,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 2167,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2167
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6894
+  }
+}

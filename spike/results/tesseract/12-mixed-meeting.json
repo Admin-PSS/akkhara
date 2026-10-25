@@ -1,0 +1,17 @@
+{
+  "page": "12-mixed-meeting",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "င္သ ဝင\r\nအစညးအဝေး ဖိတ်ကြားလွှာ\r\nရက်စွဲ - Monday, 4 November 2026\r\noc ဝ ဓ\r\nအချိနံ - နံနက် 90:00 နာရီ\r\nနေရာ - Conference Room Bi 2 9p\r\n\r\nအကြောင်းအရာ - Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1170,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

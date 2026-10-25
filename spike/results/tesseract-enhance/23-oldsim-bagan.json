@@ -1,0 +1,17 @@
+{
+  "page": "23-oldsim-bagan",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "oc.\r\n\r\nသမိုင်းဝင် ပုဂံမြို့တွင် စေတီပုထိုး ထောင်ပေါင်း\r\n\r\nသည်း ကျန်စစ်သားမင်းသည် အာနန္ဒာဘုရားကို တည်ထား\r\n\r\nခဲ့သည်:",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 606,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

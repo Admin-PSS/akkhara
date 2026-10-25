@@ -1,0 +1,17 @@
+{
+  "page": "04-clean-farming",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "စိုတ်ဗျိုးရေး\r\n\r\nခြန်မာနိုင်ငံသည် စိုတ်ဗျိုးရေးတို အခြေခံသော နိုင်ငံဖြစ်သည် ဧရာဝတီ စိဝကျွန်း ဝေါ ဒေသတွင်\r\nစဝါးတို အဓိက စိုတ်ဗျိုးကြငြီး အညာဒေသတွင် ဝဲမျိုးစုံး နှမ်း နှင့် တြီ တို့တို စိုတ်ဝျိုး ကြသည်!\r\nတောင်သူလယ်သမားများသည် ဓိုးရာသီ အစတွင် ကျွဲ; နွားချားဖြင့် လယ်ထွန်ကြသည်1 ရိတ်သိမ်း",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1071,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

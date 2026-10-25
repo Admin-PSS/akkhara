@@ -1,0 +1,115 @@
+{
+  "page": "12-mixed-meeting",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "အစည်းအဝေး: မိတ်ကြားစာ\nရက်စွဲ – Monday, 4 November 2026\nအချိန် – နိုဝင် ၁၀:၀၀ နာရီ\nနေရာ – Conference Room B1 ၂ ခု\nအစည်းအဝေးခေါင်းစဉ် – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အစည်းအဝေး: မိတ်ကြားစာ",
+        "region": {
+          "x": 0.0818,
+          "y": 0.166,
+          "w": 0.3018,
+          "h": 0.087
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရက်စွဲ – Monday, 4 November 2026",
+        "region": {
+          "x": 0.0818,
+          "y": 0.34,
+          "w": 0.33,
+          "h": 0.059
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အချိန် – နိုဝင် ၁၀:၀၀ နာရီ",
+        "region": {
+          "x": 0.0818,
+          "y": 0.46,
+          "w": 0.225,
+          "h": 0.061
+        },
+        "uncertain": [
+          {
+            "start": 12,
+            "end": 16,
+            "alternatives": [
+              "နိုဝင်",
+              "နံနက်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "နေရာ – Conference Room B1 ၂ ခု",
+        "region": {
+          "x": 0.0818,
+          "y": 0.607,
+          "w": 0.311,
+          "h": 0.06
+        },
+        "uncertain": [
+          {
+            "start": 30,
+            "end": 31,
+            "alternatives": [
+              "၂",
+              "၃"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "အစည်းအဝေးခေါင်းစဉ် – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ။",
+        "region": {
+          "x": 0.0818,
+          "y": 0.725,
+          "w": 0.569,
+          "h": 0.076
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 18576,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11526,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 405,
+    "reasoning_output_tokens": 0
+  }
+}

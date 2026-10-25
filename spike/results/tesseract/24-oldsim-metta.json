@@ -1,0 +1,17 @@
+{
+  "page": "24-oldsim-metta",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဓေတ္တာငို့",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 356,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

@@ -1,0 +1,17 @@
+{
+  "page": "03-clean-school",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "င (ရျ\r\nကျောငးတစနေ့\r\n\r\nမြန်မာ\r\n\r\n€\r\ni)\r\nဂ\r\n8\r\n8)\r\n3\r\n၉၆] _\r\nve ဂ္ဂ)\r\nဝာ 3\r\n၀ဂ္ဂဒ*\r\n8 ပပ\r\n\r\nဓ င ရူ ရ\r\n\r\nရတ္ဝင စာသငခန\r\nငု one\r\nရများကု\r\n\r\n& §\r\n08\" 25\r\nof op\r\noe ၁\r\n3\r\nQ 0}\r\nrs\r\n\r\noD =\r\nဝိ ဂး\r\n3 >\r\nပိ 6\r\n8” (Bo\r\n§ “ay\r\nပ ပဂ္ဂ]\r\nဝိ. 83\r\n(9 ဒာ\r\nဠိ ဂ္ဖိ\r\n၀ ပပ\r\nစ ၀၇\r\nပ ပပ\r\n§ ပဂ္ဂ]\r\n“3° 3\r\nဂဲ ဂိ\r\nဝာ ပ\r\nဖ 60\r\na) B",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 2461,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

@@ -1,0 +1,17 @@
+{
+  "page": "18-screen-error",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ချိတ်ဆက်မှု မအောင်မြင်ပါ\r\n\r\nင င ရ ဂ်ပ နင် Sa\r\nအင်တာနက် ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်မံ\r\n\r\nကြိုးစားပါး",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 583,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

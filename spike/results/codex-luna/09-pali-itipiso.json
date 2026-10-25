@@ -1,0 +1,79 @@
+{
+  "page": "09-pali-itipiso",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "သူ့အကျင့်တော်\nကိုယ်တိုင် သော ဘာဂီ အရပ် သဘောသမုဒ္ဒရာ၏ ဗိဿရာဇသမုဒ္ဒရာ သုတတော် လောကကို အနတ္တရေ ပို့သမုဒ္ဒရာ သတ္တု အဝေနေသန်း မူ၏ ဘာဂီ။\nမနောပုညိက မုနာ မနောသေတု မနောမယာ။",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "သူ့အကျင့်တော်",
+        "region": {
+          "x": 0.08,
+          "y": 0.19,
+          "w": 0.17,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ကိုယ်တိုင် သော ဘာဂီ အရပ် သဘောသမုဒ္ဒရာ၏ ဗိဿရာဇသမုဒ္ဒရာ သုတတော် လောကကို အနတ္တရေ ပို့သမုဒ္ဒရာ သတ္တု အဝေနေသန်း မူ၏ ဘာဂီ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.36,
+          "w": 0.79,
+          "h": 0.17
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "က",
+              "ကူ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မနောပုညိက မုနာ မနောသေတု မနောမယာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.59,
+          "w": 0.35,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12578,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11444,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 306,
+    "reasoning_output_tokens": 0
+  }
+}

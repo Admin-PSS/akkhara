@@ -1,0 +1,89 @@
+{
+  "page": "26-sign-street",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ရွှေတိဂုံဘုရားလမ်း\nShwedagon Pagoda Road",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရွှေတိဂုံဘုရားလမ်း",
+        "region": {
+          "x": 0.2,
+          "y": 0.36,
+          "w": 0.66,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "caption",
+        "text": "Shwedagon Pagoda Road",
+        "region": {
+          "x": 0.27,
+          "y": 0.59,
+          "w": 0.48,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Green street sign. The Burmese line reads ရွှေတိဂုံဘုရားလမ်း (\"Shwedagon Pagoda Road\") and the English line below it says the same. The image is slightly blurred, but both lines can be read clearly. There is nothing in the background besides the sign."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10218,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0239948,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1639,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 519,
+      "output_tokens_details": {
+        "thinking_tokens": 107
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1639,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 519,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1639,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1639
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 8064
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "page": "20-form-prices",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဈေးနှုန်းစာရင်း\nပစ္စည်း\nဈေးနှုန်း\nဆန် (၁ ပြည်)\n၃၅၀၀ ကျပ်\nဆီ (၁ ပိဿာ)\n၈၂၀၀ ကျပ်\nကြက်ဥ (၁၀ လုံး)\n၄၅၀၀ ကျပ်\nသကြား (၁ ပိဿာ)\n၅၀၀၀ ကျပ်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဈေးနှုန်းစာရင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.14,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "table_cell",
+        "text": "ပစ္စည်း",
+        "region": {
+          "x": 0.1,
+          "y": 0.3,
+          "w": 0.1,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "table_cell",
+        "text": "ဈေးနှုန်း",
+        "region": {
+          "x": 0.43,
+          "y": 0.3,
+          "w": 0.1,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "table_cell",
+        "text": "ဆန် (၁ ပြည်)",
+        "region": {
+          "x": 0.1,
+          "y": 0.41,
+          "w": 0.12,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "table_cell",
+        "text": "၃၅၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.41,
+          "w": 0.1,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "table_cell",
+        "text": "ဆီ (၁ ပိဿာ)",
+        "region": {
+          "x": 0.1,
+          "y": 0.52,
+          "w": 0.12,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "table_cell",
+        "text": "၈၂၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.52,
+          "w": 0.1,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "table_cell",
+        "text": "ကြက်ဥ (၁၀ လုံး)",
+        "region": {
+          "x": 0.1,
+          "y": 0.63,
+          "w": 0.15,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b9",
+        "kind": "table_cell",
+        "text": "၄၅၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.63,
+          "w": 0.1,
+          "h": 0.06
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "၄",
+              "၆"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b10",
+        "kind": "table_cell",
+        "text": "သကြား (၁ ပိဿာ)",
+        "region": {
+          "x": 0.1,
+          "y": 0.74,
+          "w": 0.15,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b11",
+        "kind": "table_cell",
+        "text": "၅၀၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.74,
+          "w": 0.1,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed table. Digit readings in price cells (၃၅၀၀, ၈၂၀၀, ၄၅၀၀) are from small glyphs; ၄/၆ doubtful in third price."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10907,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0196291,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2035,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 1124,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2035,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1124,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 2035,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2035
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 8730
+  }
+}

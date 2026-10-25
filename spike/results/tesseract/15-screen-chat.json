@@ -1,0 +1,17 @@
+{
+  "page": "15-screen-chat",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ond) ဒီ coc လ\r\nမင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ\r\n\r\nရပါတယ် ကော်ဖီဆိုင်မှာ စောင့်နေမ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 511,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

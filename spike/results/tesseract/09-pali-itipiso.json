@@ -1,0 +1,17 @@
+{
+  "page": "09-pali-itipiso",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ရျ င\r\nဘုရားဂုဏတော\r\n\r\n33\r\n\r\nဝ္ဝ 2 ဝ ဝ\r\n\r\nအင\r\n\r\nQ ° ငြ\r\nရသဒမ္မသာရထ သတ္ထာ ဒေ၀မနုဿာန ဗုဒ္ဓေါ ဘဂဝါ#\r\n\r\n&\r\nမနောပုဗ္ဗဂမာ ဓမ္မာ မနောသေဋ္ဌာ မနောမယား#",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1029,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

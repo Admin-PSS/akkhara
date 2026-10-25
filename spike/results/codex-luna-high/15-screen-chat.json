@@ -1,0 +1,160 @@
+{
+  "page": "15-screen-chat",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်းတော့ ငါ့နဲ့ … တွေ့မလဲ\n5:12 PM\nသဘက် ၉ ရက်နေ့ အဆင်ပြေလား။\n5:14 PM\nရပါတယ်။ ကောင်းစီမံက … နဲ့\n5:15 PM\nဟုတ်ကဲ့ … တွေ့မယ်\n5:15 PM",
+  "parsed": {
+    "page_language": [
+      "Myanmar Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "မင်းတော့ ငါ့နဲ့ … တွေ့မလဲ",
+        "region": {
+          "x": 0.06,
+          "y": 0.12,
+          "w": 0.59,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 10,
+            "end": 11,
+            "alternatives": [
+              "ဘယ်အချိန်",
+              "…"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "5:12 PM",
+        "region": {
+          "x": 0.06,
+          "y": 0.18,
+          "w": 0.11,
+          "h": 0.03
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "သဘက် ၉ ရက်နေ့ အဆင်ပြေလား။",
+        "region": {
+          "x": 0.26,
+          "y": 0.29,
+          "w": 0.51,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "5:14 PM",
+        "region": {
+          "x": 0.27,
+          "y": 0.35,
+          "w": 0.11,
+          "h": 0.03
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ရပါတယ်။ ကောင်းစီမံက … နဲ့",
+        "region": {
+          "x": 0.06,
+          "y": 0.47,
+          "w": 0.55,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 14,
+            "end": 15,
+            "alternatives": [
+              "…"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.06,
+          "y": 0.6,
+          "w": 0.11,
+          "h": 0.03
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ဟုတ်ကဲ့ … တွေ့မယ်",
+        "region": {
+          "x": 0.26,
+          "y": 0.71,
+          "w": 0.43,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 8,
+            "end": 9,
+            "alternatives": [
+              "…"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.27,
+          "y": 0.78,
+          "w": 0.11,
+          "h": 0.03
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Several Burmese words are difficult to distinguish at this image resolution; uncertain spans are marked with ellipses."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 26555,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11532,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1594,
+    "reasoning_output_tokens": 1034
+  }
+}

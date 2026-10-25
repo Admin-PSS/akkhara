@@ -1,0 +1,116 @@
+{
+  "page": "17-screen-post",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "မြို့တော် ကာကွယ်ကို\n၁ နာရီ\nကာကွယ်ကိုအသားကို ကမ္ဘာ့ … ပိုမို … ပါတယ်။ ကလေးများအတွက် … နှင့် … ပတ်သက်သည်။ အားလုံးကို … ပါတယ်။\nLike\nComment\nShare",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြို့တော် ကာကွယ်ကို",
+        "region": {
+          "x": 0.067,
+          "y": 0.108,
+          "w": 0.32,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "၁ နာရီ",
+        "region": {
+          "x": 0.067,
+          "y": 0.21,
+          "w": 0.09,
+          "h": 0.045
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ကာကွယ်ကိုအသားကို ကမ္ဘာ့ … ပိုမို … ပါတယ်။ ကလေးများအတွက် … နှင့် … ပတ်သက်သည်။ အားလုံးကို … ပါတယ်။",
+        "region": {
+          "x": 0.067,
+          "y": 0.344,
+          "w": 0.86,
+          "h": 0.36
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 59,
+            "alternatives": []
+          }
+        ],
+        "illegible": true
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "Like",
+        "region": {
+          "x": 0.155,
+          "y": 0.825,
+          "w": 0.08,
+          "h": 0.055
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "Comment",
+        "region": {
+          "x": 0.4,
+          "y": 0.825,
+          "w": 0.17,
+          "h": 0.055
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "Share",
+        "region": {
+          "x": 0.748,
+          "y": 0.825,
+          "w": 0.1,
+          "h": 0.055
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 26120,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11092,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1545,
+    "reasoning_output_tokens": 1143
+  }
+}

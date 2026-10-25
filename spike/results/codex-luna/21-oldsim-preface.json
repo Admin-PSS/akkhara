@@ -1,0 +1,66 @@
+{
+  "page": "21-oldsim-preface",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "အခန်း\nဤကျမ်းကို မြန်မာသက္ကရာဇ် ၁၂၅၀ ပြည့်နှစ်တွင် ပုံနှိပ်တင်ဆက်သည်။ အစတော်ဦးသည် ဤကျမ်းကို ရတနာရင် မတ်ကျောက်တိုင်။ ဤရင် မတ်ကျောက်ဖြင့် အကျိုးများစွာ ရရှိလေသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အခန်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.07,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဤကျမ်းကို မြန်မာသက္ကရာဇ် ၁၂၅၀ ပြည့်နှစ်တွင် ပုံနှိပ်တင်ဆက်သည်။ အစတော်ဦးသည် ဤကျမ်းကို ရတနာရင် မတ်ကျောက်တိုင်။ ဤရင် မတ်ကျောက်ဖြင့် အကျိုးများစွာ ရရှိလေသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.42,
+          "w": 0.79,
+          "h": 0.28
+        },
+        "uncertain": [
+          {
+            "start": 91,
+            "end": 96,
+            "alternatives": [
+              "မတ်ကျောက်",
+              "မတ်ကျောက်တိုင်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14888,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11735,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 240,
+    "reasoning_output_tokens": 0
+  }
+}

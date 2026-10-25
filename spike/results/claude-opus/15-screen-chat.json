@@ -1,0 +1,175 @@
+{
+  "page": "15-screen-chat",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ\n5:12 PM\nညနေ ၅ နာရီခွဲ အဆင်ပြေလား\n5:14 PM\nရပါတယ်။ ကော်ဖီဆိုင်မှာ စောင့်နေမယ် နော်\n5:15 PM\nဟုတ်ကဲ့ ခဏနေ တွေ့မယ်\n5:15 PM",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "မင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ",
+        "region": {
+          "x": 0.06,
+          "y": 0.09,
+          "w": 0.66,
+          "h": 0.08
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": [
+              "မဂ်လာပါ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "5:12 PM",
+        "region": {
+          "x": 0.06,
+          "y": 0.18,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ညနေ ၅ နာရီခွဲ အဆင်ပြေလား",
+        "region": {
+          "x": 0.26,
+          "y": 0.29,
+          "w": 0.6,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "5:14 PM",
+        "region": {
+          "x": 0.26,
+          "y": 0.38,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ရပါတယ်။ ကော်ဖီဆိုင်မှာ စောင့်နေမယ် နော်",
+        "region": {
+          "x": 0.06,
+          "y": 0.49,
+          "w": 0.68,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.06,
+          "y": 0.66,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ဟုတ်ကဲ့ ခဏနေ တွေ့မယ်",
+        "region": {
+          "x": 0.26,
+          "y": 0.77,
+          "w": 0.5,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.26,
+          "y": 0.86,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "This is a chat screenshot with four message bubbles, each with its own timestamp. In the first message, the word that reads မင်္ဂလာပါ (the kinzi form) may be rendered as မဂ်လာပါ in the image, so it is marked uncertain. The third message wraps onto a second line, and I joined it into one line."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 18063,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.042362800000000006,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1585,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1459,
+      "output_tokens_details": {
+        "thinking_tokens": 495
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1585,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1459,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1585,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1585
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 15892
+  }
+}

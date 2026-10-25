@@ -1,0 +1,114 @@
+{
+  "page": "08-pali-mangala",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မင်္ဂလသုတ်\nဧဝံ မေ သုတံ – ဧကံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။\nအသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဥ္စ သေဝနာ။\nပူဇာ စ ပူဇနေယျာနံ၊ တေ မင်္ဂလမုတ္တမံ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလသုတ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.14,
+          "w": 0.13,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဧဝံ မေ သုတံ – ဧကံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.81,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဥ္စ သေဝနာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.57,
+          "w": 0.39,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပူဇာ စ ပူဇနေယျာနံ၊ တေ မင်္ဂလမုတ္တမံ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.69,
+          "w": 0.34,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Pali text. Minor uncertainty on ဗာလာနံ (printed as ဗ/မ-like) and ဥ္စ stacking."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 9534,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.020803099999999998,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 3516,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 649,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 3516,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 649,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 3516,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3516
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 7358
+  }
+}

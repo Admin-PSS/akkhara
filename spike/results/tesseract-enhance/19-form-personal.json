@@ -1,0 +1,17 @@
+{
+  "page": "19-form-personal",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "သက္ကရာဇ - ၁၂-၀၃-၁၉၈၅\r\n\r\n°°\r\n\r\ndo\r\n\r\n¢\r\nန\r\n\r\n- ၀၉-၄၂၀ ၁၂၃ ၄၅၆\r\n\r\nဝ\r\nဝ\r\n\r\nဖ\r\nL\r\n\r\nမြို့နယ်\r\n\r\n¢\r\nတနႈ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 905,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

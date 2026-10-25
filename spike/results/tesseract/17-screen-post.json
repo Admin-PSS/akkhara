@@ -1,0 +1,17 @@
+{
+  "page": "17-screen-post",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မြို့တော် စာကြည့်တိုက်\r\n\r\n၂ နာရီ\r\n\r\nစာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်\r\nပါသည် ကလေးများအတွက် ပုံပင်စာအုပ်များ ကွန်ပျူတာခန်း\r\nနှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်; အားလုံးကို ဖိတ်ကြားအပ်\r\n\r\nပါသည်;\r\n\r\nLike Comment Share",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 711,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

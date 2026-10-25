@@ -1,0 +1,102 @@
+{
+  "page": "14-mixed-tech",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "နည်းပညာ သတင်း\nSmartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျင်မြန်စွာ တိုးတက်လာခဲ့သည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နည်းပညာ သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.18,
+          "w": 0.21,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျင်မြန်စွာ တိုးတက်လာခဲ့သည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.37,
+          "w": 0.75,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.63,
+          "w": 0.63,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The page is printed in Myanmar Unicode and is clear, with no doubtful characters. The first two body lines are spaced as one paragraph, so they are joined into one block. There is a larger gap before the Wi-Fi instruction, so it is its own block."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15166,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0350068,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1893,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 968,
+      "output_tokens_details": {
+        "thinking_tokens": 340
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1893,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 968,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1893,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1893
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 13037
+  }
+}

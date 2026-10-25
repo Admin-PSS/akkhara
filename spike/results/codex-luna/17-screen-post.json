@@ -1,0 +1,125 @@
+{
+  "page": "17-screen-post",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မြို့တော် ကာကွယ်ရေး\n၁ နာရီ\nကာကွယ်တိုက်အဆောက်ကို ကမ္ဘာ့ စေ့ဆော်တွင် ပိုမိုရှည်လျား ပြီး ပစ်သည်။ ကလေးများအတွက် ပိုမိုအဆင်ပြေများ၊ ကျန်းမာရေး နှင့် စားဝတ်နေရေး ပိုင်းဖြစ်သည်။ အားလုံးကို မိတ်ကြွားအပ် ပါသည်။\nLike\nComment\nShare",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြို့တော် ကာကွယ်ရေး",
+        "region": {
+          "x": 0.067,
+          "y": 0.114,
+          "w": 0.252,
+          "h": 0.076
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "၁ နာရီ",
+        "region": {
+          "x": 0.067,
+          "y": 0.227,
+          "w": 0.073,
+          "h": 0.047
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ကာကွယ်တိုက်အဆောက်ကို ကမ္ဘာ့ စေ့ဆော်တွင် ပိုမိုရှည်လျား ပြီး ပစ်သည်။ ကလေးများအတွက် ပိုမိုအဆင်ပြေများ၊ ကျန်းမာရေး နှင့် စားဝတ်နေရေး ပိုင်းဖြစ်သည်။ အားလုံးကို မိတ်ကြွားအပ် ပါသည်။",
+        "region": {
+          "x": 0.067,
+          "y": 0.355,
+          "w": 0.852,
+          "h": 0.392
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "က"
+            ]
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "alternatives": [
+              "အ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "Like",
+        "region": {
+          "x": 0.155,
+          "y": 0.863,
+          "w": 0.069,
+          "h": 0.055
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "Comment",
+        "region": {
+          "x": 0.401,
+          "y": 0.863,
+          "w": 0.159,
+          "h": 0.055
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "Share",
+        "region": {
+          "x": 0.75,
+          "y": 0.863,
+          "w": 0.102,
+          "h": 0.055
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15419,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11088,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 456,
+    "reasoning_output_tokens": 0
+  }
+}

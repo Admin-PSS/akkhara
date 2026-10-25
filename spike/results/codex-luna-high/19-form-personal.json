@@ -1,0 +1,133 @@
+{
+  "page": "19-form-personal",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "ကိုယ်ရေးအချက်အလက်\nအမည် – ဦးအောင်ကျော်မြင့်\nမွေးသက္ကရာဇ် – ၁၉-၀၉-၁၉၇၃\nဖုန်း – ၀၉-၂၁၀ ၁၂၃ ၉၆၅\nလိပ်စာ – အမှတ် ၉၁၊ မိုးလှိုင်လမ်း၊ ၇ ရပ်ကွက်၊ ဗိုလ်တစ်ထောင်မြို့နယ်\nဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကိုယ်ရေးအချက်အလက်",
+        "region": {
+          "x": 0.08,
+          "y": 0.15,
+          "w": 0.27,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "အမည် – ဦးအောင်ကျော်မြင့်",
+        "region": {
+          "x": 0.08,
+          "y": 0.28,
+          "w": 0.24,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မွေးသက္ကရာဇ် – ၁၉-၀၉-၁၉၇၃",
+        "region": {
+          "x": 0.08,
+          "y": 0.4,
+          "w": 0.25,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဖုန်း – ၀၉-၂၁၀ ၁၂၃ ၉၆၅",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.25,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 8,
+            "end": 20,
+            "alternatives": [
+              "၀၉-၂၁၀ ၁၂၃ ၉၆၅"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "လိပ်စာ – အမှတ် ၉၁၊ မိုးလှိုင်လမ်း၊ ၇ ရပ်ကွက်၊ ဗိုလ်တစ်ထောင်မြို့နယ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.64,
+          "w": 0.5,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 20,
+            "end": 29,
+            "alternatives": [
+              "မိုးလှိုင်လမ်း"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.76,
+          "w": 0.37,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 11,
+            "alternatives": [
+              "ဦးဝင်းနိုင်၏"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 25147,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11608,
+    "cached_input_tokens": 7808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1882,
+    "reasoning_output_tokens": 1369
+  }
+}

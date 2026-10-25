@@ -1,0 +1,109 @@
+{
+  "page": "04-clean-farming",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "စိုက်ပျိုးရေး\nမြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ဧရာဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နှမ်း နှင့် ကြီ တို့ကို စိုက်ပျိုးကြသည်။\nတောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ဈာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စိုက်ပျိုးရေး",
+        "region": {
+          "x": 0.08,
+          "y": 0.17,
+          "w": 0.14,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ဧရာဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နှမ်း နှင့် ကြီ တို့ကို စိုက်ပျိုးကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.35,
+          "w": 0.84,
+          "h": 0.27
+        },
+        "uncertain": [
+          {
+            "start": 88,
+            "end": 90,
+            "alternatives": [
+              "ကြီး"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "တောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ဈာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.64,
+          "w": 0.84,
+          "h": 0.27
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed Unicode. Some words are uncertain (ကြီ, ကွဲ, ဈာလုံး)."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8696,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0154111,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1953,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 735,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1953,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 735,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1953,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1953
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6480
+  }
+}

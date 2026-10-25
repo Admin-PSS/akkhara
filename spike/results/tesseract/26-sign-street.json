@@ -1,0 +1,17 @@
+{
+  "page": "26-sign-street",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "Oo a we\r\nရွှေတဂုဘုရားလမႈ\r\n\r\nShwedagon Pagoda Road",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 670,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

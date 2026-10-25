@@ -1,0 +1,115 @@
+{
+  "page": "14-mixed-tech",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "နည်းပညာ သတင်း\nSmartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျင်မြန်စွာ တိုးတက်လာခဲ့သည်။\nFacebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နည်းပညာ သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.19,
+          "w": 0.2,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျင်မြန်စွာ တိုးတက်လာခဲ့သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.38,
+          "w": 0.84,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.49,
+          "w": 0.47,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.62,
+          "w": 0.65,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8278,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.013581099999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1873,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 584,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1873,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 584,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1873,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1873
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 5960
+  }
+}

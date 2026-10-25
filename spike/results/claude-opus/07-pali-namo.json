@@ -1,0 +1,154 @@
+{
+  "page": "07-pali-namo",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားရှိခိုး\nနမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။\nဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nဓမ္မံ သရဏံ ဂစ္ဆာမိ။\nသံဃံ သရဏံ ဂစ္ဆာမိ။\nဒုတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nတတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "pi"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားရှိခိုး",
+        "region": {
+          "x": 0.43,
+          "y": 0.13,
+          "w": 0.14,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "နမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။",
+        "region": {
+          "x": 0.23,
+          "y": 0.26,
+          "w": 0.54,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.41,
+          "y": 0.37,
+          "w": 0.18,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဓမ္မံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.41,
+          "y": 0.48,
+          "w": 0.18,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "သံဃံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.4,
+          "y": 0.6,
+          "w": 0.19,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဒုတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.36,
+          "y": 0.71,
+          "w": 0.27,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "တတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.36,
+          "y": 0.82,
+          "w": 0.28,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The page is a clear printed Myanmar Unicode page with a heading and six centred lines of Pali verse. I kept the stacked consonants (ဗုဒ္ဓ, ဓမ္မ, ဂစ္ဆာ, မ္ပိ) and the great sa (ဿ) exactly as printed. Every line ends with ။. No part was hard to read."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 17964,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0492868,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2293,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 1522,
+      "output_tokens_details": {
+        "thinking_tokens": 557
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2293,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1522,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 2293,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2293
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 15722
+  }
+}

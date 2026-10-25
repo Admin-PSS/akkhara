@@ -1,0 +1,96 @@
+{
+  "page": "24-oldsim-metta",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မေတ္တာပို့\nသဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီယာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မေတ္တာပို့",
+        "region": {
+          "x": 0.08,
+          "y": 0.3,
+          "w": 0.1,
+          "h": 0.15
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီယာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.83,
+          "h": 0.18
+        },
+        "uncertain": [
+          {
+            "start": 6,
+            "end": 12,
+            "alternatives": [
+              "သတ္တာ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Clean image; Pali text transcribed as seen."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8058,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0116771,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1802,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 422,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1802,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 422,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1802,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1802
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 5863
+  }
+}

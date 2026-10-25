@@ -1,0 +1,83 @@
+{
+  "page": "10-pali-nissaya",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ချင်း နားသယ\nသဃံ = ယုကြည်ခြင်း၊ သီလ = စောင့်ထိန်းခြင်း၊ ပညာ = သိမြင်ခြင်း။\nမိမိ စိတ် သစ္စာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ။\nဤကို ဤလောက သတ္တဝါ ကုသိုလ်တရားတို့ကို နေ့စဉ် ပူဇော်အာရုံတော်ကြပါ။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ချင်း နားသယ",
+        "region": {
+          "x": 0.081,
+          "y": 0.177,
+          "w": 0.129,
+          "h": 0.102
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဃံ = ယုကြည်ခြင်း၊ သီလ = စောင့်ထိန်းခြင်း၊ ပညာ = သိမြင်ခြင်း။",
+        "region": {
+          "x": 0.081,
+          "y": 0.368,
+          "w": 0.533,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မိမိ စိတ် သစ္စာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ။",
+        "region": {
+          "x": 0.081,
+          "y": 0.526,
+          "w": 0.515,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဤကို ဤလောက သတ္တဝါ ကုသိုလ်တရားတို့ကို နေ့စဉ် ပူဇော်အာရုံတော်ကြပါ။",
+        "region": {
+          "x": 0.081,
+          "y": 0.687,
+          "w": 0.583,
+          "h": 0.083
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13321,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11442,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 345,
+    "reasoning_output_tokens": 0
+  }
+}

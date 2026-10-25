@@ -1,0 +1,70 @@
+{
+  "page": "01-clean-language",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "prep": "none",
+  "ok": true,
+  "text": "မြန်မာဘာသာစကား:\nမြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။\nစာလုံးများသည် တစ်ခုနှင့်တစ်ခု ရှိကြပြီး ဗျည်း၊ သရ နှင့် ဗျည်းတွဲများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စကားလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြန်မာဘာသာစကား:",
+        "region": {
+          "x": 0.082,
+          "y": 0.173,
+          "w": 0.255,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာဘာသာစကားသည် မြန်မာနိုင်ငံ၏ ရုံးသုံးဘာသာစကား ဖြစ်သည်။ မြန်မာအက္ခရာကို ပျူနှင့် မွန်အက္ခရာများမှ ဆင်းသက်လာသည်ဟု ယူဆကြသည်။",
+        "region": {
+          "x": 0.082,
+          "y": 0.362,
+          "w": 0.84,
+          "h": 0.193
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာလုံးများသည် တစ်ခုနှင့်တစ်ခု ရှိကြပြီး ဗျည်း၊ သရ နှင့် ဗျည်းတွဲများကို ပေါင်းစပ်၍ ရေးသားကြသည်။ စကားလုံးများကြားတွင် ကွက်လပ် မထားဘဲ ဆက်တိုက် ရေးလေ့ရှိသည်။",
+        "region": {
+          "x": 0.082,
+          "y": 0.624,
+          "w": 0.84,
+          "h": 0.184
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 23984,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11524,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1198,
+    "reasoning_output_tokens": 874
+  }
+}

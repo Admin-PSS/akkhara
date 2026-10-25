@@ -1,0 +1,96 @@
+{
+  "page": "27-sign-shop",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာ စတိုးဆိုင်\nဖုန်း ၀၉ ၇၈၉ ၄၅၆ ၁၂၃",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလာ စတိုးဆိုင်",
+        "region": {
+          "x": 0.18,
+          "y": 0.27,
+          "w": 0.64,
+          "h": 0.25
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဖုန်း ၀၉ ၇၈၉ ၄၅၆ ၁၂၃",
+        "region": {
+          "x": 0.29,
+          "y": 0.6,
+          "w": 0.43,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 6,
+            "end": 8,
+            "alternatives": [
+              "၇၈၉"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Sign text. The first line appears to read မင်္ဂလာ with kinzi. The phone digits are small and my reading of them is uncertain."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8233,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0107531,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1641,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 394,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1641,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 394,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 1641,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1641
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6023
+  }
+}

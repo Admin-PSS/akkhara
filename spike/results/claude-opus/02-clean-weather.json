@@ -1,0 +1,101 @@
+{
+  "page": "02-clean-weather",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ရာသီဥတု သတင်း\nရန်ကုန်မြို့တွင် ယနေ့ နံနက်ပိုင်း၌ မိုးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယ်ပိုင်းတွင် ရာသီဥတု သာယာခဲ့သည်။\nမိုးလေဝသနှင့် ဇလဗေဒ ညွှန်ကြားမှုဦးစီးဌာန၏ ခန့်မှန်းချက်အရ လာမည့် သုံးရက်အတွင်း ကမ်းရိုးတန်းဒေသများတွင် မိုးသည်းထန်စွာ ရွာနိုင်သည်။ ရေကြောင်းသွားလာမှုကို သတိပြုရန် လိုအပ်သည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရာသီဥတု သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.2,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရန်ကုန်မြို့တွင် ယနေ့ နံနက်ပိုင်း၌ မိုးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယ်ပိုင်းတွင် ရာသီဥတု သာယာခဲ့သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.4,
+          "w": 0.83,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မိုးလေဝသနှင့် ဇလဗေဒ ညွှန်ကြားမှုဦးစီးဌာန၏ ခန့်မှန်းချက်အရ လာမည့် သုံးရက်အတွင်း ကမ်းရိုးတန်းဒေသများတွင် မိုးသည်းထန်စွာ ရွာနိုင်သည်။ ရေကြောင်းသွားလာမှုကို သတိပြုရန် လိုအပ်သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.56,
+          "w": 0.84,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "I transcribed the clean printed Unicode text: one heading and two paragraphs. I joined the wrapped lines of the second paragraph into one line. Nothing was uncertain or illegible."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 17481,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.055836,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4366,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1045,
+      "output_tokens_details": {
+        "thinking_tokens": 350
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4366,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1045,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 4366,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4366
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 13879
+  }
+}

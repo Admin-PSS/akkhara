@@ -1,0 +1,136 @@
+{
+  "page": "15-screen-chat",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "enhance",
+  "ok": true,
+  "text": "မင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ\n5:12 PM\nညနေ ၅ နာရီ အဆင်ပြေလား။\n5:14 PM\nရပါတယ်။ ကိုယ့်ဆီက စောင့်နေမယ်နော်\n5:15 PM\nဟုတ်ကဲ့ ခဏနေ တွေ့မယ်\n5:15 PM",
+  "parsed": {
+    "page_language": [
+      "Burmese",
+      "English"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "မင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ",
+        "region": {
+          "x": 0.063,
+          "y": 0.087,
+          "w": 0.572,
+          "h": 0.066
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "5:12 PM",
+        "region": {
+          "x": 0.063,
+          "y": 0.184,
+          "w": 0.12,
+          "h": 0.027
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ညနေ ၅ နာရီ အဆင်ပြေလား။",
+        "region": {
+          "x": 0.265,
+          "y": 0.29,
+          "w": 0.489,
+          "h": 0.069
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "5:14 PM",
+        "region": {
+          "x": 0.268,
+          "y": 0.384,
+          "w": 0.12,
+          "h": 0.027
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ရပါတယ်။ ကိုယ့်ဆီက စောင့်နေမယ်နော်",
+        "region": {
+          "x": 0.063,
+          "y": 0.488,
+          "w": 0.572,
+          "h": 0.142
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.063,
+          "y": 0.671,
+          "w": 0.12,
+          "h": 0.027
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ဟုတ်ကဲ့ ခဏနေ တွေ့မယ်",
+        "region": {
+          "x": 0.265,
+          "y": 0.777,
+          "w": 0.489,
+          "h": 0.073
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.268,
+          "y": 0.871,
+          "w": 0.12,
+          "h": 0.027
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13954,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 12124,
+    "cached_input_tokens": 9856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 498,
+    "reasoning_output_tokens": 0
+  }
+}

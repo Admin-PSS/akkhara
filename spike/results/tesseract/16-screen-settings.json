@@ -1,0 +1,17 @@
+{
+  "page": "16-screen-settings",
+  "mode": "auto",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဦ့\r\n\r\n8 free\r\nအကူအည FE တူ.\r\nSy ထက်မည်\r\nအကောင့်မှ\r\nမှ ထွ",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 572,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

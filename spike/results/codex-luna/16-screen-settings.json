@@ -1,0 +1,122 @@
+{
+  "page": "16-screen-settings",
+  "mode": "auto",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "ဆက်တင်များ\nဘာသာစကား:\nမြန်မာ\nအကြောင်းကြားချက်များ:\nကိုယ်ရေးအချက်အလက် လုံခြုံရေး\nအကူအညီ နှင့် ပံ့ပိုးမှု\nအကောင့် ထွက်ခွာသည်",
+  "parsed": {
+    "page_language": [
+      "Myanmar"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆက်တင်များ",
+        "region": {
+          "x": 0.0476,
+          "y": 0.0933,
+          "w": 0.3048,
+          "h": 0.0747
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "table_cell",
+        "text": "ဘာသာစကား:",
+        "region": {
+          "x": 0.0524,
+          "y": 0.2667,
+          "w": 0.2143,
+          "h": 0.048
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "other",
+        "text": "မြန်မာ",
+        "region": {
+          "x": 0.8548,
+          "y": 0.2587,
+          "w": 0.0952,
+          "h": 0.064
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "အကြောင်းကြားချက်များ:",
+        "region": {
+          "x": 0.0524,
+          "y": 0.4,
+          "w": 0.3905,
+          "h": 0.0507
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေး",
+        "region": {
+          "x": 0.0524,
+          "y": 0.5493,
+          "w": 0.519,
+          "h": 0.0587
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "အကူအညီ နှင့် ပံ့ပိုးမှု",
+        "region": {
+          "x": 0.0524,
+          "y": 0.7013,
+          "w": 0.3857,
+          "h": 0.0533
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "အကောင့် ထွက်ခွာသည်",
+        "region": {
+          "x": 0.0524,
+          "y": 0.8507,
+          "w": 0.3333,
+          "h": 0.0533
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 18345,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11515,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 455,
+    "reasoning_output_tokens": 0
+  }
+}

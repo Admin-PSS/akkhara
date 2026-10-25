@@ -1,0 +1,17 @@
+{
+  "page": "04-clean-farming",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "စိုတ်ဝျိုးရေး\r\n\r\nဝ -_\r\nဂိ ဂ္ဂ\r\nဂ\r\n\r\nကိ ၉၆၅\r\nဖ oo\r\nca- PS\r\nC35 98\r\n§ coe\r\n8 °O-\r\nဂ ဝာ\r\nပ္ကိ.\r\n§ 6°\r\nက CC)\r\n\"©\r\n\r\n$\r\n၀၉၇ oo\r\na OSs\r\nငိ ဠိ\r\n၀၈\" o6-\r\noO ဂ္ဂ\r\nSF op",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1974,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

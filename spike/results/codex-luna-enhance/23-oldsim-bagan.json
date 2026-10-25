@@ -1,0 +1,106 @@
+{
+  "page": "23-oldsim-bagan",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ပုံ\nသင်္ခန်းပုရိပ်တွင် စေတီတော် ဆောက်ပေးများစွာ ရှိသည်။ အနေနှင့်တင်လက်တင် ဆေးရည် အပူအအေး ကွဲကာလသည် သည့် ကျွန်မသာမင်းသည် အနန္တရာရာကို တစ်ထပ်သစ်သည်။",
+  "parsed": {
+    "page_language": [
+      "Burmese"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပုံ",
+        "region": {
+          "x": 0.083,
+          "y": 0.208,
+          "w": 0.031,
+          "h": 0.107
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သင်္ခန်းပုရိပ်တွင် စေတီတော် ဆောက်ပေးများစွာ ရှိသည်။ အနေနှင့်တင်လက်တင် ဆေးရည် အပူအအေး ကွဲကာလသည် သည့် ကျွန်မသာမင်းသည် အနန္တရာရာကို တစ်ထပ်သစ်သည်။",
+        "region": {
+          "x": 0.081,
+          "y": 0.408,
+          "w": 0.843,
+          "h": 0.252
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "သင်္ခန်းပုရိပ်",
+              "သင်္ကန်းပုရိပ်"
+            ]
+          },
+          {
+            "start": 32,
+            "end": 43,
+            "alternatives": [
+              "ဆောက်ပေးများစွာ",
+              "ဆောက်ပေးများစွာ"
+            ]
+          },
+          {
+            "start": 51,
+            "end": 67,
+            "alternatives": [
+              "အနေနှင့်တင်လက်တင်",
+              "အနေနှင့်တင်လက်တွင်"
+            ]
+          },
+          {
+            "start": 89,
+            "end": 103,
+            "alternatives": [
+              "အပူအအေး ကွဲကာလသည်",
+              "အပူအအေး ကွဲကာလတွင်"
+            ]
+          },
+          {
+            "start": 108,
+            "end": 119,
+            "alternatives": [
+              "ကျွန်မသာမင်းသည်",
+              "ကျွန်မသာမင်းသည့်"
+            ]
+          },
+          {
+            "start": 120,
+            "end": 136,
+            "alternatives": [
+              "အနန္တရာရာကို တစ်ထပ်သစ်သည်",
+              "အနန္တရာရာကို တစ်ထပ်သစ်သည်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "စာလုံးများမှုန်ဝါး၍ စာပိုဒ်၏ဖတ်ရှုမှုအချို့ မသေချာပါ။"
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15192,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "input_tokens": 11475,
+    "cached_input_tokens": 10112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 457,
+    "reasoning_output_tokens": 0
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "page": "27-sign-shop",
+  "mode": "auto",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာ စတိုးဆိုင်\nဖုန်း ၀၉ ၇၈၉ ၄၅၆ ၁၂၃",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလာ စတိုးဆိုင်",
+        "region": {
+          "x": 0.18,
+          "y": 0.32,
+          "w": 0.63,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဖုန်း ၀၉ ၇၈၉ ၄၅၆ ၁၂၃",
+        "region": {
+          "x": 0.3,
+          "y": 0.58,
+          "w": 0.42,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "I transcribed this as a shop sign with two text lines: the shop name in large type, then a phone number written in Myanmar digits. The shop name uses a kinzi in မင်္ဂလာ. The first character of the number is the digit ၀ (zero), not the letter ဝ."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11277,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.0268228,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1660,
+      "cache_read_input_tokens": 2474,
+      "output_tokens": 652,
+      "output_tokens_details": {
+        "thinking_tokens": 240
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1660,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 652,
+          "cache_read_input_tokens": 2474,
+          "cache_creation_input_tokens": 1660,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1660
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 9188
+  }
+}

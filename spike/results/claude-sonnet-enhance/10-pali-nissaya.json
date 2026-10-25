@@ -1,0 +1,122 @@
+{
+  "page": "10-pali-nissaya",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "print",
+  "prep": "enhance",
+  "ok": true,
+  "text": "ပါဠိ နိဿယ\nသဒ္ဓါ = ယုံကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။\nဗုဒ္ဓ၊ ဓမ္မ၊ သံဃာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။\nဒါန၊ သီလ၊ ဘာဝနာ ကုသိုလ်တရားတို့ကို နေ့စဉ် ပွားများအားထုတ်ကြရာ၏။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပါဠိ နိဿယ",
+        "region": {
+          "x": 0.08,
+          "y": 0.18,
+          "w": 0.13,
+          "h": 0.13
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဒ္ဓါ = ယုံကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။",
+        "region": {
+          "x": 0.08,
+          "y": 0.37,
+          "w": 0.53,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ဗုဒ္ဓ၊ ဓမ္မ၊ သံဃာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.51,
+          "w": 0.51,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဒါန၊ သီလ၊ ဘာဝနာ ကုသိုလ်တရားတို့ကို နေ့စဉ် ပွားများအားထုတ်ကြရာ၏။",
+        "region": {
+          "x": 0.08,
+          "y": 0.65,
+          "w": 0.58,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 3,
+            "alternatives": [
+              "ဒါန"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed Unicode Burmese; clear image."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 8497,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.019905100000000002,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 3229,
+      "cache_read_input_tokens": 2451,
+      "output_tokens": 674,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 3229,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 674,
+          "cache_read_input_tokens": 2451,
+          "cache_creation_input_tokens": 3229,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 3229
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 6391
+  }
+}
