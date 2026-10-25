@@ -1,7 +1,14 @@
 // Downloads the pinned PDFium build (bblanchon/pdfium-binaries, no V8/XFA, so
 // PDF JavaScript can never run) into src-tauri/resources/pdfium/ and checks
 // its SHA-256. Usage: bun scripts/fetch-pdfium.ts
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+	copyFileSync,
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -18,7 +25,9 @@ const ASSETS: Record<string, { file: string; sha256: string; lib: string }> = {
 const key = `${process.platform}-${process.arch}`;
 const asset = ASSETS[key];
 if (!asset) {
-	console.error(`No pinned PDFium build for ${key}. Add one to scripts/fetch-pdfium.ts.`);
+	console.error(
+		`No pinned PDFium build for ${key}. Add one to scripts/fetch-pdfium.ts.`,
+	);
 	process.exit(1);
 }
 
@@ -42,8 +51,11 @@ try {
 	const archive = join(tmp, asset.file);
 	writeFileSync(archive, bytes);
 	// Relative paths: GNU tar would read "C:" in an absolute path as a host.
-	const tar = Bun.spawnSync(["tar", "-xzf", asset.file, asset.lib, "LICENSE"], { cwd: tmp });
-	if (tar.exitCode !== 0) throw new Error(`tar failed: ${tar.stderr.toString()}`);
+	const tar = Bun.spawnSync(["tar", "-xzf", asset.file, asset.lib, "LICENSE"], {
+		cwd: tmp,
+	});
+	if (tar.exitCode !== 0)
+		throw new Error(`tar failed: ${tar.stderr.toString()}`);
 	mkdirSync(out, { recursive: true });
 	copyFileSync(join(tmp, asset.lib), join(out, libName));
 	copyFileSync(join(tmp, "LICENSE"), join(out, "LICENSE-pdfium-binaries.txt"));

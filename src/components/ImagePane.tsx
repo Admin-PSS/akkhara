@@ -279,6 +279,21 @@ export function ImagePane({
 						/>
 						{t("prep.sharpen")}
 					</label>
+					<label title={t("prep.tilesHint")}>
+						{t("prep.tiles")}
+						<select
+							value={prep.tiles ?? 0}
+							onChange={(e) => set({ tiles: Number(e.target.value) })}
+						>
+							<option value={0}>{t("prep.tilesOff")}</option>
+							<option value={1}>{t("prep.tilesAuto")}</option>
+							{[2, 3, 4, 5, 6].map((n) => (
+								<option key={n} value={n}>
+									{n}
+								</option>
+							))}
+						</select>
+					</label>
 					<label>
 						{t("prep.contrast")}
 						<input

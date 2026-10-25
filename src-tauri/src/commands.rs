@@ -621,7 +621,7 @@ pub async fn from_zawgyi(text: String) -> Result<String> {
 
 // ---- settings
 
-const SETTING_KEYS: [&str; 7] = [
+const SETTING_KEYS: [&str; 10] = [
     "ui.lang",
     "ui.theme",
     "run.provider",
@@ -629,6 +629,9 @@ const SETTING_KEYS: [&str; 7] = [
     "run.mode",
     "run.effort",
     "run.prep",
+    "export.font",
+    "correct.standard",
+    "import.dpi",
 ];
 
 #[tauri::command]

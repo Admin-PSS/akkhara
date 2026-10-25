@@ -29,6 +29,7 @@ export function RunBar({
 	setSetting,
 	notify,
 	onShowProviders,
+	onChoice,
 }: {
 	pages: Page[];
 	active: Page | null;
@@ -39,6 +40,7 @@ export function RunBar({
 	setSetting: (k: string, v: string) => void;
 	notify: Notify;
 	onShowProviders: () => void;
+	onChoice: (c: { provider: ProviderId; model: string | null } | null) => void;
 }) {
 	const t = useT();
 	const found = providers?.filter((p) => p.found) ?? [];
@@ -73,6 +75,11 @@ export function RunBar({
 		models.find((m) => m.default)?.id ??
 		models[0]?.id ??
 		null;
+
+	// Other stages (correction) run with the same provider and model.
+	useEffect(() => {
+		onChoice(provider ? { provider, model } : null);
+	}, [provider, model, onChoice]);
 
 	const targetIds =
 		scope === "all"
@@ -211,7 +218,8 @@ export function RunBar({
 								{t(`run.status.${r.status}` as Key)}
 							</span>
 							<span title={r.error ?? undefined}>
-								{pageName(r.page_id)} · {r.provider} {r.model ?? ""}
+								{t(`run.stage.${r.stage}` as Key)} · {pageName(r.page_id)} ·{" "}
+								{r.provider} {r.model ?? ""}
 								{r.error && <span className="error"> — {r.error}</span>}
 							</span>
 							<span className="muted">

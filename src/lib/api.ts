@@ -41,6 +41,8 @@ export interface PrepSettings {
 	contrast: number;
 	upscale: boolean;
 	sharpen: boolean;
+	/** 0 = off, 1 = auto (tall pages), 2..6 strips. */
+	tiles: number;
 }
 
 export const PREP_NONE: PrepSettings = {
@@ -51,6 +53,7 @@ export const PREP_NONE: PrepSettings = {
 	contrast: 0,
 	upscale: false,
 	sharpen: false,
+	tiles: 0,
 };
 
 export const PREP_ENHANCE: PrepSettings = {
@@ -105,6 +108,7 @@ export interface Run {
 	started_at: string | null;
 	finished_at: string | null;
 	error: string | null;
+	options: Record<string, unknown>;
 }
 
 export interface Uncertain {
@@ -200,7 +204,53 @@ export interface AppInfo {
 
 export type AppEvent =
 	| { kind: "run_updated"; run: Run }
-	| { kind: "page_updated"; page_id: number };
+	| { kind: "page_updated"; page_id: number }
+	| {
+			kind: "import_progress";
+			project_id: number;
+			done: number;
+			total: number;
+	  };
+
+export type Standard = "mlc" | "keep_original";
+export const DPIS = [150, 200, 300] as const;
+export const DOCX_FONTS = [
+	"Myanmar Text",
+	"Noto Sans Myanmar",
+	"Padauk",
+] as const;
+
+export interface Proposal {
+	id: number;
+	version_id: number;
+	run_id: number;
+	block_id: string;
+	start: number;
+	end: number;
+	before: string;
+	after: string;
+	reason: string;
+	kind: string;
+	accepted: boolean | null;
+	context_before: string;
+	context_after: string;
+	/** The current text no longer contains this span. */
+	stale: boolean;
+}
+
+export interface Corrections {
+	run: Run;
+	proposals: Proposal[];
+	base_version_id: number;
+	current_version_id: number | null;
+	dropped: string[];
+}
+
+export interface ApplyReport {
+	version: Version | null;
+	applied: number;
+	skipped: number;
+}
 
 export const api = {
 	appInfo: () => invoke<AppInfo>("app_info"),
@@ -212,6 +262,8 @@ export const api = {
 	listPages: (projectId: number) => invoke<Page[]>("list_pages", { projectId }),
 	importFiles: (projectId: number, paths: string[]) =>
 		invoke<ImportReport>("import_files", { projectId, paths }),
+	importPdf: (projectId: number, path: string, dpi: number) =>
+		invoke<ImportReport>("import_pdf", { projectId, path, dpi }),
 	importImageData: (projectId: number, name: string, dataBase64: string) =>
 		invoke<number>("import_image_data", { projectId, name, dataBase64 }),
 	deletePage: (pageId: number) => invoke<void>("delete_page", { pageId }),
@@ -234,6 +286,24 @@ export const api = {
 		invoke<Run[]>("transcribe", { pageIds, providerId, model, effort, mode }),
 	cancelRun: (runId: number) => invoke<void>("cancel_run", { runId }),
 	retryRun: (runId: number) => invoke<Run>("retry_run", { runId }),
+	correct: (
+		pageIds: number[],
+		providerId: ProviderId,
+		model: string | null,
+		standard: Standard,
+		reasonLang: string,
+	) =>
+		invoke<Run[]>("correct", {
+			pageIds,
+			providerId,
+			model,
+			standard,
+			reasonLang,
+		}),
+	listCorrections: (pageId: number) =>
+		invoke<Corrections | null>("list_corrections", { pageId }),
+	applyCorrections: (pageId: number, runId: number, accepted: number[]) =>
+		invoke<ApplyReport>("apply_corrections", { pageId, runId, accepted }),
 	recentRuns: () => invoke<Run[]>("recent_runs"),
 	currentVersion: (pageId: number) =>
 		invoke<Version | null>("current_version", { pageId }),
@@ -249,8 +319,20 @@ export const api = {
 	pageText: (pageId: number) => invoke<string>("page_text", { pageId }),
 	projectText: (projectId: number, pageBreaks: boolean) =>
 		invoke<string>("project_text", { projectId, pageBreaks }),
-	exportTxt: (projectId: number, path: string, pageBreaks: boolean) =>
-		invoke<void>("export_txt", { projectId, path, pageBreaks }),
+	exportTxt: (
+		projectId: number,
+		path: string,
+		pageBreaks: boolean,
+		zawgyi: boolean,
+	) => invoke<void>("export_txt", { projectId, path, pageBreaks, zawgyi }),
+	exportDocx: (
+		projectId: number,
+		path: string,
+		pageBreaks: boolean,
+		font: string,
+	) => invoke<void>("export_docx", { projectId, path, pageBreaks, font }),
+	toZawgyi: (text: string) => invoke<string>("to_zawgyi", { text }),
+	fromZawgyi: (text: string) => invoke<string>("from_zawgyi", { text }),
 	getSettings: () => invoke<Record<string, string>>("get_settings"),
 	setSetting: (key: string, value: string) =>
 		invoke<void>("set_setting", { key, value }),

@@ -22,7 +22,11 @@ fn main() {
                         .collect()
                 })
                 .collect();
-            std::fs::write(&a[2], akkhara_lib::docx::build("ဓမ္မ test", &pages, "Noto Sans Myanmar", true).unwrap()).unwrap();
+            std::fs::write(
+                &a[2],
+                akkhara_lib::docx::build("ဓမ္မ test", &pages, "Noto Sans Myanmar", true).unwrap(),
+            )
+            .unwrap();
         }
         "render" => {
             let p = akkhara_lib::pdf::load(&akkhara_lib::pdf::search_dirs(None)).unwrap();

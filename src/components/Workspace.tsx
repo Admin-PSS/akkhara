@@ -1,10 +1,11 @@
-import { open, save } from "@tauri-apps/plugin-dialog";
+import { open } from "@tauri-apps/plugin-dialog";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Notify, Settings } from "../App";
 import {
 	type Block,
 	type Page,
 	type PrepSettings,
+	type ProviderId,
 	type ProviderStatus,
 	type Run,
 	api,
@@ -14,6 +15,7 @@ import {
 import { usePageImage } from "../lib/hooks";
 import { useT } from "../lib/i18n";
 import { toBase64 } from "../lib/text";
+import { ExportDialog, PdfDialog } from "./Dialogs";
 import { ImagePane } from "./ImagePane";
 import { RunBar } from "./RunBar";
 import { TextPane } from "./TextPane";
@@ -85,6 +87,16 @@ export function Workspace({
 	const [confirmDelete, setConfirmDelete] = useState(false);
 	const [versionTick, setVersionTick] = useState(0);
 	const lastClicked = useRef<number | null>(null);
+	const [pdfQueue, setPdfQueue] = useState<string[]>([]);
+	const [progress, setProgress] = useState<{
+		done: number;
+		total: number;
+	} | null>(null);
+	const [showExport, setShowExport] = useState(false);
+	const [choice, setChoice] = useState<{
+		provider: ProviderId;
+		model: string | null;
+	} | null>(null);
 
 	const loadPages = useCallback(async () => {
 		try {
@@ -121,6 +133,11 @@ export function Workspace({
 					),
 				);
 				if (e.run.status === "failed" && e.run.error) notify(e.run.error, true);
+			} else if (e.kind === "import_progress") {
+				if (e.project_id === projectId)
+					setProgress(
+						e.done < e.total ? { done: e.done, total: e.total } : null,
+					);
 			} else {
 				loadPages();
 				if (e.page_id === activeRef.current) setVersionTick((n) => n + 1);
@@ -129,7 +146,7 @@ export function Workspace({
 		return () => {
 			un.then((f) => f());
 		};
-	}, [loadPages, notify]);
+	}, [loadPages, notify, projectId]);
 
 	const active = pages.find((p) => p.id === activeId) ?? null;
 
@@ -157,17 +174,37 @@ export function Workspace({
 	const importFiles = async () => {
 		const picked = await open({
 			multiple: true,
-			filters: [{ name: "Images", extensions: IMAGE_EXTS }],
+			filters: [{ name: "Images, PDF", extensions: [...IMAGE_EXTS, "pdf"] }],
 		});
 		if (!picked) return;
-		const paths = Array.isArray(picked) ? picked : [picked];
+		const all = Array.isArray(picked) ? picked : [picked];
+		const isPdf = (p: string) => p.toLowerCase().endsWith(".pdf");
+		const images = all.filter((p) => !isPdf(p));
+		// PDFs go through the DPI dialog, one at a time.
+		setPdfQueue(all.filter(isPdf));
+		if (!images.length) return;
 		try {
-			const r = await api.importFiles(projectId, paths);
+			const r = await api.importFiles(projectId, images);
 			setImportErrors(r.errors);
 			await loadPages();
 			if (r.added[0] !== undefined) setActiveId(r.added[0]);
 		} catch (e) {
 			notify(errorText(e), true);
+		}
+	};
+
+	const importPdf = async (path: string, dpi: number) => {
+		setPdfQueue((q) => q.slice(1));
+		setProgress({ done: 0, total: 0 });
+		try {
+			const r = await api.importPdf(projectId, path, dpi);
+			setImportErrors(r.errors);
+			await loadPages();
+			if (r.added[0] !== undefined) setActiveId(r.added[0]);
+		} catch (e) {
+			notify(errorText(e), true);
+		} finally {
+			setProgress(null);
 		}
 	};
 
@@ -210,15 +247,11 @@ export function Workspace({
 		}
 	};
 
-	const exportTxt = async () => {
-		const path = await save({
-			defaultPath: `${name}.txt`,
-			filters: [{ name: "Text", extensions: ["txt"] }],
-		});
-		if (!path) return;
+	const copyAllZawgyi = async () => {
 		try {
-			await api.exportTxt(projectId, path, pageBreaks);
-			notify(t("ws.exported", { path }));
+			const text = await api.projectText(projectId, pageBreaks);
+			await navigator.clipboard.writeText(await api.toZawgyi(text));
+			notify(t("ws.copied"));
 		} catch (e) {
 			notify(errorText(e), true);
 		}
@@ -276,10 +309,53 @@ export function Workspace({
 				<button type="button" onClick={copyAll} disabled={!pages.length}>
 					{t("ws.copyAll")}
 				</button>
-				<button type="button" onClick={exportTxt} disabled={!pages.length}>
-					{t("ws.export")}
+				<button type="button" onClick={copyAllZawgyi} disabled={!pages.length}>
+					{t("export.copyZawgyi")}
+				</button>
+				<button
+					type="button"
+					onClick={() => setShowExport(true)}
+					disabled={!pages.length}
+				>
+					{t("export.menu")}…
 				</button>
 			</div>
+
+			{progress && (
+				<div className="import-progress">
+					{t("pdf.progress", {
+						done: progress.done,
+						total: progress.total || "…",
+					})}
+					<div className="progress">
+						<div
+							style={{
+								width: `${progress.total ? (100 * progress.done) / progress.total : 3}%`,
+							}}
+						/>
+					</div>
+				</div>
+			)}
+			{pdfQueue[0] && (
+				<PdfDialog
+					path={pdfQueue[0]}
+					settings={settings}
+					setSetting={setSetting}
+					onImport={(dpi) => importPdf(pdfQueue[0] as string, dpi)}
+					onClose={() => setPdfQueue((q) => q.slice(1))}
+				/>
+			)}
+			{showExport && (
+				<ExportDialog
+					projectId={projectId}
+					name={name}
+					pageBreaks={pageBreaks}
+					settings={settings}
+					setSetting={setSetting}
+					notify={notify}
+					onClose={() => setShowExport(false)}
+				/>
+			)}
 
 			<nav className="strip" aria-label="Pages" title={t("ws.selectHint")}>
 				{pages.map((p) => (
@@ -348,6 +424,9 @@ export function Workspace({
 						refreshKey={versionTick}
 						notify={notify}
 						onActiveBlock={setActiveBlock}
+						choice={choice}
+						settings={settings}
+						setSetting={setSetting}
 					/>
 				)}
 			</section>
@@ -362,6 +441,7 @@ export function Workspace({
 				setSetting={setSetting}
 				notify={notify}
 				onShowProviders={onShowProviders}
+				onChoice={setChoice}
 			/>
 		</div>
 	);

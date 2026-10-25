@@ -670,3 +670,50 @@ details.changes summary {
 		grid-template-columns: 120px 1fr 1fr;
 	}
 }
+
+/* ---- Phase 2 */
+.import-progress {
+	grid-column: 1 / -1;
+	padding: 6px 12px;
+	background: var(--accent-soft);
+	font-size: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.proposal {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding: 8px 6px;
+	border-bottom: 1px solid var(--line);
+	cursor: pointer;
+}
+.proposal.stale {
+	opacity: 0.6;
+	cursor: default;
+}
+.diff {
+	font-size: 16px;
+	line-height: 1.9;
+	overflow-wrap: anywhere;
+}
+.diff del {
+	background: var(--warning-bg);
+	color: var(--bad);
+	text-decoration: line-through;
+	border-radius: 3px;
+	padding: 0 2px;
+}
+.diff ins {
+	background: color-mix(in srgb, var(--ok) 18%, transparent);
+	color: var(--ok);
+	text-decoration: none;
+	border-radius: 3px;
+	padding: 0 2px;
+	margin-left: 2px;
+}
+
+.ok-text {
+	color: var(--ok);
+}

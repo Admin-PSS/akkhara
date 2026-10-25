@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Notify } from "../App";
+import type { Notify, Settings } from "../App";
 import {
 	type Block,
 	type Page,
+	type ProviderId,
 	type Run,
 	type Version,
 	api,
@@ -10,8 +11,9 @@ import {
 } from "../lib/api";
 import { type Key, useT } from "../lib/i18n";
 import { type Span, hasMyanmar, segment } from "../lib/text";
+import { Corrections } from "./Corrections";
 
-type Tab = "transcript" | "notes";
+type Tab = "transcript" | "corrected" | "notes";
 
 interface Target {
 	blockId: string;
@@ -72,12 +74,18 @@ export function TextPane({
 	refreshKey,
 	notify,
 	onActiveBlock,
+	choice,
+	settings,
+	setSetting,
 }: {
 	page: Page;
 	runs: Run[];
 	refreshKey: number;
 	notify: Notify;
 	onActiveBlock: (b: Block | null) => void;
+	choice: { provider: ProviderId; model: string | null } | null;
+	settings: Settings;
+	setSetting: (k: string, v: string) => void;
 }) {
 	const t = useT();
 	const [tab, setTab] = useState<Tab>("transcript");
@@ -190,6 +198,34 @@ export function TextPane({
 		return () => window.removeEventListener("keydown", onKey);
 	}, [step, save, editing]);
 
+	// Blocks the normalizer flagged as Zawgyi (typed or pasted text).
+	const zawgyiBlocks = useMemo(
+		() => [
+			...new Set(
+				version?.meta.warnings
+					.filter((w) => w.kind.startsWith("zawgyi"))
+					.map((w) => w.block_id) ?? [],
+			),
+		],
+		[version],
+	);
+
+	// Only on request: convert flagged blocks into drafts for the user to save.
+	const convertZawgyi = async () => {
+		if (!version) return;
+		try {
+			const next: Record<string, string> = { ...drafts };
+			for (const id of zawgyiBlocks) {
+				const b = version.blocks.find((x) => x.id === id);
+				if (b) next[id] = await api.fromZawgyi(drafts[id] ?? b.text);
+			}
+			setDrafts(next);
+			notify(t("zg.converted"));
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
 	const copyPage = async () => {
 		const text =
 			version?.blocks.map((b) => drafts[b.id] ?? b.text).join("\n") ?? "";
@@ -220,7 +256,12 @@ export function TextPane({
 				>
 					{t("text.transcript")}
 				</button>
-				<button type="button" role="tab" disabled title={t("text.later")}>
+				<button
+					type="button"
+					role="tab"
+					className={tab === "corrected" ? "on" : ""}
+					onClick={() => setTab("corrected")}
+				>
 					{t("text.corrected")}
 				</button>
 				<button type="button" role="tab" disabled title={t("text.later")}>
@@ -362,8 +403,18 @@ export function TextPane({
 								))}
 							</details>
 						)}
-						{version.meta.warnings.length > 0 && (
+						{version.meta.warnings.some(
+							(w) => w.kind === "latin_in_myanmar_word",
+						) && (
 							<div className="banner bad small">{t("text.latinWarning")}</div>
+						)}
+						{zawgyiBlocks.length > 0 && (
+							<div className="banner bad small row">
+								<span className="grow">{t("zg.warning")}</span>
+								<button type="button" onClick={convertZawgyi}>
+									{t("zg.convert")}
+								</button>
+							</div>
 						)}
 						<p className="small muted">{t("text.editHint")}</p>
 
@@ -435,6 +486,22 @@ export function TextPane({
 							</details>
 						)}
 					</>
+				)}
+
+				{tab === "corrected" && (
+					<Corrections
+						page={page}
+						runs={runs}
+						refreshKey={refreshKey}
+						choice={choice}
+						settings={settings}
+						setSetting={setSetting}
+						notify={notify}
+						onApplied={() => {
+							setDrafts({});
+							load();
+						}}
+					/>
 				)}
 
 				{version && tab === "notes" && (
