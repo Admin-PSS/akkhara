@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Notify, Settings } from "../App";
 import {
 	type Block,
+	type Citation,
 	type Page,
 	type PrepSettings,
 	type ProviderId,
@@ -15,7 +16,8 @@ import {
 import { usePageImage } from "../lib/hooks";
 import { useT } from "../lib/i18n";
 import { toBase64 } from "../lib/text";
-import { ExportDialog, PdfDialog } from "./Dialogs";
+import { AnalysisPanel } from "./AnalysisPanel";
+import { ExportDialog, GlossaryDialog, PdfDialog } from "./Dialogs";
 import { ImagePane } from "./ImagePane";
 import { RunBar } from "./RunBar";
 import { TextPane } from "./TextPane";
@@ -93,6 +95,13 @@ export function Workspace({
 		total: number;
 	} | null>(null);
 	const [showExport, setShowExport] = useState(false);
+	const [showGlossary, setShowGlossary] = useState(false);
+	const [showAnalysis, setShowAnalysis] = useState(false);
+	const [jump, setJump] = useState<{ blockId: string; n: number } | null>(null);
+	const onJump = (c: Citation) => {
+		setActiveId(c.page_id);
+		setJump({ blockId: c.block_id, n: Date.now() });
+	};
 	const [choice, setChoice] = useState<{
 		provider: ProviderId;
 		model: string | null;
@@ -287,7 +296,7 @@ export function Workspace({
 	const projectRuns = runs.filter((r) => pageIds.has(r.page_id));
 
 	return (
-		<div className="workspace">
+		<div className={`workspace ${showAnalysis ? "with-drawer" : ""}`}>
 			<div className="ws-head">
 				<button type="button" className="ghost" onClick={onBack}>
 					← {t("ws.back")}
@@ -308,6 +317,17 @@ export function Workspace({
 				</label>
 				<button type="button" onClick={copyAll} disabled={!pages.length}>
 					{t("ws.copyAll")}
+				</button>
+				<button type="button" onClick={() => setShowGlossary(true)}>
+					{t("gl.title")}
+				</button>
+				<button
+					type="button"
+					className={showAnalysis ? "primary" : ""}
+					onClick={() => setShowAnalysis((v) => !v)}
+					disabled={!pages.length}
+				>
+					{t("an.title")}
 				</button>
 				<button type="button" onClick={copyAllZawgyi} disabled={!pages.length}>
 					{t("export.copyZawgyi")}
@@ -343,6 +363,28 @@ export function Workspace({
 					setSetting={setSetting}
 					onImport={(dpi) => importPdf(pdfQueue[0] as string, dpi)}
 					onClose={() => setPdfQueue((q) => q.slice(1))}
+				/>
+			)}
+			{showGlossary && (
+				<GlossaryDialog
+					projectId={projectId}
+					notify={notify}
+					onClose={() => setShowGlossary(false)}
+				/>
+			)}
+			{showAnalysis && (
+				<AnalysisPanel
+					projectId={projectId}
+					pages={pages}
+					active={active}
+					activeBlock={activeBlock}
+					selected={selected}
+					runs={projectRuns}
+					choice={choice}
+					notify={notify}
+					onJump={onJump}
+					onGlossaryChanged={() => {}}
+					onClose={() => setShowAnalysis(false)}
 				/>
 			)}
 			{showExport && (
@@ -427,6 +469,8 @@ export function Workspace({
 						choice={choice}
 						settings={settings}
 						setSetting={setSetting}
+						pages={pages}
+						jump={jump}
 					/>
 				)}
 			</section>

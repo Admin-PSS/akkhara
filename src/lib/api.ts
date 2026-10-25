@@ -246,6 +246,79 @@ export interface Corrections {
 	dropped: string[];
 }
 
+export type Content = "transcript" | "translation" | "both";
+export type Direction = "my-en" | "en-my";
+export type Register = "formal" | "literary" | "plain";
+export type PaliHandling = "keep_with_gloss" | "translate";
+export type Task = "summarize" | "explain" | "ask" | "glossary" | "pali";
+
+export interface TBlock {
+	id: string;
+	text: string;
+}
+
+export interface Translation {
+	id: number;
+	page_id: number;
+	run_id: number | null;
+	direction: Direction;
+	register: Register;
+	source_version_id: number | null;
+	blocks: TBlock[];
+	/** Blocks still untranslated (a failed chunk); translate again to fill. */
+	missing: string[];
+	edited: boolean;
+	notes: string;
+	created_at: string;
+}
+
+export interface TranslationView {
+	translation: Translation;
+	/** The page text changed since this translation was made. */
+	stale: boolean;
+}
+
+export interface GlossaryEntry {
+	id: number;
+	project_id: number;
+	term: string;
+	translation: string;
+	note: string;
+}
+
+export interface Citation {
+	ref: string;
+	page_id: number;
+	block_id: string;
+}
+
+export interface Term {
+	term: string;
+	translation: string;
+	note: string;
+	refs: string[];
+}
+
+export interface ChatMessage {
+	id: number;
+	chat_id: number;
+	role: "user" | "assistant" | "error";
+	content: string;
+	data: {
+		task?: Task;
+		focus?: string[];
+		citations?: Citation[];
+		terms?: Term[];
+	};
+	run_id: number | null;
+	created_at: string;
+}
+
+export interface Chat {
+	chat_id: number;
+	messages: ChatMessage[];
+}
+
 export interface ApplyReport {
 	version: Version | null;
 	applied: number;
@@ -317,20 +390,111 @@ export const api = {
 		edits: { id: string; text: string }[],
 	) => invoke<Version>("save_edit", { pageId, baseVersionId, edits }),
 	pageText: (pageId: number) => invoke<string>("page_text", { pageId }),
-	projectText: (projectId: number, pageBreaks: boolean) =>
-		invoke<string>("project_text", { projectId, pageBreaks }),
+	projectText: (
+		projectId: number,
+		pageBreaks: boolean,
+		content: Content = "transcript",
+		direction: Direction = "my-en",
+	) =>
+		invoke<string>("project_text", {
+			projectId,
+			pageBreaks,
+			content,
+			direction,
+		}),
 	exportTxt: (
 		projectId: number,
 		path: string,
 		pageBreaks: boolean,
 		zawgyi: boolean,
-	) => invoke<void>("export_txt", { projectId, path, pageBreaks, zawgyi }),
+		content: Content,
+		direction: Direction,
+	) =>
+		invoke<void>("export_txt", {
+			projectId,
+			path,
+			pageBreaks,
+			zawgyi,
+			content,
+			direction,
+		}),
 	exportDocx: (
 		projectId: number,
 		path: string,
 		pageBreaks: boolean,
 		font: string,
-	) => invoke<void>("export_docx", { projectId, path, pageBreaks, font }),
+		content: Content,
+		direction: Direction,
+	) =>
+		invoke<void>("export_docx", {
+			projectId,
+			path,
+			pageBreaks,
+			font,
+			content,
+			direction,
+		}),
+	translate: (
+		pageIds: number[],
+		providerId: ProviderId,
+		model: string | null,
+		direction: Direction,
+		register: Register,
+		pali: PaliHandling,
+	) =>
+		invoke<Run[]>("translate", {
+			pageIds,
+			providerId,
+			model,
+			direction,
+			register,
+			pali,
+		}),
+	translation: (pageId: number, direction: Direction) =>
+		invoke<TranslationView | null>("translation", { pageId, direction }),
+	saveTranslation: (
+		pageId: number,
+		direction: Direction,
+		edits: { id: string; text: string }[],
+	) => invoke<Translation>("save_translation", { pageId, direction, edits }),
+	glossary: (projectId: number) =>
+		invoke<GlossaryEntry[]>("glossary", { projectId }),
+	glossaryUpsert: (
+		projectId: number,
+		term: string,
+		translation: string,
+		note: string,
+	) =>
+		invoke<number>("glossary_upsert", { projectId, term, translation, note }),
+	glossaryUpdate: (
+		id: number,
+		term: string,
+		translation: string,
+		note: string,
+	) => invoke<void>("glossary_update", { id, term, translation, note }),
+	glossaryDelete: (id: number) => invoke<void>("glossary_delete", { id }),
+	analyze: (
+		projectId: number,
+		pageIds: number[],
+		task: Task,
+		question: string,
+		focus: string[],
+		providerId: ProviderId,
+		model: string | null,
+		lang: string,
+	) =>
+		invoke<Run>("analyze", {
+			projectId,
+			pageIds,
+			task,
+			question,
+			focus,
+			providerId,
+			model,
+			lang,
+		}),
+	chat: (projectId: number) => invoke<Chat>("chat", { projectId }),
+	newChat: (projectId: number) => invoke<number>("new_chat", { projectId }),
 	toZawgyi: (text: string) => invoke<string>("to_zawgyi", { text }),
 	fromZawgyi: (text: string) => invoke<string>("from_zawgyi", { text }),
 	getSettings: () => invoke<Record<string, string>>("get_settings"),

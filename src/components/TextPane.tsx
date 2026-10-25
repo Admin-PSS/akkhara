@@ -12,8 +12,9 @@ import {
 import { type Key, useT } from "../lib/i18n";
 import { type Span, hasMyanmar, segment } from "../lib/text";
 import { Corrections } from "./Corrections";
+import { TranslationPane } from "./TranslationPane";
 
-type Tab = "transcript" | "corrected" | "notes";
+type Tab = "transcript" | "corrected" | "translation" | "notes";
 
 interface Target {
 	blockId: string;
@@ -77,8 +78,13 @@ export function TextPane({
 	choice,
 	settings,
 	setSetting,
+	pages,
+	jump,
 }: {
 	page: Page;
+	pages: Page[];
+	/** Jump to a block (from an analysis citation); `n` changes per jump. */
+	jump: { blockId: string; n: number } | null;
 	runs: Run[];
 	refreshKey: number;
 	notify: Notify;
@@ -96,6 +102,24 @@ export function TextPane({
 	const [focus, setFocus] = useState<number>(-1);
 	const [showHistory, setShowHistory] = useState(false);
 	const bodyRef = useRef<HTMLDivElement>(null);
+
+	// Citation jump: show the transcript, select the block, scroll and flash.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: jump.n is the trigger
+	useEffect(() => {
+		if (!jump || !version) return;
+		const b = version.blocks.find((x) => x.id === jump.blockId);
+		if (!b) return;
+		setTab("transcript");
+		onActiveBlock(b);
+		requestAnimationFrame(() => {
+			const el = bodyRef.current?.querySelector(
+				`[data-block="${jump.blockId}"]`,
+			);
+			el?.scrollIntoView({ block: "center", behavior: "smooth" });
+			el?.classList.add("flash");
+			setTimeout(() => el?.classList.remove("flash"), 1600);
+		});
+	}, [jump?.n, version?.id]);
 
 	const load = useCallback(async () => {
 		try {
@@ -264,7 +288,12 @@ export function TextPane({
 				>
 					{t("text.corrected")}
 				</button>
-				<button type="button" role="tab" disabled title={t("text.later")}>
+				<button
+					type="button"
+					role="tab"
+					className={tab === "translation" ? "on" : ""}
+					onClick={() => setTab("translation")}
+				>
 					{t("text.translation")}
 				</button>
 				<button
@@ -486,6 +515,19 @@ export function TextPane({
 							</details>
 						)}
 					</>
+				)}
+
+				{tab === "translation" && (
+					<TranslationPane
+						page={page}
+						pages={pages}
+						runs={runs}
+						refreshKey={refreshKey}
+						choice={choice}
+						settings={settings}
+						setSetting={setSetting}
+						notify={notify}
+					/>
 				)}
 
 				{tab === "corrected" && (

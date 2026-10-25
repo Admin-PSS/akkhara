@@ -1,7 +1,15 @@
 import { save } from "@tauri-apps/plugin-dialog";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import type { Notify, Settings } from "../App";
-import { DOCX_FONTS, DPIS, api, errorText } from "../lib/api";
+import {
+	type Content,
+	DOCX_FONTS,
+	DPIS,
+	type Direction,
+	type GlossaryEntry,
+	api,
+	errorText,
+} from "../lib/api";
 import { useT } from "../lib/i18n";
 
 function Modal({
@@ -100,25 +108,43 @@ export function ExportDialog({
 	const t = useT();
 	const [format, setFormat] = useState<Format>("txt");
 	const [font, setFont] = useState(settings["export.font"] || DOCX_FONTS[0]);
+	const [content, setContent] = useState<Content>(
+		(settings["export.content"] as Content) || "transcript",
+	);
+	const direction = (settings["translate.direction"] as Direction) || "my-en";
 
 	const run = async () => {
 		const ext = format === "docx" ? "docx" : "txt";
-		const suffix = format === "txt_zawgyi" ? " (Zawgyi)" : "";
+		const suffix =
+			(format === "txt_zawgyi" ? " (Zawgyi)" : "") +
+			(content === "transcript"
+				? ""
+				: ` (${content === "both" ? direction : direction.split("-")[1]})`);
 		const path = await save({
 			defaultPath: `${name}${suffix}.${ext}`,
 			filters: [{ name: ext === "docx" ? "Word" : "Text", extensions: [ext] }],
 		});
 		if (!path) return;
 		try {
+			setSetting("export.content", content);
 			if (format === "docx") {
 				setSetting("export.font", font);
-				await api.exportDocx(projectId, path, pageBreaks, font);
+				await api.exportDocx(
+					projectId,
+					path,
+					pageBreaks,
+					font,
+					content,
+					direction,
+				);
 			} else {
 				await api.exportTxt(
 					projectId,
 					path,
 					pageBreaks,
 					format === "txt_zawgyi",
+					content,
+					direction,
 				);
 			}
 			notify(t("ws.exported", { path }));
@@ -130,6 +156,20 @@ export function ExportDialog({
 
 	return (
 		<Modal title={t("export.menu")} onClose={onClose}>
+			<label className="row" style={{ marginBottom: 8 }}>
+				{t("export.content")}
+				<select
+					value={content}
+					onChange={(e) => setContent(e.target.value as Content)}
+				>
+					<option value="transcript">{t("export.transcript")}</option>
+					<option value="translation">
+						{t("export.translation")} (
+						{direction === "my-en" ? t("tr.myEn") : t("tr.enMy")})
+					</option>
+					<option value="both">{t("export.both")}</option>
+				</select>
+			</label>
 			{(["txt", "txt_zawgyi", "docx"] as Format[]).map((f) => (
 				<label key={f} className="row" style={{ padding: "3px 0" }}>
 					<input
@@ -172,6 +212,128 @@ export function ExportDialog({
 				</button>
 				<button type="button" className="primary" onClick={run}>
 					{t("export.save")}
+				</button>
+			</div>
+		</Modal>
+	);
+}
+
+/** The project glossary: sent with every translation and analysis request. */
+export function GlossaryDialog({
+	projectId,
+	notify,
+	onClose,
+}: { projectId: number; notify: Notify; onClose: () => void }) {
+	const t = useT();
+	const [items, setItems] = useState<GlossaryEntry[]>([]);
+	const [draft, setDraft] = useState({ term: "", translation: "", note: "" });
+
+	const load = useCallback(() => {
+		api
+			.glossary(projectId)
+			.then(setItems)
+			.catch((e) => notify(errorText(e), true));
+	}, [projectId, notify]);
+	useEffect(load, []);
+
+	const add = async () => {
+		if (!draft.term.trim()) return;
+		try {
+			await api.glossaryUpsert(
+				projectId,
+				draft.term,
+				draft.translation,
+				draft.note,
+			);
+			setDraft({ term: "", translation: "", note: "" });
+			load();
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
+	const update = async (g: GlossaryEntry) => {
+		try {
+			await api.glossaryUpdate(g.id, g.term, g.translation, g.note);
+		} catch (e) {
+			notify(errorText(e), true);
+			load();
+		}
+	};
+
+	const set = (id: number, patch: Partial<GlossaryEntry>) =>
+		setItems((xs) => xs.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+
+	return (
+		<Modal title={t("gl.title")} onClose={onClose}>
+			{!items.length && <p className="small muted">{t("gl.empty")}</p>}
+			<table className="glossary">
+				<thead>
+					<tr>
+						<th>{t("gl.term")}</th>
+						<th>{t("gl.translation")}</th>
+						<th>{t("gl.note")}</th>
+						<th />
+					</tr>
+				</thead>
+				<tbody>
+					{items.map((g) => (
+						<tr key={g.id}>
+							{(["term", "translation", "note"] as const).map((f) => (
+								<td key={f}>
+									<input
+										type="text"
+										lang={f === "term" ? "my" : undefined}
+										value={g[f]}
+										onChange={(e) => set(g.id, { [f]: e.target.value })}
+										onBlur={() => update(g)}
+									/>
+								</td>
+							))}
+							<td>
+								<button
+									type="button"
+									className="ghost danger"
+									aria-label={t("common.delete")}
+									onClick={() => api.glossaryDelete(g.id).then(load)}
+								>
+									✕
+								</button>
+							</td>
+						</tr>
+					))}
+					<tr>
+						{(["term", "translation", "note"] as const).map((f) => (
+							<td key={f}>
+								<input
+									type="text"
+									lang={f === "term" ? "my" : undefined}
+									placeholder={t(`gl.${f}` as "gl.term")}
+									value={draft[f]}
+									onChange={(e) =>
+										setDraft((d) => ({ ...d, [f]: e.target.value }))
+									}
+									onKeyDown={(e) => e.key === "Enter" && add()}
+								/>
+							</td>
+						))}
+						<td>
+							<button
+								type="button"
+								className="primary"
+								disabled={!draft.term.trim()}
+								onClick={add}
+							>
+								{t("gl.add")}
+							</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div className="row" style={{ marginTop: 12 }}>
+				<div className="grow" />
+				<button type="button" onClick={onClose}>
+					{t("common.close")}
 				</button>
 			</div>
 		</Modal>

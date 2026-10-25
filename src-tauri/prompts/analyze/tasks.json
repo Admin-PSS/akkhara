@@ -1,7 +1,7 @@
 {
-  "summarize": "Summarize the document: its subject, main points and structure, in a few short paragraphs.",
-  "explain": "Explain the meaning of the selected passage in simple words: what it says, difficult words, and any background a reader needs.",
-  "ask": "Answer the reader's question: {{QUESTION}}",
-  "glossary": "Find important names, technical terms and recurring words that a translator should render consistently. For each, give the term as written, a suggested English rendering, and a short note. Put them in \"terms\" and give a one-line overview in \"answer\".",
-  "pali": "Find the Pali words and phrases in the document. For each, give the term as written, a short English gloss (meaning), and a note (e.g. the Burmese meaning or where it is used). Put them in \"terms\" and give a one-line overview in \"answer\"."
+	"summarize": "Summarize the document: its subject, main points and structure, in a few short paragraphs.",
+	"explain": "Explain the meaning of the selected passage in simple words: what it says, difficult words, and any background a reader needs.",
+	"ask": "Answer the reader's question: {{QUESTION}}",
+	"glossary": "Find important names, technical terms and recurring words that a translator should render consistently. For each, give the term as written, a suggested English rendering, and a short note. Put them in \"terms\" and give a one-line overview in \"answer\".",
+	"pali": "Find the Pali words and phrases in the document. For each, give the term as written, a short English gloss (meaning), and a note (e.g. the Burmese meaning or where it is used). Put them in \"terms\" and give a one-line overview in \"answer\"."
 }

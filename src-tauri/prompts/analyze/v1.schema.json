@@ -1,23 +1,23 @@
 {
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["answer", "citations", "terms"],
-  "properties": {
-    "answer": { "type": "string" },
-    "citations": { "type": "array", "items": { "type": "string" } },
-    "terms": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["term", "translation", "note", "refs"],
-        "properties": {
-          "term": { "type": "string" },
-          "translation": { "type": "string" },
-          "note": { "type": "string" },
-          "refs": { "type": "array", "items": { "type": "string" } }
-        }
-      }
-    }
-  }
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["answer", "citations", "terms"],
+	"properties": {
+		"answer": { "type": "string" },
+		"citations": { "type": "array", "items": { "type": "string" } },
+		"terms": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["term", "translation", "note", "refs"],
+				"properties": {
+					"term": { "type": "string" },
+					"translation": { "type": "string" },
+					"note": { "type": "string" },
+					"refs": { "type": "array", "items": { "type": "string" } }
+				}
+			}
+		}
+	}
 }

@@ -290,3 +290,200 @@ fn sonnet(img: &Path) -> StageRequest<'_> {
         schema: providers::SCHEMA,
     }
 }
+
+fn gt_version(ids: &[&str]) -> (akkhara_lib::db::Db, Vec<i64>) {
+    use akkhara_lib::db::{Current, Db, NewVersion, VersionMeta};
+    use akkhara_lib::storage::StoredImage;
+    use akkhara_lib::transcript::{Block, BlockKind};
+    let db = Db::open_in_memory().unwrap();
+    let project = db.create_project("live").unwrap();
+    let mut pages = Vec::new();
+    for (n, id) in ids.iter().enumerate() {
+        let img = StoredImage {
+            hash: format!("h{n}"),
+            file: format!("h{n}.png"),
+            width: 1,
+            height: 1,
+        };
+        let page = db
+            .add_page(project, &img, None, id, &PrepSettings::none())
+            .unwrap();
+        let gt = std::fs::read_to_string(testset().join(format!("gt/{id}.txt")))
+            .unwrap()
+            .replace("\r\n", "\n");
+        let blocks: Vec<Block> = gt
+            .trim_end()
+            .lines()
+            .enumerate()
+            .map(|(i, l)| {
+                let mut b = Block::text_only(&format!("b{}", i + 1), l);
+                if i == 0 {
+                    b.kind = BlockKind::Heading;
+                }
+                b
+            })
+            .collect();
+        db.insert_version(&NewVersion {
+            page_id: page,
+            stage: "normalize",
+            run_id: None,
+            blocks: &blocks,
+            meta: &VersionMeta::default(),
+            parent: None,
+            current: Current::Always,
+        })
+        .unwrap();
+        pages.push(page);
+    }
+    (db, pages)
+}
+
+fn text_req(schema: &'static str) -> StageRequest<'static> {
+    StageRequest {
+        image: Path::new(""),
+        mode: "print",
+        model: Some("sonnet"),
+        effort: None,
+        timeout: Duration::from_secs(400),
+        schema,
+    }
+}
+
+/// Stage E against the real CLI.
+#[test]
+#[ignore]
+fn live_claude_translation() {
+    use akkhara_lib::db::GlossaryEntry;
+    use akkhara_lib::translate::{self, Options};
+    let p = Claude {
+        override_path: None,
+    };
+    let (db, pages) = gt_version(&["09-pali-itipiso", "02-clean-weather"]);
+    let glossary = vec![GlossaryEntry {
+        id: 1,
+        project_id: 1,
+        term: "ဘဂဝါ".into(),
+        translation: "the Blessed One".into(),
+        note: "epithet of the Buddha".into(),
+    }];
+    for (page, register) in [(pages[0], "literary"), (pages[1], "plain")] {
+        let src = db.current_version(page).unwrap().unwrap();
+        let opts = Options {
+            direction: "my-en".into(),
+            register: register.into(),
+            pali: "keep_with_gloss".into(),
+        };
+        let r = translate::translate_page(
+            &p,
+            &text_req(translate::SCHEMA),
+            &opts,
+            &glossary,
+            &src,
+            None,
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        println!("--- my→en ({register}), missing {:?}", r.missing);
+        for (s, t) in src.blocks.iter().zip(&r.blocks) {
+            println!("  {}\n  → {}", s.text, t.text);
+        }
+        assert!(r.missing.is_empty());
+        assert!(
+            r.blocks.iter().all(|b| !b
+                .text
+                .chars()
+                .any(|c| ('\u{1000}'..='\u{109F}').contains(&c))
+                || b.text.contains('(')),
+            "English output (Myanmar only inside glosses)"
+        );
+    }
+    // en→my: English source, Burmese output must be clean Unicode.
+    let mut src = db.current_version(pages[1]).unwrap().unwrap();
+    src.blocks = vec![
+        akkhara_lib::transcript::Block::text_only("b1", "Weather News"),
+        akkhara_lib::transcript::Block::text_only("b2", "Light rain fell in Yangon this morning, and the weather was pleasant in the afternoon. Heavy rain is expected in coastal areas over the next three days."),
+    ];
+    src.id = 999;
+    let opts = Options {
+        direction: "en-my".into(),
+        register: "formal".into(),
+        pali: "keep_with_gloss".into(),
+    };
+    let r = translate::translate_page(
+        &p,
+        &text_req(translate::SCHEMA),
+        &opts,
+        &[],
+        &src,
+        None,
+        &AtomicBool::new(false),
+    )
+    .unwrap();
+    println!("--- en→my (formal)");
+    for b in &r.blocks {
+        println!("  {}", b.text);
+        assert!(!akkhara_lib::zawgyi::is_zawgyi(&b.text));
+        let mut log = Vec::new();
+        let again = akkhara_lib::normalize::normalize_text(&b.text, Level::Full, "x", &mut log);
+        assert_eq!(again, b.text, "normalizer has nothing left to fix: {log:?}");
+    }
+}
+
+/// Stage F against the real CLI.
+#[test]
+#[ignore]
+fn live_claude_analysis() {
+    use akkhara_lib::analyze::{self, Request};
+    let p = Claude {
+        override_path: None,
+    };
+    let (db, pages) = gt_version(&["09-pali-itipiso", "02-clean-weather", "04-clean-farming"]);
+    let doc = analyze::document(&db, &pages).unwrap();
+    for (task, q) in [
+        ("summarize", ""),
+        (
+            "ask",
+            "What does the weather report expect for coastal areas, and when?",
+        ),
+        ("pali", ""),
+    ] {
+        let r = Request {
+            task,
+            question: q,
+            focus: &[],
+            lang: "en",
+        };
+        let prompt = analyze::build_prompt(&r, &[], &[], &doc).unwrap();
+        let out = providers::text_call(
+            &p,
+            &text_req(analyze::SCHEMA),
+            &prompt,
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        let a = analyze::parse(&out.text, &doc).unwrap();
+        println!(
+            "--- {task}: {}\n  citations {:?} dropped {:?}",
+            a.answer,
+            a.citations.iter().map(|c| &c.reference).collect::<Vec<_>>(),
+            a.dropped_refs
+        );
+        for t in a.terms.iter().take(8) {
+            println!(
+                "  term {} = {} ({}) {:?}",
+                t.term, t.translation, t.note, t.refs
+            );
+        }
+        assert!(!a.citations.is_empty(), "{task}: answers must cite");
+        assert!(a.dropped_refs.is_empty(), "{task}: no invented refs");
+        if task == "ask" {
+            assert!(
+                a.citations.iter().any(|c| c.reference == "p2:b3"),
+                "the coastal forecast is p2:b3"
+            );
+        }
+        if task == "pali" {
+            assert!(a.terms.len() >= 5);
+        }
+    }
+}
