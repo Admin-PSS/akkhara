@@ -1,0 +1,368 @@
+import { open, save } from "@tauri-apps/plugin-dialog";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Notify, Settings } from "../App";
+import {
+	type Block,
+	type Page,
+	type PrepSettings,
+	type ProviderStatus,
+	type Run,
+	api,
+	errorText,
+	onAppEvent,
+} from "../lib/api";
+import { usePageImage } from "../lib/hooks";
+import { useT } from "../lib/i18n";
+import { toBase64 } from "../lib/text";
+import { ImagePane } from "./ImagePane";
+import { RunBar } from "./RunBar";
+import { TextPane } from "./TextPane";
+
+const IMAGE_EXTS = ["png", "jpg", "jpeg", "webp", "tif", "tiff", "gif", "bmp"];
+
+function Thumb({
+	page,
+	active,
+	selected,
+	onClick,
+}: {
+	page: Page;
+	active: boolean;
+	selected: boolean;
+	onClick: (e: React.MouseEvent) => void;
+}) {
+	const t = useT();
+	const url = usePageImage(page.id, "thumb");
+	const status = t(`status.${page.status}`);
+	return (
+		<button
+			type="button"
+			className={`thumb ${active ? "active" : ""} ${selected ? "selected" : ""}`}
+			onClick={onClick}
+			title={`${page.source_name} · ${status}${page.edited ? ` · ${t("status.edited")}` : ""}`}
+			aria-pressed={selected}
+		>
+			{url ? <img src={url} alt="" /> : <img alt="" />}
+			<div className="label">
+				<span className={`dot ${page.status}`} aria-label={status} />
+				<span>
+					{page.ordinal}. {page.source_name}
+				</span>
+			</div>
+		</button>
+	);
+}
+
+export function Workspace({
+	projectId,
+	name,
+	providers,
+	settings,
+	setSetting,
+	notify,
+	onBack,
+	onShowProviders,
+}: {
+	projectId: number;
+	name: string;
+	providers: ProviderStatus[] | null;
+	settings: Settings;
+	setSetting: (k: string, v: string) => void;
+	notify: Notify;
+	onBack: () => void;
+	onShowProviders: () => void;
+}) {
+	const t = useT();
+	const [pages, setPages] = useState<Page[]>([]);
+	const [activeId, setActiveId] = useState<number | null>(null);
+	const [selected, setSelected] = useState<Set<number>>(new Set());
+	const [runs, setRuns] = useState<Run[]>([]);
+	const [importErrors, setImportErrors] = useState<
+		{ name: string; error: string }[]
+	>([]);
+	const [pageBreaks, setPageBreaks] = useState(false);
+	const [activeBlock, setActiveBlock] = useState<Block | null>(null);
+	const [confirmDelete, setConfirmDelete] = useState(false);
+	const [versionTick, setVersionTick] = useState(0);
+	const lastClicked = useRef<number | null>(null);
+
+	const loadPages = useCallback(async () => {
+		try {
+			const ps = await api.listPages(projectId);
+			setPages(ps);
+			setActiveId((cur) =>
+				cur !== null && ps.some((p) => p.id === cur)
+					? cur
+					: (ps[0]?.id ?? null),
+			);
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	}, [projectId, notify]);
+
+	useEffect(() => {
+		loadPages();
+		api
+			.recentRuns()
+			.then(setRuns)
+			.catch(() => {});
+	}, [loadPages]);
+
+	// Live updates from the job queue.
+	const pageIds = useMemo(() => new Set(pages.map((p) => p.id)), [pages]);
+	const activeRef = useRef(activeId);
+	activeRef.current = activeId;
+	useEffect(() => {
+		const un = onAppEvent((e) => {
+			if (e.kind === "run_updated") {
+				setRuns((rs) =>
+					[e.run, ...rs.filter((r) => r.id !== e.run.id)].sort(
+						(a, b) => b.id - a.id,
+					),
+				);
+				if (e.run.status === "failed" && e.run.error) notify(e.run.error, true);
+			} else {
+				loadPages();
+				if (e.page_id === activeRef.current) setVersionTick((n) => n + 1);
+			}
+		});
+		return () => {
+			un.then((f) => f());
+		};
+	}, [loadPages, notify]);
+
+	const active = pages.find((p) => p.id === activeId) ?? null;
+
+	const clickThumb = (page: Page, e: React.MouseEvent) => {
+		if (e.shiftKey && lastClicked.current !== null) {
+			const a = pages.findIndex((p) => p.id === lastClicked.current);
+			const b = pages.findIndex((p) => p.id === page.id);
+			const [lo, hi] = a < b ? [a, b] : [b, a];
+			setSelected(new Set(pages.slice(lo, hi + 1).map((p) => p.id)));
+		} else if (e.ctrlKey || e.metaKey) {
+			setSelected((s) => {
+				const n = new Set(s);
+				n.has(page.id) ? n.delete(page.id) : n.add(page.id);
+				return n;
+			});
+		} else {
+			setSelected(new Set());
+		}
+		lastClicked.current = page.id;
+		setActiveId(page.id);
+		setActiveBlock(null);
+		setConfirmDelete(false);
+	};
+
+	const importFiles = async () => {
+		const picked = await open({
+			multiple: true,
+			filters: [{ name: "Images", extensions: IMAGE_EXTS }],
+		});
+		if (!picked) return;
+		const paths = Array.isArray(picked) ? picked : [picked];
+		try {
+			const r = await api.importFiles(projectId, paths);
+			setImportErrors(r.errors);
+			await loadPages();
+			if (r.added[0] !== undefined) setActiveId(r.added[0]);
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
+	// Paste an image from the clipboard (screenshots).
+	useEffect(() => {
+		const onPaste = async (e: ClipboardEvent) => {
+			const target = e.target as HTMLElement | null;
+			if (target?.closest("textarea, input")) return;
+			const item = [...(e.clipboardData?.items ?? [])].find((i) =>
+				i.type.startsWith("image/"),
+			);
+			const file = item?.getAsFile();
+			if (!file) return;
+			e.preventDefault();
+			try {
+				const stamp = new Date().toISOString().slice(0, 19).replace("T", " ");
+				const id = await api.importImageData(
+					projectId,
+					`Pasted ${stamp}.png`,
+					toBase64(await file.arrayBuffer()),
+				);
+				await loadPages();
+				setActiveId(id);
+			} catch (err) {
+				notify(errorText(err), true);
+			}
+		};
+		window.addEventListener("paste", onPaste);
+		return () => window.removeEventListener("paste", onPaste);
+	}, [projectId, loadPages, notify]);
+
+	const copyAll = async () => {
+		try {
+			await navigator.clipboard.writeText(
+				await api.projectText(projectId, pageBreaks),
+			);
+			notify(t("ws.copied"));
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
+	const exportTxt = async () => {
+		const path = await save({
+			defaultPath: `${name}.txt`,
+			filters: [{ name: "Text", extensions: ["txt"] }],
+		});
+		if (!path) return;
+		try {
+			await api.exportTxt(projectId, path, pageBreaks);
+			notify(t("ws.exported", { path }));
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
+	const deletePage = async () => {
+		if (!active) return;
+		try {
+			await api.deletePage(active.id);
+			setConfirmDelete(false);
+			setSelected((s) => {
+				const n = new Set(s);
+				n.delete(active.id);
+				return n;
+			});
+			await loadPages();
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
+	const setPrep = async (prep: PrepSettings, toSelected: boolean) => {
+		if (!active) return;
+		const ids = toSelected && selected.size > 0 ? [...selected] : [active.id];
+		try {
+			await api.setPrep(ids, prep);
+			await loadPages();
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+
+	const projectRuns = runs.filter((r) => pageIds.has(r.page_id));
+
+	return (
+		<div className="workspace">
+			<div className="ws-head">
+				<button type="button" className="ghost" onClick={onBack}>
+					← {t("ws.back")}
+				</button>
+				<h2 lang="my">{name}</h2>
+				<button type="button" className="primary" onClick={importFiles}>
+					{t("ws.import")}
+				</button>
+				<span className="small muted">{t("ws.pasteHint")}</span>
+				<div className="grow" />
+				<label className="small row">
+					<input
+						type="checkbox"
+						checked={pageBreaks}
+						onChange={(e) => setPageBreaks(e.target.checked)}
+					/>
+					{t("ws.pageBreaks")}
+				</label>
+				<button type="button" onClick={copyAll} disabled={!pages.length}>
+					{t("ws.copyAll")}
+				</button>
+				<button type="button" onClick={exportTxt} disabled={!pages.length}>
+					{t("ws.export")}
+				</button>
+			</div>
+
+			<nav className="strip" aria-label="Pages" title={t("ws.selectHint")}>
+				{pages.map((p) => (
+					<Thumb
+						key={p.id}
+						page={p}
+						active={p.id === activeId}
+						selected={selected.has(p.id)}
+						onClick={(e) => clickThumb(p, e)}
+					/>
+				))}
+				{!pages.length && <p className="small muted">{t("ws.noPages")}</p>}
+			</nav>
+
+			<section className="pane image-pane">
+				{importErrors.length > 0 && (
+					<div className="banner bad small" style={{ margin: 8 }}>
+						{t("ws.importErrors", { n: importErrors.length })}
+						<ul style={{ margin: "4px 0 6px" }}>
+							{importErrors.map((e) => (
+								<li key={e.name}>
+									{e.name}: {e.error}
+								</li>
+							))}
+						</ul>
+						<button type="button" onClick={() => setImportErrors([])}>
+							{t("common.close")}
+						</button>
+					</div>
+				)}
+				{active ? (
+					<ImagePane
+						key={active.id}
+						page={active}
+						activeBlock={activeBlock}
+						selectedCount={selected.size}
+						onPrep={setPrep}
+						onDelete={() => setConfirmDelete(true)}
+					/>
+				) : (
+					<p className="empty">{t("ws.noPages")}</p>
+				)}
+				{confirmDelete && active && (
+					<div className="banner bad small" style={{ margin: 8 }}>
+						<div lang="my">
+							{t("common.confirmDelete", { name: active.source_name })}
+						</div>
+						<div className="row" style={{ marginTop: 6 }}>
+							<button type="button" className="danger" onClick={deletePage}>
+								{t("common.yesDelete")}
+							</button>
+							<button type="button" onClick={() => setConfirmDelete(false)}>
+								{t("common.cancel")}
+							</button>
+						</div>
+					</div>
+				)}
+			</section>
+
+			<section className="pane text-pane">
+				{active && (
+					<TextPane
+						key={active.id}
+						page={active}
+						runs={projectRuns}
+						refreshKey={versionTick}
+						notify={notify}
+						onActiveBlock={setActiveBlock}
+					/>
+				)}
+			</section>
+
+			<RunBar
+				pages={pages}
+				active={active}
+				selected={selected}
+				runs={projectRuns}
+				providers={providers}
+				settings={settings}
+				setSetting={setSetting}
+				notify={notify}
+				onShowProviders={onShowProviders}
+			/>
+		</div>
+	);
+}

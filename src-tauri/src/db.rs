@@ -197,6 +197,15 @@ fn json<T: Serialize>(v: &T) -> Result<String> {
     Ok(serde_json::to_string(v)?)
 }
 
+/// Blocks as stored: UI-only offsets are dropped (they are recomputed on load).
+fn blocks_json(blocks: &[Block]) -> Result<String> {
+    let mut b = blocks.to_vec();
+    b.iter_mut()
+        .flat_map(|b| b.uncertain.iter_mut())
+        .for_each(|u| u.utf16 = None);
+    json(&b)
+}
+
 fn run_from_row(r: &Row) -> rusqlite::Result<Run> {
     let prep: String = r.get("prep_settings_json")?;
     Ok(Run {
@@ -220,12 +229,14 @@ fn run_from_row(r: &Row) -> rusqlite::Result<Run> {
 fn version_from_row(r: &Row) -> rusqlite::Result<Version> {
     let blocks: String = r.get("blocks_json")?;
     let meta: String = r.get("meta_json")?;
+    let mut blocks: Vec<Block> = serde_json::from_str(&blocks).unwrap_or_default();
+    crate::transcript::fill_utf16(&mut blocks);
     Ok(Version {
         id: r.get("id")?,
         page_id: r.get("page_id")?,
         stage: r.get("stage")?,
         run_id: r.get("run_id")?,
-        blocks: serde_json::from_str(&blocks).unwrap_or_default(),
+        blocks,
         meta: serde_json::from_str(&meta).unwrap_or_default(),
         created_at: r.get("created_at")?,
         is_current: r.get::<_, i64>("is_current")? != 0,
@@ -522,7 +533,7 @@ impl Db {
         let tx = c.transaction()?;
         tx.execute(
             "INSERT INTO versions (page_id, stage, run_id, blocks_json, meta_json, created_at, parent_version_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-            params![page_id, stage, run_id, json(&blocks)?, json(meta)?, now(), parent],
+            params![page_id, stage, run_id, blocks_json(blocks)?, json(meta)?, now(), parent],
         )?;
         let id = tx.last_insert_rowid();
         if current == Current::Always || (current == Current::IfNotEdited && !edited) {
@@ -557,7 +568,7 @@ impl Db {
                 page_id,
                 "transcribe",
                 run_id,
-                json(&raw.0)?,
+                blocks_json(raw.0)?,
                 json(raw.1)?,
                 now(),
                 None::<i64>
@@ -570,7 +581,7 @@ impl Db {
                 page_id,
                 "normalize",
                 run_id,
-                json(&normalized.0)?,
+                blocks_json(normalized.0)?,
                 json(normalized.1)?,
                 now(),
                 raw_id
@@ -787,6 +798,31 @@ mod tests {
         assert_eq!(db.current_version(page).unwrap().unwrap().id, again.id);
         assert!(!db.page(page).unwrap().edited);
         assert_eq!(db.version(raw.id).unwrap().blocks[0].text, "ဗုဒ္ဓ");
+    }
+
+    #[test]
+    fn versions_with_ui_offsets_round_trip() {
+        let (db, page) = setup();
+        let mut b = Block::text_only("b1", "ဗုဒ္ဓံ");
+        b.uncertain.push(crate::transcript::Uncertain {
+            start: 0,
+            end: 1,
+            alternatives: vec![],
+            utf16: Some((0, 2)),
+        });
+        let v = db
+            .insert_version(&NewVersion {
+                page_id: page,
+                stage: "edit",
+                run_id: None,
+                blocks: &[b],
+                meta: &VersionMeta::default(),
+                parent: None,
+                current: Current::Always,
+            })
+            .unwrap();
+        assert_eq!(v.blocks[0].text, "ဗုဒ္ဓံ");
+        assert_eq!(v.blocks[0].uncertain[0].utf16, Some((0, 2)));
     }
 
     #[test]

@@ -138,6 +138,7 @@ mod tests {
             start: 0,
             end: 1,
             alternatives: vec![],
+            utf16: None,
         });
         let b2 = Block::text_only("b2", "ဓမ္မံ သရဏံ");
         let v = db

@@ -22,6 +22,10 @@ pub struct Uncertain {
     pub end: usize,
     #[serde(default)]
     pub alternatives: Vec<String>,
+    /// UTF-16 [start, end) for the UI, filled on load by `fill_utf16`.
+    /// Never read from provider output (an unknown field there is rejected).
+    #[serde(default, skip_deserializing, skip_serializing_if = "Option::is_none")]
+    pub utf16: Option<(usize, usize)>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -134,6 +138,19 @@ pub fn parse(json: &str) -> Result<(Transcription, Vec<String>), String> {
     Ok((t, notes))
 }
 
+/// Fill UI offsets so the frontend never segments text itself (its ICU may
+/// implement an older Unicode than ours).
+pub fn fill_utf16(blocks: &mut [Block]) {
+    for b in blocks {
+        for u in &mut b.uncertain {
+            u.utf16 = Some((
+                grapheme::utf16_offset(&b.text, u.start),
+                grapheme::utf16_offset(&b.text, u.end),
+            ));
+        }
+    }
+}
+
 pub fn blocks_to_text(blocks: &[Block]) -> String {
     blocks
         .iter()
@@ -157,7 +174,23 @@ mod tests {
         assert_eq!(t.blocks.len(), 2);
         assert_eq!(t.blocks[1].uncertain.len(), 1);
         assert!(notes.is_empty());
+        assert!(t.blocks[1].uncertain[0].utf16.is_none());
         assert_eq!(blocks_to_text(&t.blocks), "မင်္ဂလသုတ်\nဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။");
+    }
+
+    #[test]
+    fn utf16_offsets_cover_whole_clusters() {
+        let (mut t, _) = parse(GOOD).unwrap();
+        fill_utf16(&mut t.blocks);
+        let b = &t.blocks[1];
+        let (s, e) = b.uncertain[0].utf16.unwrap();
+        let units: Vec<u16> = b.text.encode_utf16().collect();
+        assert_eq!(String::from_utf16(&units[s..e]).unwrap(), "ဗုဒ္ဓံ");
+        let json = serde_json::to_string(&t).unwrap();
+        assert!(
+            parse(&json).is_err(),
+            "utf16 must not be accepted from outside"
+        );
     }
 
     #[test]

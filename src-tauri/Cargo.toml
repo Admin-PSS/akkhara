@@ -9,7 +9,7 @@ name = "akkhara_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
-tauri-build = "2"
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
 base64 = "0.22"
@@ -20,7 +20,7 @@ rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
-tauri = "2"
+tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tempfile = "3"
 thiserror = "2"
@@ -29,3 +29,8 @@ unicode-segmentation = "1"
 
 [dev-dependencies]
 tempfile = "3"
+
+# Image decoding/resizing is very slow unoptimized; keep our crate debuggable
+# but build dependencies with optimizations in dev.
+[profile.dev.package."*"]
+opt-level = 2

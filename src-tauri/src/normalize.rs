@@ -42,6 +42,9 @@ pub struct Warning {
     pub text: String,
     pub start: usize,
     pub end: usize,
+    /// UTF-16 [start, end) for the UI.
+    #[serde(default)]
+    pub utf16: (usize, usize),
 }
 
 pub fn is_invisible(c: char) -> bool {
@@ -309,6 +312,10 @@ fn latin_warnings(text: &str, block_id: &str) -> Vec<Warning> {
                 text: text[b0..b1].to_string(),
                 start: grapheme::grapheme_index(text, b0),
                 end: grapheme::grapheme_index(text, b1),
+                utf16: (
+                    text[..b0].encode_utf16().count(),
+                    text[..b1].encode_utf16().count(),
+                ),
             });
         }
     }

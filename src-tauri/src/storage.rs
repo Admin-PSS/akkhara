@@ -35,8 +35,13 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     let dir = path.parent().ok_or_else(|| msg("bad path"))?;
     let mut tmp = tempfile::NamedTempFile::new_in(dir)?;
     tmp.write_all(bytes)?;
-    tmp.persist(path).map_err(|e| e.error)?;
-    Ok(())
+    match tmp.persist(path) {
+        Ok(_) => Ok(()),
+        // Another request built the same cached file first (Windows refuses to
+        // replace a file that is open). Content is keyed by hash, so it is equal.
+        Err(_) if path.exists() => Ok(()),
+        Err(e) => Err(e.error.into()),
+    }
 }
 
 fn reject_unsupported(bytes: &[u8]) -> Result<()> {
@@ -206,6 +211,25 @@ mod tests {
         assert_eq!(fs::metadata(&src).unwrap().modified().unwrap(), mtime);
         assert_eq!((img.width, img.height), (30, 20));
         assert_eq!(fs::read(st.image_path(&img.file)).unwrap(), before);
+    }
+
+    #[test]
+    fn concurrent_builds_of_the_same_cache_file_all_succeed() {
+        let app = tempfile::tempdir().unwrap();
+        let st = std::sync::Arc::new(Storage::new(app.path()).unwrap());
+        let img = st.import_bytes(&png_bytes(400, 300)).unwrap();
+        let handles: Vec<_> = (0..8)
+            .map(|_| {
+                let (st, f) = (st.clone(), img.file.clone());
+                std::thread::spawn(move || {
+                    st.thumbnail(&f, 64)?;
+                    st.prepared(&f, &PrepSettings::enhance())
+                })
+            })
+            .collect();
+        for h in handles {
+            h.join().unwrap().unwrap();
+        }
     }
 
     #[test]

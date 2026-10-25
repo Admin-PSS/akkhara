@@ -205,6 +205,14 @@ pub async fn page_image(
         let path = match kind.as_str() {
             "original" => st.prepared(&page.image_file, &PrepSettings::none())?,
             "prepared" => st.prepared(&page.image_file, &page.prep)?,
+            // Crop boxes are drawn on this: rotation applied, nothing else.
+            "rotated" => st.prepared(
+                &page.image_file,
+                &PrepSettings {
+                    rotate: page.prep.rotate,
+                    ..PrepSettings::none()
+                },
+            )?,
             "thumb" => st.thumbnail(&page.image_file, 240)?,
             _ => return Err(msg("bad image kind")),
         };

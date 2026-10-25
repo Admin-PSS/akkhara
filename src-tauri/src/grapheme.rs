@@ -21,6 +21,11 @@ pub fn byte_offset(s: &str, g: usize) -> usize {
         .unwrap_or(s.len())
 }
 
+/// UTF-16 code-unit offset of grapheme index `g` (what JS strings use).
+pub fn utf16_offset(s: &str, g: usize) -> usize {
+    s[..byte_offset(s, g)].encode_utf16().count()
+}
+
 /// Grapheme index of byte offset `b` (the cluster containing it).
 pub fn grapheme_index(s: &str, b: usize) -> usize {
     s.grapheme_indices(true).take_while(|(i, _)| *i < b).count()

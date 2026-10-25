@@ -3,7 +3,10 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"check": "biome check . && tsc --noEmit",
+		"dev": "vite",
+		"build": "tsc --noEmit && vite build",
+		"tauri": "tauri",
+		"check": "biome check . && tsc --noEmit && vite build",
 		"test": "bun test",
 		"spike:render": "bun spike/scripts/render.ts",
 		"spike:run": "bun spike/scripts/run.ts",
