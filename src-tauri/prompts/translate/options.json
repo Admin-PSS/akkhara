@@ -1,0 +1,15 @@
+{
+  "register": {
+    "formal": "formal and precise, as for an official document or a scholarly edition.",
+    "literary": "literary and natural, as for a published book; keep the style of the original.",
+    "plain": "plain and simple, everyday language that a general reader understands easily."
+  },
+  "pali": {
+    "keep_with_gloss": "keep Pali terms in Pali (romanized when translating into English, in Myanmar script when translating into Burmese) and add a short gloss in parentheses the first time a term appears in a block, e.g. dhamma (the teaching).",
+    "translate": "translate Pali terms into ordinary words of the target language."
+  },
+  "target_rules": {
+    "en": "- Write natural English.",
+    "my": "- Write Myanmar Unicode only, never Zawgyi. Use Myanmar Language Commission spelling and the punctuation ၊ and ။."
+  }
+}

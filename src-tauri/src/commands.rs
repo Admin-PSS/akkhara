@@ -193,7 +193,7 @@ pub async fn import_pdf(
             added: vec![],
             errors: vec![],
         };
-        crate::pdf::render_pages(&pdfium, &src, dpi, |i, total, img| {
+        crate::pdf::render_pages(pdfium, &src, dpi, |i, total, img| {
             let mut png = std::io::Cursor::new(Vec::new());
             img.write_to(&mut png, image::ImageFormat::Png)?;
             let label = format!("{name} — p. {}", i + 1);
@@ -396,15 +396,18 @@ pub async fn retry_run(state: State<'_, AppState>, run_id: i64) -> Result<Run> {
         let old = db.run(run_id)?;
         let page = db.page(old.page_id)?;
         let mut options = old.options.clone();
-        let prompt_version = if old.stage == "correct" {
-            // Propose against today's text, not the text of the failed run.
-            let cur = db
-                .current_version(old.page_id)?
-                .ok_or_else(|| msg("Transcribe this page first."))?;
-            options["base_version_id"] = cur.id.into();
-            providers::CORRECT_PROMPT_VERSION
-        } else {
-            providers::PROMPT_VERSION
+        let prompt_version = match old.stage.as_str() {
+            "correct" => {
+                // Propose against today's text, not the text of the failed run.
+                let cur = db
+                    .current_version(old.page_id)?
+                    .ok_or_else(|| msg("Transcribe this page first."))?;
+                options["base_version_id"] = cur.id.into();
+                providers::CORRECT_PROMPT_VERSION
+            }
+            "translate" => crate::translate::PROMPT_VERSION,
+            "analyze" => crate::analyze::PROMPT_VERSION,
+            _ => providers::PROMPT_VERSION,
         };
         db.create_run(&NewRun {
             stage: &old.stage,
@@ -576,35 +579,264 @@ pub async fn project_text(
     state: State<'_, AppState>,
     project_id: i64,
     page_breaks: bool,
+    content: String,
+    direction: String,
 ) -> Result<String> {
     let db = state.db.clone();
-    blocking(move || service::project_text(&db, project_id, page_breaks)).await
+    blocking(move || {
+        service::project_text(
+            &db,
+            project_id,
+            page_breaks,
+            &service::Content::parse(&content, &direction)?,
+        )
+    })
+    .await
 }
 
 #[tauri::command]
+#[allow(clippy::too_many_arguments)]
 pub async fn export_txt(
     state: State<'_, AppState>,
     project_id: i64,
     path: String,
     page_breaks: bool,
     zawgyi: bool,
+    content: String,
+    direction: String,
 ) -> Result<()> {
     let db = state.db.clone();
-    blocking(move || service::export_txt(&db, project_id, Path::new(&path), page_breaks, zawgyi))
-        .await
+    blocking(move || {
+        let c = service::Content::parse(&content, &direction)?;
+        service::export_txt(&db, project_id, Path::new(&path), page_breaks, zawgyi, &c)
+    })
+    .await
 }
 
 #[tauri::command]
+#[allow(clippy::too_many_arguments)]
 pub async fn export_docx(
     state: State<'_, AppState>,
     project_id: i64,
     path: String,
     page_breaks: bool,
     font: String,
+    content: String,
+    direction: String,
 ) -> Result<()> {
     let db = state.db.clone();
-    blocking(move || service::export_docx(&db, project_id, Path::new(&path), page_breaks, &font))
-        .await
+    blocking(move || {
+        let c = service::Content::parse(&content, &direction)?;
+        service::export_docx(&db, project_id, Path::new(&path), page_breaks, &font, &c)
+    })
+    .await
+}
+
+// ---- translation (Stage E)
+
+#[tauri::command]
+pub async fn translate(
+    state: State<'_, AppState>,
+    page_ids: Vec<i64>,
+    provider_id: String,
+    model: Option<String>,
+    direction: String,
+    register: String,
+    pali: String,
+) -> Result<Vec<Run>> {
+    let id = parse_provider(&provider_id)?;
+    let opts = crate::translate::Options {
+        direction,
+        register,
+        pali,
+    };
+    opts.validate().map_err(msg)?;
+    let db = state.db.clone();
+    let runs = blocking(move || {
+        let mut runs = Vec::new();
+        for pid in page_ids {
+            let page = db.page(pid)?;
+            if db.current_version(pid)?.is_none() {
+                continue;
+            }
+            runs.push(db.create_run(&NewRun {
+                page_id: pid,
+                stage: "translate",
+                options: serde_json::json!({"direction": opts.direction, "register": opts.register, "pali": opts.pali}),
+                provider: id.as_str(),
+                model: model.as_deref(),
+                effort: None,
+                mode: "print",
+                prompt_version: crate::translate::PROMPT_VERSION,
+                prep: &page.prep,
+            })?);
+        }
+        Ok(runs)
+    })
+    .await?;
+    for r in &runs {
+        state.jobs.enqueue(r.id);
+    }
+    Ok(runs)
+}
+
+#[derive(Serialize)]
+pub struct TranslationView {
+    translation: crate::db::Translation,
+    /// The page text changed since this translation was made.
+    stale: bool,
+}
+
+#[tauri::command]
+pub async fn translation(
+    state: State<'_, AppState>,
+    page_id: i64,
+    direction: String,
+) -> Result<Option<TranslationView>> {
+    let db = state.db.clone();
+    blocking(move || {
+        let Some(t) = db.latest_translation(page_id, &direction)? else {
+            return Ok(None);
+        };
+        let current = db.current_version(page_id)?.map(|v| v.id);
+        Ok(Some(TranslationView {
+            stale: current != t.source_version_id,
+            translation: t,
+        }))
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn save_translation(
+    state: State<'_, AppState>,
+    page_id: i64,
+    direction: String,
+    edits: Vec<BlockEdit>,
+) -> Result<crate::db::Translation> {
+    let db = state.db.clone();
+    blocking(move || service::save_translation(&db, page_id, &direction, &edits)).await
+}
+
+// ---- glossary
+
+#[tauri::command]
+pub async fn glossary(
+    state: State<'_, AppState>,
+    project_id: i64,
+) -> Result<Vec<crate::db::GlossaryEntry>> {
+    let db = state.db.clone();
+    blocking(move || db.glossary(project_id)).await
+}
+
+#[tauri::command]
+pub async fn glossary_upsert(
+    state: State<'_, AppState>,
+    project_id: i64,
+    term: String,
+    translation: String,
+    note: String,
+) -> Result<i64> {
+    if term.trim().is_empty() {
+        return Err(msg("The term is empty."));
+    }
+    let db = state.db.clone();
+    blocking(move || db.upsert_glossary(project_id, &term, &translation, &note)).await
+}
+
+#[tauri::command]
+pub async fn glossary_update(
+    state: State<'_, AppState>,
+    id: i64,
+    term: String,
+    translation: String,
+    note: String,
+) -> Result<()> {
+    if term.trim().is_empty() {
+        return Err(msg("The term is empty."));
+    }
+    let db = state.db.clone();
+    blocking(move || db.update_glossary(id, &term, &translation, &note)).await
+}
+
+#[tauri::command]
+pub async fn glossary_delete(state: State<'_, AppState>, id: i64) -> Result<()> {
+    let db = state.db.clone();
+    blocking(move || db.delete_glossary(id)).await
+}
+
+// ---- analysis (Stage F)
+
+#[tauri::command]
+#[allow(clippy::too_many_arguments)]
+pub async fn analyze(
+    state: State<'_, AppState>,
+    project_id: i64,
+    page_ids: Vec<i64>,
+    task: String,
+    question: String,
+    focus: Vec<String>,
+    provider_id: String,
+    model: Option<String>,
+    lang: String,
+) -> Result<Run> {
+    let id = parse_provider(&provider_id)?;
+    if !crate::analyze::TASK_IDS.contains(&task.as_str()) {
+        return Err(msg(format!("unknown task {task}")));
+    }
+    if task == "ask" && question.trim().is_empty() {
+        return Err(msg("The question is empty."));
+    }
+    let db = state.db.clone();
+    let run = blocking(move || {
+        let first = *page_ids.first().ok_or_else(|| msg("No pages selected."))?;
+        let page = db.page(first)?;
+        if page.project_id != project_id {
+            return Err(msg("Those pages belong to another project."));
+        }
+        let chat = db.current_chat(project_id)?;
+        let shown = if task == "ask" { question.trim().to_string() } else { String::new() };
+        db.add_message(chat, "user", &shown, &serde_json::json!({"task": task, "focus": focus, "pages": page_ids.len()}), None)?;
+        db.create_run(&NewRun {
+            page_id: first,
+            stage: "analyze",
+            options: serde_json::json!({"task": task, "question": question, "focus": focus, "page_ids": page_ids, "lang": lang, "chat_id": chat}),
+            provider: id.as_str(),
+            model: model.as_deref(),
+            effort: None,
+            mode: "print",
+            prompt_version: crate::analyze::PROMPT_VERSION,
+            prep: &page.prep,
+        })
+    })
+    .await?;
+    state.jobs.enqueue(run.id);
+    Ok(run)
+}
+
+#[derive(Serialize)]
+pub struct Chat {
+    chat_id: i64,
+    messages: Vec<crate::db::ChatMessage>,
+}
+
+#[tauri::command]
+pub async fn chat(state: State<'_, AppState>, project_id: i64) -> Result<Chat> {
+    let db = state.db.clone();
+    blocking(move || {
+        let chat_id = db.current_chat(project_id)?;
+        Ok(Chat {
+            chat_id,
+            messages: db.messages(chat_id)?,
+        })
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn new_chat(state: State<'_, AppState>, project_id: i64) -> Result<i64> {
+    let db = state.db.clone();
+    blocking(move || db.new_chat(project_id)).await
 }
 
 /// Unicode → Zawgyi (for "copy as Zawgyi"). Unicode stays the stored form.
@@ -621,7 +853,7 @@ pub async fn from_zawgyi(text: String) -> Result<String> {
 
 // ---- settings
 
-const SETTING_KEYS: [&str; 10] = [
+const SETTING_KEYS: [&str; 14] = [
     "ui.lang",
     "ui.theme",
     "run.provider",
@@ -632,6 +864,10 @@ const SETTING_KEYS: [&str; 10] = [
     "export.font",
     "correct.standard",
     "import.dpi",
+    "translate.direction",
+    "translate.register",
+    "translate.pali",
+    "export.content",
 ];
 
 #[tauri::command]

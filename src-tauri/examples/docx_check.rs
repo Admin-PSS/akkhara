@@ -30,7 +30,7 @@ fn main() {
         }
         "render" => {
             let p = akkhara_lib::pdf::load(&akkhara_lib::pdf::search_dirs(None)).unwrap();
-            akkhara_lib::pdf::render_pages(&p, std::path::Path::new(&a[2]), 150, |i, _, img| {
+            akkhara_lib::pdf::render_pages(p, std::path::Path::new(&a[2]), 150, |i, _, img| {
                 img.save(format!("{}-{}.png", a[3], i + 1)).unwrap();
                 Ok(())
             })

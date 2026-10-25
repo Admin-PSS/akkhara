@@ -1,3 +1,4 @@
+pub mod analyze;
 pub mod commands;
 pub mod correction;
 pub mod db;
@@ -13,6 +14,7 @@ pub mod service;
 pub mod storage;
 pub mod tiling;
 pub mod transcript;
+pub mod translate;
 pub mod zawgyi;
 
 use std::sync::Arc;
@@ -78,6 +80,16 @@ pub fn run() {
             commands::project_text,
             commands::export_txt,
             commands::export_docx,
+            commands::translate,
+            commands::translation,
+            commands::save_translation,
+            commands::glossary,
+            commands::glossary_upsert,
+            commands::glossary_update,
+            commands::glossary_delete,
+            commands::analyze,
+            commands::chat,
+            commands::new_chat,
             commands::to_zawgyi,
             commands::from_zawgyi,
             commands::get_settings,

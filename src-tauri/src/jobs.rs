@@ -15,6 +15,7 @@ use crate::providers::{self, OcrProvider, ProviderId, RunError, StageRequest};
 use crate::storage::Storage;
 use crate::tiling;
 use crate::transcript::Block;
+use crate::{analyze, translate};
 
 pub const WORKERS: usize = 2;
 pub const RUN_TIMEOUT: Duration = Duration::from_secs(600);
@@ -194,6 +195,155 @@ fn transcribe_tiled(
     })
 }
 
+fn opt<'a>(run: &'a Run, key: &str, default: &'a str) -> &'a str {
+    run.options
+        .get(key)
+        .and_then(|v| v.as_str())
+        .unwrap_or(default)
+}
+
+/// Stage E: translate one page. Partial results are kept (checkpoint) and the
+/// run is marked failed so the user can retry just the missing blocks.
+fn translate_run(
+    db: &Db,
+    provider: &dyn OcrProvider,
+    req: &StageRequest,
+    run: &Run,
+    cancel: &AtomicBool,
+    finish: impl Fn(&str, Option<String>, Option<serde_json::Value>),
+) {
+    let opts = translate::Options {
+        direction: opt(run, "direction", "my-en").into(),
+        register: opt(run, "register", "formal").into(),
+        pali: opt(run, "pali", "keep_with_gloss").into(),
+    };
+    let Ok(Some(source)) = db.current_version(run.page_id) else {
+        return finish("failed", Some("Transcribe this page first.".into()), None);
+    };
+    let glossary = db
+        .project_of_page(run.page_id)
+        .and_then(|p| db.glossary(p))
+        .unwrap_or_default();
+    let previous = db
+        .latest_translation(run.page_id, &opts.direction)
+        .ok()
+        .flatten();
+    match translate::translate_page(
+        provider,
+        req,
+        &opts,
+        &glossary,
+        &source,
+        previous.as_ref(),
+        cancel,
+    ) {
+        Err(RunError::Cancelled) => finish("cancelled", None, None),
+        Err(e) => finish("failed", Some(e.to_string()), None),
+        Ok(r) => {
+            let saved = db.insert_translation(&crate::db::NewTranslation {
+                page_id: run.page_id,
+                run_id: Some(run.id),
+                direction: &opts.direction,
+                register: &opts.register,
+                source_version_id: Some(source.id),
+                blocks: &r.blocks,
+                missing: &r.missing,
+                edited: false,
+                notes: &r.notes.join(" "),
+            });
+            match saved {
+                Err(e) => finish("failed", Some(format!("Could not save the translation: {e}")), None),
+                Ok(_) if r.missing.is_empty() => finish("succeeded", None, Some(r.usage)),
+                Ok(_) => finish(
+                    "failed",
+                    Some(format!(
+                        "Partly translated: {} of {} blocks are missing ({}). Press Retry to translate only those.",
+                        r.missing.len(),
+                        r.blocks.len(),
+                        r.notes.last().cloned().unwrap_or_default()
+                    )),
+                    Some(r.usage),
+                ),
+            }
+        }
+    }
+}
+
+/// Stage F: answer one analysis request and post it to the project's chat.
+fn analyze_run(
+    db: &Db,
+    provider: &dyn OcrProvider,
+    req: &StageRequest,
+    run: &Run,
+    cancel: &AtomicBool,
+    finish: impl Fn(&str, Option<String>, Option<serde_json::Value>),
+) {
+    let chat = run
+        .options
+        .get("chat_id")
+        .and_then(|v| v.as_i64())
+        .unwrap_or(0);
+    let fail = |m: String| {
+        let _ = db.add_message(chat, "error", &m, &serde_json::json!({}), Some(run.id));
+        finish("failed", Some(m), None)
+    };
+    let ids = |key: &str| -> Vec<serde_json::Value> {
+        run.options
+            .get(key)
+            .and_then(|v| v.as_array())
+            .cloned()
+            .unwrap_or_default()
+    };
+    let page_ids: Vec<i64> = ids("page_ids").iter().filter_map(|v| v.as_i64()).collect();
+    let focus: Vec<String> = ids("focus")
+        .iter()
+        .filter_map(|v| v.as_str().map(str::to_string))
+        .collect();
+    let task = opt(run, "task", "summarize");
+    let doc = match analyze::document(db, &page_ids) {
+        Ok(d) => d,
+        Err(e) => return fail(e.to_string()),
+    };
+    // History: everything before this request's own question.
+    let mut history = db.messages(chat).unwrap_or_default();
+    if history.last().is_some_and(|m| m.role == "user") {
+        history.pop();
+    }
+    let glossary = db
+        .project_of_page(run.page_id)
+        .and_then(|p| db.glossary(p))
+        .unwrap_or_default();
+    let request = analyze::Request {
+        task,
+        question: opt(run, "question", ""),
+        focus: &focus,
+        lang: opt(run, "lang", "en"),
+    };
+    let prompt = match analyze::build_prompt(&request, &glossary, &history, &doc) {
+        Ok(p) => p,
+        Err(e) => return fail(e),
+    };
+    match providers::text_call(provider, req, &prompt, cancel) {
+        _ if cancel.load(Ordering::SeqCst) => finish("cancelled", None, None),
+        Err(RunError::Cancelled) => finish("cancelled", None, None),
+        Err(e) => fail(e.to_string()),
+        Ok(out) => match analyze::parse(&out.text, &doc) {
+            Err(e) => fail(format!("The provider's answer was not valid ({e}).")),
+            Ok(a) => {
+                let data = serde_json::json!({"task": task, "citations": a.citations, "terms": a.terms, "dropped_refs": a.dropped_refs});
+                match db.add_message(chat, "assistant", &a.answer, &data, Some(run.id)) {
+                    Ok(_) => finish("succeeded", None, Some(out.usage)),
+                    Err(e) => finish(
+                        "failed",
+                        Some(format!("Could not save the answer: {e}")),
+                        None,
+                    ),
+                }
+            }
+        },
+    }
+}
+
 /// Stage D: ask for proposals against the version recorded at queue time.
 /// Proposals are stored for review; the text itself is not touched.
 fn correct_run(
@@ -314,9 +464,20 @@ fn process(
         timeout: RUN_TIMEOUT,
         schema: providers::SCHEMA,
     };
-    if run.stage == "correct" {
-        req.schema = providers::CORRECT_SCHEMA;
-        return correct_run(db, &*provider, &req, &run, cancel, finish);
+    match run.stage.as_str() {
+        "correct" => {
+            req.schema = providers::CORRECT_SCHEMA;
+            return correct_run(db, &*provider, &req, &run, cancel, finish);
+        }
+        "translate" => {
+            req.schema = translate::SCHEMA;
+            return translate_run(db, &*provider, &req, &run, cancel, finish);
+        }
+        "analyze" => {
+            req.schema = analyze::SCHEMA;
+            return analyze_run(db, &*provider, &req, &run, cancel, finish);
+        }
+        _ => {}
     }
     let tiles = image::image_dimensions(&image)
         .map(|(w, h)| tiling::tile_count(run.prep.tiles, w, h))
@@ -531,6 +692,95 @@ mod tests {
         jobs.cancel(runs[2].id).unwrap();
         wait_status(&rx, runs[2].id, "cancelled");
         assert_eq!(db.run(runs[2].id).unwrap().started_at, None);
+    }
+
+    fn give_text(db: &Db, page: i64, texts: &[&str]) -> crate::db::Version {
+        let b: Vec<Block> = texts
+            .iter()
+            .enumerate()
+            .map(|(i, t)| Block::text_only(&format!("b{}", i + 1), t))
+            .collect();
+        db.insert_version(&crate::db::NewVersion {
+            page_id: page,
+            stage: "normalize",
+            run_id: None,
+            blocks: &b,
+            meta: &VersionMeta::default(),
+            parent: None,
+            current: crate::db::Current::Always,
+        })
+        .unwrap()
+    }
+
+    fn stage_run(db: &Db, page: i64, stage: &str, options: serde_json::Value) -> Run {
+        db.create_run(&NewRun {
+            page_id: page,
+            stage,
+            options,
+            provider: "claude",
+            model: None,
+            effort: None,
+            mode: "print",
+            prompt_version: "x",
+            prep: &PrepSettings::enhance(),
+        })
+        .unwrap()
+    }
+
+    #[test]
+    fn translation_run_stores_an_aligned_translation() {
+        const ANSWER: &str =
+            r#"{"translations":[{"id":"b1","text":"I go for refuge to the Buddha."}],"notes":""}"#;
+        let (db, jobs, rx, page, _d) = setup(ANSWER, 0);
+        let v = give_text(&db, page, &["ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။"]);
+        let run = stage_run(
+            &db,
+            page,
+            "translate",
+            serde_json::json!({"direction": "my-en", "register": "plain", "pali": "keep_with_gloss"}),
+        );
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "succeeded");
+        let t = db.latest_translation(page, "my-en").unwrap().unwrap();
+        assert_eq!(t.blocks[0].text, "I go for refuge to the Buddha.");
+        assert_eq!(t.source_version_id, Some(v.id));
+        assert_eq!(
+            db.current_version(page).unwrap().unwrap().id,
+            v.id,
+            "transcript untouched"
+        );
+    }
+
+    #[test]
+    fn analysis_run_posts_a_cited_answer_to_the_chat() {
+        const ANSWER: &str =
+            r#"{"answer":"A refuge formula [p1:b1].","citations":["p1:b1","p4:b4"],"terms":[]}"#;
+        let (db, jobs, rx, page, _d) = setup(ANSWER, 0);
+        give_text(&db, page, &["ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။"]);
+        let project = db.project_of_page(page).unwrap();
+        let chat = db.current_chat(project).unwrap();
+        db.add_message(
+            chat,
+            "user",
+            "",
+            &serde_json::json!({"task": "summarize"}),
+            None,
+        )
+        .unwrap();
+        let run = stage_run(
+            &db,
+            page,
+            "analyze",
+            serde_json::json!({"task": "summarize", "page_ids": [page], "lang": "en", "chat_id": chat}),
+        );
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "succeeded");
+        let m = db.messages(chat).unwrap();
+        assert_eq!(m.len(), 2);
+        assert_eq!(m[1].role, "assistant");
+        assert_eq!(m[1].data["citations"][0]["ref"], "p1:b1");
+        assert_eq!(m[1].data["citations"][0]["page_id"], page);
+        assert_eq!(m[1].data["dropped_refs"][0], "p4:b4");
     }
 
     #[test]

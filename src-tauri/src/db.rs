@@ -11,7 +11,7 @@ use crate::prep::PrepSettings;
 use crate::storage::StoredImage;
 use crate::transcript::Block;
 
-const SCHEMA_VERSION: i64 = 2;
+const SCHEMA_VERSION: i64 = 3;
 
 const MIGRATION_1: &str = r#"
 CREATE TABLE projects (
@@ -99,7 +99,41 @@ CREATE INDEX edits_version ON edits(version_id);
 CREATE INDEX edits_run ON edits(run_id);
 "#;
 
-const MIGRATIONS: [&str; 2] = [MIGRATION_1, MIGRATION_2];
+/// v3: translations (Stage E), chats (Stage F), glossary index.
+const MIGRATION_3: &str = r#"
+CREATE TABLE translations (
+    id INTEGER PRIMARY KEY,
+    page_id INTEGER NOT NULL REFERENCES pages(id) ON DELETE CASCADE,
+    run_id INTEGER REFERENCES runs(id) ON DELETE SET NULL,
+    direction TEXT NOT NULL,
+    register TEXT NOT NULL,
+    source_version_id INTEGER REFERENCES versions(id) ON DELETE SET NULL,
+    blocks_json TEXT NOT NULL,
+    missing_json TEXT NOT NULL DEFAULT '[]',
+    edited INTEGER NOT NULL DEFAULT 0,
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+CREATE INDEX translations_page ON translations(page_id, direction, id);
+CREATE INDEX glossary_project ON glossary(project_id);
+CREATE TABLE chats (
+    id INTEGER PRIMARY KEY,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE chat_messages (
+    id INTEGER PRIMARY KEY,
+    chat_id INTEGER NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    data_json TEXT NOT NULL DEFAULT '{}',
+    run_id INTEGER REFERENCES runs(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL
+);
+CREATE INDEX chat_messages_chat ON chat_messages(chat_id, id);
+"#;
+
+const MIGRATIONS: [&str; 3] = [MIGRATION_1, MIGRATION_2, MIGRATION_3];
 
 pub fn now() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
@@ -233,6 +267,92 @@ pub struct NewProposal {
     pub after: String,
     pub reason: String,
     pub kind: String,
+}
+
+/// One translated block, aligned with the source block of the same id.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct TBlock {
+    pub id: String,
+    pub text: String,
+}
+
+/// A stored translation of one page (each run or edit is a new row).
+#[derive(Debug, Clone, Serialize, PartialEq)]
+pub struct Translation {
+    pub id: i64,
+    pub page_id: i64,
+    pub run_id: Option<i64>,
+    /// "my-en" or "en-my".
+    pub direction: String,
+    pub register: String,
+    pub source_version_id: Option<i64>,
+    pub blocks: Vec<TBlock>,
+    /// Source blocks not translated yet (a failed chunk); retry fills them.
+    pub missing: Vec<String>,
+    pub edited: bool,
+    pub notes: String,
+    pub created_at: String,
+}
+
+pub struct NewTranslation<'a> {
+    pub page_id: i64,
+    pub run_id: Option<i64>,
+    pub direction: &'a str,
+    pub register: &'a str,
+    pub source_version_id: Option<i64>,
+    pub blocks: &'a [TBlock],
+    pub missing: &'a [String],
+    pub edited: bool,
+    pub notes: &'a str,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct GlossaryEntry {
+    pub id: i64,
+    pub project_id: i64,
+    pub term: String,
+    pub translation: String,
+    pub note: String,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq)]
+pub struct ChatMessage {
+    pub id: i64,
+    pub chat_id: i64,
+    /// "user" or "assistant".
+    pub role: String,
+    pub content: String,
+    pub data: serde_json::Value,
+    pub run_id: Option<i64>,
+    pub created_at: String,
+}
+
+fn translation_from_row(r: &Row) -> rusqlite::Result<Translation> {
+    Ok(Translation {
+        id: r.get("id")?,
+        page_id: r.get("page_id")?,
+        run_id: r.get("run_id")?,
+        direction: r.get("direction")?,
+        register: r.get("register")?,
+        source_version_id: r.get("source_version_id")?,
+        blocks: serde_json::from_str(&r.get::<_, String>("blocks_json")?).unwrap_or_default(),
+        missing: serde_json::from_str(&r.get::<_, String>("missing_json")?).unwrap_or_default(),
+        edited: r.get::<_, i64>("edited")? != 0,
+        notes: r.get("notes")?,
+        created_at: r.get("created_at")?,
+    })
+}
+
+fn message_from_row(r: &Row) -> rusqlite::Result<ChatMessage> {
+    Ok(ChatMessage {
+        id: r.get("id")?,
+        chat_id: r.get("chat_id")?,
+        role: r.get("role")?,
+        content: r.get("content")?,
+        data: serde_json::from_str(&r.get::<_, String>("data_json")?).unwrap_or_default(),
+        run_id: r.get("run_id")?,
+        created_at: r.get("created_at")?,
+    })
 }
 
 pub struct Db {
@@ -789,6 +909,174 @@ impl Db {
         Ok(())
     }
 
+    // ---- translations (Stage E)
+
+    pub fn insert_translation(&self, t: &NewTranslation) -> Result<Translation> {
+        let id = {
+            let c = self.c();
+            c.execute(
+                "INSERT INTO translations (page_id, run_id, direction, register, source_version_id, blocks_json, missing_json, edited, notes, created_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)",
+                params![t.page_id, t.run_id, t.direction, t.register, t.source_version_id, json(&t.blocks)?, json(&t.missing)?, t.edited as i64, t.notes, now()],
+            )?;
+            c.last_insert_rowid()
+        };
+        Ok(self.c().query_row(
+            "SELECT * FROM translations WHERE id = ?1",
+            [id],
+            translation_from_row,
+        )?)
+    }
+
+    pub fn latest_translation(&self, page_id: i64, direction: &str) -> Result<Option<Translation>> {
+        Ok(self
+            .c()
+            .query_row(
+                "SELECT * FROM translations WHERE page_id = ?1 AND direction = ?2 ORDER BY id DESC LIMIT 1",
+                params![page_id, direction],
+                translation_from_row,
+            )
+            .optional()?)
+    }
+
+    pub fn project_of_page(&self, page_id: i64) -> Result<i64> {
+        Ok(self.page(page_id)?.project_id)
+    }
+
+    // ---- glossary
+
+    pub fn glossary(&self, project_id: i64) -> Result<Vec<GlossaryEntry>> {
+        let c = self.c();
+        let mut st = c.prepare("SELECT id, project_id, term, translation, note FROM glossary WHERE project_id = ?1 ORDER BY term COLLATE NOCASE")?;
+        let rows = st.query_map([project_id], |r| {
+            Ok(GlossaryEntry {
+                id: r.get(0)?,
+                project_id: r.get(1)?,
+                term: r.get(2)?,
+                translation: r.get(3)?,
+                note: r.get(4)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Add or update (by term) a glossary entry.
+    pub fn upsert_glossary(
+        &self,
+        project_id: i64,
+        term: &str,
+        translation: &str,
+        note: &str,
+    ) -> Result<i64> {
+        let c = self.c();
+        let existing: Option<i64> = c
+            .query_row(
+                "SELECT id FROM glossary WHERE project_id = ?1 AND term = ?2",
+                params![project_id, term.trim()],
+                |r| r.get(0),
+            )
+            .optional()?;
+        match existing {
+            Some(id) => {
+                c.execute(
+                    "UPDATE glossary SET translation = ?1, note = ?2 WHERE id = ?3",
+                    params![translation.trim(), note.trim(), id],
+                )?;
+                Ok(id)
+            }
+            None => {
+                c.execute(
+                    "INSERT INTO glossary (project_id, term, translation, note) VALUES (?1, ?2, ?3, ?4)",
+                    params![project_id, term.trim(), translation.trim(), note.trim()],
+                )?;
+                Ok(c.last_insert_rowid())
+            }
+        }
+    }
+
+    pub fn update_glossary(
+        &self,
+        id: i64,
+        term: &str,
+        translation: &str,
+        note: &str,
+    ) -> Result<()> {
+        self.c().execute(
+            "UPDATE glossary SET term = ?1, translation = ?2, note = ?3 WHERE id = ?4",
+            params![term.trim(), translation.trim(), note.trim(), id],
+        )?;
+        Ok(())
+    }
+
+    pub fn delete_glossary(&self, id: i64) -> Result<()> {
+        self.c()
+            .execute("DELETE FROM glossary WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    // ---- chats (Stage F)
+
+    /// The project's latest chat, created if there is none.
+    pub fn current_chat(&self, project_id: i64) -> Result<i64> {
+        let c = self.c();
+        let id: Option<i64> = c
+            .query_row(
+                "SELECT id FROM chats WHERE project_id = ?1 ORDER BY id DESC LIMIT 1",
+                [project_id],
+                |r| r.get(0),
+            )
+            .optional()?;
+        match id {
+            Some(id) => Ok(id),
+            None => {
+                c.execute(
+                    "INSERT INTO chats (project_id, created_at) VALUES (?1, ?2)",
+                    params![project_id, now()],
+                )?;
+                Ok(c.last_insert_rowid())
+            }
+        }
+    }
+
+    pub fn new_chat(&self, project_id: i64) -> Result<i64> {
+        let c = self.c();
+        c.execute(
+            "INSERT INTO chats (project_id, created_at) VALUES (?1, ?2)",
+            params![project_id, now()],
+        )?;
+        Ok(c.last_insert_rowid())
+    }
+
+    pub fn add_message(
+        &self,
+        chat_id: i64,
+        role: &str,
+        content: &str,
+        data: &serde_json::Value,
+        run_id: Option<i64>,
+    ) -> Result<ChatMessage> {
+        let id = {
+            let c = self.c();
+            c.execute(
+                "INSERT INTO chat_messages (chat_id, role, content, data_json, run_id, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                params![chat_id, role, content, json(data)?, run_id, now()],
+            )?;
+            c.last_insert_rowid()
+        };
+        Ok(self.c().query_row(
+            "SELECT * FROM chat_messages WHERE id = ?1",
+            [id],
+            message_from_row,
+        )?)
+    }
+
+    pub fn messages(&self, chat_id: i64) -> Result<Vec<ChatMessage>> {
+        let c = self.c();
+        let mut st = c.prepare("SELECT * FROM chat_messages WHERE chat_id = ?1 ORDER BY id")?;
+        let rows = st.query_map([chat_id], message_from_row)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
     // ---- settings
 
     pub fn get_setting(&self, key: &str) -> Result<Option<String>> {
@@ -1067,6 +1355,65 @@ mod tests {
         assert_eq!(ps2[1].accepted, Some(false));
         db.finish_run(run.id, "succeeded", None, None).unwrap();
         assert_eq!(db.latest_correction_run(page).unwrap().unwrap().id, run.id);
+    }
+
+    #[test]
+    fn translations_glossary_and_chats_round_trip() {
+        let (db, page) = setup();
+        let project = db.project_of_page(page).unwrap();
+        let blocks = vec![TBlock {
+            id: "b1".into(),
+            text: "The Teaching".into(),
+        }];
+        let missing = vec!["b2".to_string()];
+        let t = db
+            .insert_translation(&NewTranslation {
+                page_id: page,
+                run_id: None,
+                direction: "my-en",
+                register: "plain",
+                source_version_id: None,
+                blocks: &blocks,
+                missing: &missing,
+                edited: false,
+                notes: "",
+            })
+            .unwrap();
+        assert_eq!(t.missing, missing);
+        assert_eq!(
+            db.latest_translation(page, "my-en").unwrap().unwrap().id,
+            t.id
+        );
+        assert!(db.latest_translation(page, "en-my").unwrap().is_none());
+
+        let g = db
+            .upsert_glossary(project, "ဓမ္မ", "dhamma", "the teaching")
+            .unwrap();
+        assert_eq!(
+            db.upsert_glossary(project, "ဓမ္မ", "Dhamma", "").unwrap(),
+            g,
+            "same term updates"
+        );
+        assert_eq!(db.glossary(project).unwrap()[0].translation, "Dhamma");
+        db.delete_glossary(g).unwrap();
+        assert!(db.glossary(project).unwrap().is_empty());
+
+        let chat = db.current_chat(project).unwrap();
+        assert_eq!(db.current_chat(project).unwrap(), chat);
+        db.add_message(chat, "user", "ဘာအကြောင်းလဲ", &serde_json::json!({}), None)
+            .unwrap();
+        db.add_message(
+            chat,
+            "assistant",
+            "About the Buddha [p1:b1]",
+            &serde_json::json!({"citations": ["p1:b1"]}),
+            None,
+        )
+        .unwrap();
+        let m = db.messages(chat).unwrap();
+        assert_eq!(m.len(), 2);
+        assert_eq!(m[1].data["citations"][0], "p1:b1");
+        assert_ne!(db.new_chat(project).unwrap(), chat);
     }
 
     #[test]

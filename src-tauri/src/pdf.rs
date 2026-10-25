@@ -12,15 +12,23 @@ pub const DPI_CHOICES: [u32; 3] = [150, 200, 300];
 const MAX_SIDE_PX: f32 = 7000.0;
 
 /// Bind PDFium from the first folder that has it, else from the system.
-pub fn load(search: &[PathBuf]) -> Result<Pdfium> {
-    for dir in search {
-        if let Ok(b) = Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path(dir)) {
-            return Ok(Pdfium::new(b));
-        }
+/// PDFium can be bound only once per process, so the first successful bind
+/// is shared (the thread_safe build serializes calls into it).
+static PDFIUM: std::sync::Mutex<Option<&'static Pdfium>> = std::sync::Mutex::new(None);
+
+pub fn load(search: &[PathBuf]) -> Result<&'static Pdfium> {
+    let mut slot = PDFIUM.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(p) = *slot {
+        return Ok(p);
     }
-    Pdfium::bind_to_system_library()
-        .map(Pdfium::new)
-        .map_err(|_| msg("The PDF engine (PDFium) is missing. Reinstall Akkhara, or in a dev checkout run: bun run fetch:pdfium"))
+    let bindings = search
+        .iter()
+        .find_map(|dir| Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path(dir)).ok())
+        .or_else(|| Pdfium::bind_to_system_library().ok())
+        .ok_or_else(|| msg("The PDF engine (PDFium) is missing. Reinstall Akkhara, or in a dev checkout run: bun run fetch:pdfium"))?;
+    let p: &'static Pdfium = Box::leak(Box::new(Pdfium::new(bindings)));
+    *slot = Some(p);
+    Ok(p)
 }
 
 fn friendly(e: PdfiumError) -> crate::error::AppError {
@@ -98,7 +106,7 @@ mod tests {
             .join(name)
     }
 
-    fn pdfium() -> Pdfium {
+    fn pdfium() -> &'static Pdfium {
         load(&search_dirs(None)).expect("PDFium missing: run `bun run fetch:pdfium`")
     }
 
@@ -108,7 +116,7 @@ mod tests {
         let src = data("burmese-2p.pdf");
         let before = std::fs::read(&src).unwrap();
         let mut sizes = Vec::new();
-        let n = render_pages(&p, &src, 150, |i, total, img| {
+        let n = render_pages(p, &src, 150, |i, total, img| {
             assert_eq!(total, 2);
             assert_eq!(i, sizes.len());
             sizes.push(img.dimensions());
@@ -126,20 +134,29 @@ mod tests {
             );
         }
         assert_eq!(std::fs::read(&src).unwrap(), before, "PDF untouched");
-        assert_eq!(page_count(&p, &src).unwrap(), 2);
+        assert_eq!(page_count(p, &src).unwrap(), 2);
+    }
+
+    #[test]
+    fn concurrent_loads_share_one_engine() {
+        let hs: Vec<_> = (0..4)
+            .map(|_| std::thread::spawn(|| pdfium() as *const Pdfium as usize))
+            .collect();
+        let ptrs: Vec<usize> = hs.into_iter().map(|h| h.join().unwrap()).collect();
+        assert!(ptrs.windows(2).all(|w| w[0] == w[1]));
     }
 
     #[test]
     fn refuses_protected_and_damaged_files_clearly() {
         let p = pdfium();
-        let e = render_pages(&p, &data("protected.pdf"), 150, |_, _, _| Ok(())).unwrap_err();
+        let e = render_pages(p, &data("protected.pdf"), 150, |_, _, _| Ok(())).unwrap_err();
         assert!(e.to_string().contains("password-protected"), "{e}");
         let dir = tempfile::tempdir().unwrap();
         let junk = dir.path().join("junk.pdf");
         std::fs::write(&junk, b"%PDF-1.7 this is not really a pdf").unwrap();
-        assert!(render_pages(&p, &junk, 150, |_, _, _| Ok(())).is_err());
+        assert!(render_pages(p, &junk, 150, |_, _, _| Ok(())).is_err());
         assert!(
-            render_pages(&p, &data("burmese-2p.pdf"), 72, |_, _, _| Ok(())).is_err(),
+            render_pages(p, &data("burmese-2p.pdf"), 72, |_, _, _| Ok(())).is_err(),
             "unsupported DPI"
         );
     }

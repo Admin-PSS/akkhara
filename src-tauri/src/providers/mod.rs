@@ -50,6 +50,19 @@ pub fn build_correct_prompt(
         .replace("{{BLOCKS_JSON}}", blocks_json))
 }
 
+/// Text-only call (translation, analysis) in a fresh temp dir: no image, no
+/// files, the provider only sees the prompt.
+pub fn text_call(
+    p: &dyn OcrProvider,
+    req: &StageRequest,
+    prompt: &str,
+    cancel: &AtomicBool,
+) -> Result<CallOutput, RunError> {
+    let dir = RunDir::new()
+        .map_err(|e| RunError::Failed(format!("Could not create a temp folder: {e}")))?;
+    p.call(dir.path(), prompt, None, req, cancel)
+}
+
 /// Stage D call: page image plus text, one structured answer.
 pub fn correct(
     p: &dyn OcrProvider,
