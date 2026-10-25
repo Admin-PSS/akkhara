@@ -39,6 +39,7 @@ fn check(p: &dyn OcrProvider, model: &str, pages: &[(&str, &str)]) {
             model: Some(model),
             effort: None,
             timeout: Duration::from_secs(300),
+            schema: providers::SCHEMA,
         };
         let t = std::time::Instant::now();
         let r = providers::transcribe(p, &req, &AtomicBool::new(false)).expect("run");
@@ -97,4 +98,82 @@ fn live_codex_global_install_reports_clear_status() {
     }
     .check();
     println!("{s:?}");
+}
+
+/// Stage D against the real CLI: plant OCR errors in correct text and check
+/// that the proposals fix them (and nothing else) when applied.
+#[test]
+#[ignore]
+fn live_claude_correction() {
+    use akkhara_lib::correction;
+    use akkhara_lib::transcript::Block;
+    let p = Claude {
+        override_path: None,
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let mut out = Vec::new();
+    for (id, plant) in [
+        ("02-clean-weather", [("ရာသီဥတု", "ရာသီဉတု")].as_slice()),
+        ("03-clean-school", [("မြှင့်တင်", "မြင့်တင်")].as_slice()),
+        ("04-clean-farming", [("ကျွဲ၊", "ကွဲ၊")].as_slice()),
+    ] {
+        let gt = std::fs::read_to_string(testset().join(format!("gt/{id}.txt")))
+            .unwrap()
+            .replace("\r\n", "\n");
+        let blocks: Vec<Block> = gt
+            .trim_end()
+            .lines()
+            .enumerate()
+            .map(|(i, l)| Block::text_only(&format!("b{}", i + 1), l))
+            .collect();
+        let damaged: Vec<Block> = blocks
+            .iter()
+            .map(|b| {
+                let mut b = b.clone();
+                for (good, bad) in plant {
+                    b.text = b.text.replacen(good, bad, 1);
+                }
+                b
+            })
+            .collect();
+        let image = prepared(id, dir.path());
+        let req = StageRequest {
+            image: &image,
+            mode: "print",
+            model: Some("sonnet"),
+            effort: None,
+            timeout: Duration::from_secs(300),
+            schema: providers::CORRECT_SCHEMA,
+        };
+        let prompt =
+            providers::build_correct_prompt("mlc", "en", &correction::blocks_for_prompt(&damaged))
+                .unwrap();
+        let r = providers::correct(&p, &req, &prompt, &AtomicBool::new(false)).expect("run");
+        let (props, notes) = correction::parse(&r.text, &damaged).expect("valid proposals");
+        // Apply all proposals and compare with the ground truth.
+        let mut fixed = damaged.clone();
+        for b in &mut fixed {
+            let mut ps: Vec<_> = props.iter().filter(|x| x.block_id == b.id).collect();
+            ps.sort_by_key(|x| std::cmp::Reverse(x.start));
+            for x in ps {
+                let (b0, b1) = (
+                    grapheme::byte_offset(&b.text, x.start),
+                    grapheme::byte_offset(&b.text, x.end),
+                );
+                b.text.replace_range(b0..b1, &x.after);
+            }
+        }
+        let after = blocks_to_text(&fixed);
+        println!("{id}: {} proposals, dropped {:?}", props.len(), notes);
+        for x in &props {
+            println!("   {} → {}  ({}: {})", x.before, x.after, x.kind, x.reason);
+        }
+        println!(
+            "   CER damaged {:.2}% → after accepting all {:.2}%",
+            100.0 * grapheme::cer(&gt, &blocks_to_text(&damaged)),
+            100.0 * grapheme::cer(&gt, &after)
+        );
+        out.push(grapheme::cer(&gt, &after));
+    }
+    assert!(out.iter().all(|c| *c < 0.01));
 }

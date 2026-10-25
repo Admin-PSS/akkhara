@@ -1,0 +1,4 @@
+{
+  "mlc": "Myanmar Language Commission (မြန်မာစာအဖွဲ့) standard spelling. Besides reading errors, propose fixes for words that deviate from the standard spelling.",
+  "keep_original": "Historical text: keep the original spelling even where it differs from today's standard. Propose only clear reading errors, where the image shows something different from the transcription, and punctuation the image shows."
+}

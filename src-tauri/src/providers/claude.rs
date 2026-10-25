@@ -9,7 +9,7 @@ use std::sync::atomic::AtomicBool;
 use super::process::{self, Killed};
 use super::{
     discover, CallOutput, ModelInfo, OcrProvider, ProviderId, ProviderStatus, RunError,
-    StageRequest, SCHEMA,
+    StageRequest,
 };
 
 pub struct Claude {
@@ -196,8 +196,9 @@ impl OcrProvider for Claude {
             .map(std::fs::read)
             .transpose()
             .map_err(|e| RunError::Failed(e.to_string()))?;
-        let schema = serde_json::to_string(&serde_json::from_str::<Value>(SCHEMA).expect("schema"))
-            .expect("schema");
+        let schema =
+            serde_json::to_string(&serde_json::from_str::<Value>(req.schema).expect("schema"))
+                .expect("schema");
         let mut cmd = process::command(&bin);
         cmd.args(build_args(&schema, req.model, req.effort));
         let out = process::run(

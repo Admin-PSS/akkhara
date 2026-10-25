@@ -1,4 +1,5 @@
 pub mod commands;
+pub mod correction;
 pub mod db;
 pub mod error;
 pub mod grapheme;
@@ -55,6 +56,9 @@ pub fn run() {
             commands::transcribe,
             commands::cancel_run,
             commands::retry_run,
+            commands::correct,
+            commands::list_corrections,
+            commands::apply_corrections,
             commands::recent_runs,
             commands::current_version,
             commands::list_versions,

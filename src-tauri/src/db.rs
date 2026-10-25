@@ -11,7 +11,7 @@ use crate::prep::PrepSettings;
 use crate::storage::StoredImage;
 use crate::transcript::Block;
 
-const SCHEMA_VERSION: i64 = 1;
+const SCHEMA_VERSION: i64 = 2;
 
 const MIGRATION_1: &str = r#"
 CREATE TABLE projects (
@@ -87,6 +87,20 @@ CREATE TABLE glossary (
 CREATE TABLE app_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 "#;
 
+/// v2: run options (e.g. spelling standard) and correction proposals.
+const MIGRATION_2: &str = r#"
+ALTER TABLE runs ADD COLUMN options_json TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE edits ADD COLUMN run_id INTEGER REFERENCES runs(id) ON DELETE CASCADE;
+ALTER TABLE edits ADD COLUMN start_g INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE edits ADD COLUMN end_g INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE edits ADD COLUMN reason TEXT NOT NULL DEFAULT '';
+ALTER TABLE edits ADD COLUMN kind TEXT NOT NULL DEFAULT 'other';
+CREATE INDEX edits_version ON edits(version_id);
+CREATE INDEX edits_run ON edits(run_id);
+"#;
+
+const MIGRATIONS: [&str; 2] = [MIGRATION_1, MIGRATION_2];
+
 pub fn now() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
 }
@@ -132,6 +146,7 @@ pub struct Run {
     pub started_at: Option<String>,
     pub finished_at: Option<String>,
     pub error: Option<String>,
+    pub options: serde_json::Value,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
@@ -163,6 +178,9 @@ pub struct Version {
 
 pub struct NewRun<'a> {
     pub page_id: i64,
+    /// "transcribe" or "correct".
+    pub stage: &'a str,
+    pub options: serde_json::Value,
     pub provider: &'a str,
     pub model: Option<&'a str>,
     pub effort: Option<&'a str>,
@@ -187,6 +205,34 @@ pub struct NewVersion<'a> {
     pub meta: &'a VersionMeta,
     pub parent: Option<i64>,
     pub current: Current,
+}
+
+/// One AI-proposed correction (Stage D). Offsets are graphemes in the block
+/// text of `version_id` (the version it was proposed against).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct Proposal {
+    pub id: i64,
+    pub version_id: i64,
+    pub run_id: i64,
+    pub block_id: String,
+    pub start: usize,
+    pub end: usize,
+    pub before: String,
+    pub after: String,
+    pub reason: String,
+    pub kind: String,
+    /// None = not decided yet.
+    pub accepted: Option<bool>,
+}
+
+pub struct NewProposal {
+    pub block_id: String,
+    pub start: usize,
+    pub end: usize,
+    pub before: String,
+    pub after: String,
+    pub reason: String,
+    pub kind: String,
 }
 
 pub struct Db {
@@ -223,6 +269,7 @@ fn run_from_row(r: &Row) -> rusqlite::Result<Run> {
         started_at: r.get("started_at")?,
         finished_at: r.get("finished_at")?,
         error: r.get("error")?,
+        options: serde_json::from_str(&r.get::<_, String>("options_json")?).unwrap_or_default(),
     })
 }
 
@@ -303,18 +350,20 @@ impl Db {
         let v: Option<i64> = conn
             .query_row("SELECT version FROM schema_meta", [], |r| r.get(0))
             .optional()?;
-        match v {
-            None => {
-                conn.execute_batch(&format!(
-                    "BEGIN; {MIGRATION_1} INSERT INTO schema_meta (version) VALUES ({SCHEMA_VERSION}); COMMIT;"
-                ))?;
-            }
-            Some(v) if v > SCHEMA_VERSION => {
-                return Err(AppError::Msg(format!(
-                    "This library was created by a newer version of Akkhara (schema {v}). Please update the app."
-                )));
-            }
-            Some(_) => {}
+        let current = v.unwrap_or(0);
+        if current > SCHEMA_VERSION {
+            return Err(AppError::Msg(format!(
+                "This library was created by a newer version of Akkhara (schema {current}). Please update the app."
+            )));
+        }
+        // Each step runs in its own transaction together with its version bump.
+        for (i, m) in MIGRATIONS.iter().enumerate().skip(current as usize) {
+            let bump = if i == 0 {
+                "INSERT INTO schema_meta (version) VALUES (1);".to_string()
+            } else {
+                format!("UPDATE schema_meta SET version = {};", i + 1)
+            };
+            conn.execute_batch(&format!("BEGIN; {m} {bump} COMMIT;"))?;
         }
         Ok(Db {
             conn: Mutex::new(conn),
@@ -457,9 +506,20 @@ impl Db {
         let id = {
             let c = self.c();
             c.execute(
-                "INSERT INTO runs (page_id, stage, provider, model, effort, mode, prompt_version, prep_settings_json, status, queued_at)
-                 VALUES (?1, 'transcribe', ?2, ?3, ?4, ?5, ?6, ?7, 'queued', ?8)",
-                params![n.page_id, n.provider, n.model, n.effort, n.mode, n.prompt_version, json(n.prep)?, now()],
+                "INSERT INTO runs (page_id, stage, provider, model, effort, mode, prompt_version, prep_settings_json, status, queued_at, options_json)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'queued', ?9, ?10)",
+                params![
+                    n.page_id,
+                    n.stage,
+                    n.provider,
+                    n.model,
+                    n.effort,
+                    n.mode,
+                    n.prompt_version,
+                    json(n.prep)?,
+                    now(),
+                    if n.options.is_null() { "{}".to_string() } else { json(&n.options)? }
+                ],
             )?;
             c.last_insert_rowid()
         };
@@ -646,6 +706,89 @@ impl Db {
         Ok(())
     }
 
+    // ---- correction proposals
+
+    pub fn insert_proposals(
+        &self,
+        run_id: i64,
+        version_id: i64,
+        items: &[NewProposal],
+    ) -> Result<()> {
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        for p in items {
+            tx.execute(
+                "INSERT INTO edits (version_id, run_id, block_id, start_g, end_g, before, after, reason, kind, accepted, source)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, NULL, 'ai')",
+                params![version_id, run_id, p.block_id, p.start as i64, p.end as i64, p.before, p.after, p.reason, p.kind],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn proposals(&self, run_id: i64) -> Result<Vec<Proposal>> {
+        let c = self.c();
+        let mut st = c.prepare(
+            "SELECT id, version_id, run_id, block_id, start_g, end_g, before, after, reason, kind, accepted
+             FROM edits WHERE run_id = ?1 ORDER BY id",
+        )?;
+        let rows = st.query_map([run_id], |r| {
+            Ok(Proposal {
+                id: r.get(0)?,
+                version_id: r.get(1)?,
+                run_id: r.get(2)?,
+                block_id: r.get(3)?,
+                start: r.get::<_, i64>(4)? as usize,
+                end: r.get::<_, i64>(5)? as usize,
+                before: r.get(6)?,
+                after: r.get(7)?,
+                reason: r.get(8)?,
+                kind: r.get(9)?,
+                accepted: r.get::<_, Option<i64>>(10)?.map(|a| a != 0),
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn run_usage(&self, id: i64) -> Result<Option<serde_json::Value>> {
+        let u: Option<String> = self
+            .c()
+            .query_row("SELECT usage_json FROM runs WHERE id = ?1", [id], |r| {
+                r.get(0)
+            })
+            .optional()?
+            .flatten();
+        Ok(u.and_then(|u| serde_json::from_str(&u).ok()))
+    }
+
+    /// The newest finished correction run for a page.
+    pub fn latest_correction_run(&self, page_id: i64) -> Result<Option<Run>> {
+        Ok(self
+            .c()
+            .query_row(
+                "SELECT * FROM runs WHERE page_id = ?1 AND stage = 'correct' AND status = 'succeeded' ORDER BY id DESC LIMIT 1",
+                [page_id],
+                run_from_row,
+            )
+            .optional()?)
+    }
+
+    /// Record the user's decisions: listed ids accepted, the rest rejected.
+    pub fn set_decisions(&self, run_id: i64, accepted: &[i64]) -> Result<()> {
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        tx.execute("UPDATE edits SET accepted = 0 WHERE run_id = ?1", [run_id])?;
+        for id in accepted {
+            tx.execute(
+                "UPDATE edits SET accepted = 1 WHERE run_id = ?1 AND id = ?2",
+                params![run_id, id],
+            )?;
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
     // ---- settings
 
     pub fn get_setting(&self, key: &str) -> Result<Option<String>> {
@@ -717,6 +860,8 @@ mod tests {
         let prep = PrepSettings::enhance();
         let run = db
             .create_run(&NewRun {
+                stage: "transcribe",
+                options: serde_json::Value::Null,
                 page_id: page,
                 provider: "claude",
                 model: Some("sonnet"),
@@ -842,6 +987,86 @@ mod tests {
         db.delete_project(pid).unwrap();
         assert!(db.page(page).is_err());
         assert!(db.referenced_images().unwrap().is_empty());
+    }
+
+    #[test]
+    fn migrates_a_v1_library_in_place() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("lib.db");
+        {
+            let c = Connection::open(&path).unwrap();
+            c.execute_batch(&format!(
+                "CREATE TABLE schema_meta (version INTEGER NOT NULL); {MIGRATION_1} INSERT INTO schema_meta VALUES (1);"
+            ))
+            .unwrap();
+            c.execute(
+                "INSERT INTO projects (name, created_at) VALUES ('old', 'x')",
+                [],
+            )
+            .unwrap();
+        }
+        let db = Db::open(&path).unwrap();
+        assert_eq!(db.list_projects().unwrap()[0].name, "old");
+        let v: i64 = db
+            .c()
+            .query_row("SELECT version FROM schema_meta", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(v, SCHEMA_VERSION);
+        drop(db);
+        Db::open(&path).unwrap(); // reopening is a no-op
+    }
+
+    #[test]
+    fn proposals_round_trip_with_decisions() {
+        let (db, page) = setup();
+        let prep = PrepSettings::enhance();
+        let run = db
+            .create_run(&NewRun {
+                page_id: page,
+                stage: "correct",
+                options: serde_json::json!({"standard": "mlc"}),
+                provider: "claude",
+                model: None,
+                effort: None,
+                mode: "print",
+                prompt_version: "correct/v1",
+                prep: &prep,
+            })
+            .unwrap();
+        assert_eq!(run.stage, "correct");
+        assert_eq!(run.options["standard"], "mlc");
+        let b = blocks("ရာသီဉတု");
+        let v = db
+            .insert_version(&NewVersion {
+                page_id: page,
+                stage: "normalize",
+                run_id: None,
+                blocks: &b,
+                meta: &VersionMeta::default(),
+                parent: None,
+                current: Current::Always,
+            })
+            .unwrap();
+        let p = |before: &str, after: &str, start| NewProposal {
+            block_id: "b1".into(),
+            start,
+            end: start + 1,
+            before: before.into(),
+            after: after.into(),
+            reason: "ocr".into(),
+            kind: "ocr_error".into(),
+        };
+        db.insert_proposals(run.id, v.id, &[p("ဉ", "ဥ", 2), p("ရ", "ရ", 0)])
+            .unwrap();
+        let ps = db.proposals(run.id).unwrap();
+        assert_eq!(ps.len(), 2);
+        assert!(ps.iter().all(|x| x.accepted.is_none()));
+        db.set_decisions(run.id, &[ps[0].id]).unwrap();
+        let ps2 = db.proposals(run.id).unwrap();
+        assert_eq!(ps2[0].accepted, Some(true));
+        assert_eq!(ps2[1].accepted, Some(false));
+        db.finish_run(run.id, "succeeded", None, None).unwrap();
+        assert_eq!(db.latest_correction_run(page).unwrap().unwrap().id, run.id);
     }
 
     #[test]

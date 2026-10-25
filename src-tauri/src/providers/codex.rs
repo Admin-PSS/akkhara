@@ -9,7 +9,7 @@ use std::time::Duration;
 use super::process::{self, Killed};
 use super::{
     discover, CallOutput, ModelInfo, OcrProvider, ProviderId, ProviderStatus, RunError,
-    StageRequest, SCHEMA,
+    StageRequest,
 };
 
 /// Oldest version known to work with current ChatGPT-plan models.
@@ -236,7 +236,7 @@ impl OcrProvider for Codex {
         let bin = self
             .bin()
             .ok_or_else(|| RunError::Failed("Codex CLI was not found.".into()))?;
-        std::fs::write(dir.join("schema.json"), SCHEMA)
+        std::fs::write(dir.join("schema.json"), req.schema)
             .map_err(|e| RunError::Failed(e.to_string()))?;
         let last = dir.join("last.json");
         let _ = std::fs::remove_file(&last);

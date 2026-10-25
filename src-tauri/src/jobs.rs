@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
+use crate::correction;
 use crate::db::{Db, Run, VersionMeta};
 use crate::normalize::{normalize_blocks, Level};
 use crate::providers::{self, OcrProvider, ProviderId, RunError, StageRequest};
@@ -133,6 +134,70 @@ impl Jobs {
     }
 }
 
+/// Stage D: ask for proposals against the version recorded at queue time.
+/// Proposals are stored for review; the text itself is not touched.
+fn correct_run(
+    db: &Db,
+    provider: &dyn OcrProvider,
+    req: &StageRequest,
+    run: &Run,
+    cancel: &AtomicBool,
+    finish: impl Fn(&str, Option<String>, Option<serde_json::Value>),
+) {
+    let base = run
+        .options
+        .get("base_version_id")
+        .and_then(|v| v.as_i64())
+        .map(|id| db.version(id));
+    let Some(Ok(base)) = base else {
+        return finish("failed", Some("Transcribe this page first.".into()), None);
+    };
+    let standard = run
+        .options
+        .get("standard")
+        .and_then(|v| v.as_str())
+        .unwrap_or("mlc");
+    let lang = run
+        .options
+        .get("reason_lang")
+        .and_then(|v| v.as_str())
+        .unwrap_or("en");
+    let prompt = match providers::build_correct_prompt(
+        standard,
+        lang,
+        &correction::blocks_for_prompt(&base.blocks),
+    ) {
+        Ok(p) => p,
+        Err(e) => return finish("failed", Some(e), None),
+    };
+    let result = providers::correct(provider, req, &prompt, cancel);
+    if cancel.load(Ordering::SeqCst) {
+        return finish("cancelled", None, None);
+    }
+    match result {
+        Err(RunError::Cancelled) => finish("cancelled", None, None),
+        Err(e) => finish("failed", Some(e.to_string()), None),
+        Ok(out) => match correction::parse(&out.text, &base.blocks) {
+            Err(e) => finish(
+                "failed",
+                Some(format!("The provider's answer was not valid ({e}).")),
+                Some(out.usage),
+            ),
+            Ok((proposals, notes)) => match db.insert_proposals(run.id, base.id, &proposals) {
+                Ok(()) => {
+                    let usage = serde_json::json!({"usage": out.usage, "dropped": notes});
+                    finish("succeeded", None, Some(usage))
+                }
+                Err(e) => finish(
+                    "failed",
+                    Some(format!("Could not save the proposals: {e}")),
+                    None,
+                ),
+            },
+        },
+    }
+}
+
 fn process(
     db: &Db,
     storage: &Storage,
@@ -181,13 +246,18 @@ fn process(
         }
     };
     let provider = provider_for(pid);
-    let req = StageRequest {
+    let mut req = StageRequest {
         image: &image,
         mode: &run.mode,
         model: run.model.as_deref(),
         effort: run.effort.as_deref(),
         timeout: RUN_TIMEOUT,
+        schema: providers::SCHEMA,
     };
+    if run.stage == "correct" {
+        req.schema = providers::CORRECT_SCHEMA;
+        return correct_run(db, &*provider, &req, &run, cancel, finish);
+    }
     let result = providers::transcribe(&*provider, &req, cancel);
     if cancel.load(Ordering::SeqCst) {
         return finish("cancelled", None, None);
@@ -322,6 +392,8 @@ mod tests {
 
     fn new_run(db: &Db, page: i64) -> Run {
         db.create_run(&NewRun {
+            stage: "transcribe",
+            options: serde_json::Value::Null,
             page_id: page,
             provider: "claude",
             model: None,
@@ -387,6 +459,47 @@ mod tests {
         jobs.cancel(runs[2].id).unwrap();
         wait_status(&rx, runs[2].id, "cancelled");
         assert_eq!(db.run(runs[2].id).unwrap().started_at, None);
+    }
+
+    #[test]
+    fn correction_run_stores_proposals_and_leaves_text_alone() {
+        const PROPOSALS: &str = r#"{"edits":[{"block_id":"b1","before":"ဉတု","after":"ဥတု","occurrence":1,"kind":"ocr_error","reason":"image shows ဥ"}],"notes":""}"#;
+        let (db, jobs, rx, page, _d) = setup(PROPOSALS, 0);
+        let b = vec![Block::text_only("b1", "ရာသီဉတု သာယာသည်။")];
+        let v = db
+            .insert_version(&crate::db::NewVersion {
+                page_id: page,
+                stage: "normalize",
+                run_id: None,
+                blocks: &b,
+                meta: &VersionMeta::default(),
+                parent: None,
+                current: crate::db::Current::Always,
+            })
+            .unwrap();
+        let run = db
+            .create_run(&NewRun {
+                page_id: page,
+                stage: "correct",
+                options: serde_json::json!({"standard": "mlc", "base_version_id": v.id}),
+                provider: "claude",
+                model: None,
+                effort: None,
+                mode: "print",
+                prompt_version: providers::CORRECT_PROMPT_VERSION,
+                prep: &PrepSettings::enhance(),
+            })
+            .unwrap();
+        jobs.enqueue(run.id);
+        wait_status(&rx, run.id, "succeeded");
+        let ps = db.proposals(run.id).unwrap();
+        assert_eq!(ps.len(), 1);
+        assert_eq!(ps[0].after, "ဥတု");
+        assert_eq!(
+            db.current_version(page).unwrap().unwrap().id,
+            v.id,
+            "text untouched until the user applies"
+        );
     }
 
     #[test]

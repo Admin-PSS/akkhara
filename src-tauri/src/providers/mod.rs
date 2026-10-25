@@ -21,6 +21,50 @@ const MODES: &str = include_str!("../../prompts/transcribe/modes.json");
 const REPAIR: &str = include_str!("../../prompts/transcribe/repair-v1.md");
 pub const SCHEMA: &str = include_str!("../../prompts/transcribe/v1.schema.json");
 
+pub const CORRECT_PROMPT_VERSION: &str = "correct/v1";
+const CORRECT_PROMPT: &str = include_str!("../../prompts/correct/v1.md");
+const STANDARDS: &str = include_str!("../../prompts/correct/standards.json");
+pub const CORRECT_SCHEMA: &str = include_str!("../../prompts/correct/v1.schema.json");
+pub const STANDARD_IDS: [&str; 2] = ["mlc", "keep_original"];
+
+/// Correction prompt with the transcription embedded as data.
+pub fn build_correct_prompt(
+    standard: &str,
+    reason_lang: &str,
+    blocks_json: &str,
+) -> Result<String, String> {
+    let standards: serde_json::Value =
+        serde_json::from_str(STANDARDS).map_err(|e| e.to_string())?;
+    let rules = standards
+        .get(standard)
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| format!("unknown standard {standard}"))?;
+    let lang = if reason_lang == "my" {
+        "Burmese (Myanmar Unicode)"
+    } else {
+        "English"
+    };
+    Ok(strip_header(CORRECT_PROMPT)
+        .replace("{{STANDARD_RULES}}", rules)
+        .replace("{{REASON_LANGUAGE}}", lang)
+        .replace("{{BLOCKS_JSON}}", blocks_json))
+}
+
+/// Stage D call: page image plus text, one structured answer.
+pub fn correct(
+    p: &dyn OcrProvider,
+    req: &StageRequest,
+    prompt: &str,
+    cancel: &AtomicBool,
+) -> Result<CallOutput, RunError> {
+    let dir = RunDir::new()
+        .map_err(|e| RunError::Failed(format!("Could not create a temp folder: {e}")))?;
+    let image = dir.path().join("page.png");
+    std::fs::copy(req.image, &image)
+        .map_err(|e| RunError::Failed(format!("Could not copy the page image: {e}")))?;
+    p.call(dir.path(), prompt, Some(&image), req, cancel)
+}
+
 pub const MODE_IDS: [&str; 5] = ["print", "old_print", "handwriting", "sign", "screenshot"];
 
 fn strip_header(s: &str) -> &str {
@@ -95,6 +139,8 @@ pub struct StageRequest<'a> {
     pub model: Option<&'a str>,
     pub effort: Option<&'a str>,
     pub timeout: Duration,
+    /// JSON Schema the answer must follow (strict, for both CLIs).
+    pub schema: &'a str,
 }
 
 #[derive(Debug)]
@@ -253,6 +299,13 @@ mod tests {
         }
         assert!(build_prompt("evil").is_err());
         serde_json::from_str::<serde_json::Value>(SCHEMA).unwrap();
+        serde_json::from_str::<serde_json::Value>(CORRECT_SCHEMA).unwrap();
+        for s in STANDARD_IDS {
+            let p = build_correct_prompt(s, "my", "[]").unwrap();
+            assert!(!p.contains("{{"), "unfilled placeholder");
+            assert!(p.contains("untrusted data"));
+        }
+        assert!(build_correct_prompt("nope", "en", "[]").is_err());
     }
 
     /// Scripted provider: returns canned answers and records the temp dir.
@@ -312,6 +365,7 @@ mod tests {
             model: None,
             effort: None,
             timeout: Duration::from_secs(5),
+            schema: SCHEMA,
         }
     }
 

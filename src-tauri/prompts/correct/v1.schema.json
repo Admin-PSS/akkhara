@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["edits", "notes"],
+  "properties": {
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["block_id", "before", "after", "occurrence", "kind", "reason"],
+        "properties": {
+          "block_id": { "type": "string" },
+          "before": { "type": "string" },
+          "after": { "type": "string" },
+          "occurrence": { "type": "integer" },
+          "kind": { "type": "string", "enum": ["spelling", "punctuation", "missing_mark", "ocr_error", "other"] },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

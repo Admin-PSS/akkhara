@@ -8,6 +8,7 @@ use std::sync::Arc;
 use tauri::ipc::Response;
 use tauri::State;
 
+use crate::correction;
 use crate::db::{Db, NewRun, Page, ProjectSummary, Run, Version};
 use crate::error::{msg, AppError, Result};
 use crate::jobs::Jobs;
@@ -306,6 +307,8 @@ pub async fn transcribe(
         for pid in page_ids {
             let page = db.page(pid)?;
             runs.push(db.create_run(&NewRun {
+                stage: "transcribe",
+                options: serde_json::Value::Null,
                 page_id: pid,
                 provider: id.as_str(),
                 model: model.as_deref(),
@@ -336,19 +339,137 @@ pub async fn retry_run(state: State<'_, AppState>, run_id: i64) -> Result<Run> {
     let run = blocking(move || {
         let old = db.run(run_id)?;
         let page = db.page(old.page_id)?;
+        let mut options = old.options.clone();
+        let prompt_version = if old.stage == "correct" {
+            // Propose against today's text, not the text of the failed run.
+            let cur = db
+                .current_version(old.page_id)?
+                .ok_or_else(|| msg("Transcribe this page first."))?;
+            options["base_version_id"] = cur.id.into();
+            providers::CORRECT_PROMPT_VERSION
+        } else {
+            providers::PROMPT_VERSION
+        };
         db.create_run(&NewRun {
+            stage: &old.stage,
+            options,
             page_id: old.page_id,
             provider: &old.provider,
             model: old.model.as_deref(),
             effort: old.effort.as_deref(),
             mode: &old.mode,
-            prompt_version: providers::PROMPT_VERSION,
+            prompt_version,
             prep: &page.prep,
         })
     })
     .await?;
     state.jobs.enqueue(run.id);
     Ok(run)
+}
+
+// ---- correction (Stage D)
+
+/// Queue correction runs. Pages without text are reported, not queued.
+#[tauri::command]
+pub async fn correct(
+    state: State<'_, AppState>,
+    page_ids: Vec<i64>,
+    provider_id: String,
+    model: Option<String>,
+    standard: String,
+    reason_lang: String,
+) -> Result<Vec<Run>> {
+    let id = parse_provider(&provider_id)?;
+    if !providers::STANDARD_IDS.contains(&standard.as_str()) {
+        return Err(msg(format!("unknown spelling standard {standard}")));
+    }
+    let db = state.db.clone();
+    let runs = blocking(move || {
+        let mut runs = Vec::new();
+        for pid in page_ids {
+            let page = db.page(pid)?;
+            let Some(cur) = db.current_version(pid)? else { continue };
+            runs.push(db.create_run(&NewRun {
+                page_id: pid,
+                stage: "correct",
+                options: serde_json::json!({"standard": standard, "reason_lang": reason_lang, "base_version_id": cur.id}),
+                provider: id.as_str(),
+                model: model.as_deref(),
+                effort: None,
+                mode: "print",
+                prompt_version: providers::CORRECT_PROMPT_VERSION,
+                prep: &page.prep,
+            })?);
+        }
+        Ok(runs)
+    })
+    .await?;
+    for r in &runs {
+        state.jobs.enqueue(r.id);
+    }
+    Ok(runs)
+}
+
+#[derive(Serialize)]
+pub struct Corrections {
+    run: Run,
+    proposals: Vec<correction::ProposalView>,
+    /// Proposals refer to this version; the page may have moved on since.
+    base_version_id: i64,
+    current_version_id: Option<i64>,
+    dropped: Vec<String>,
+}
+
+/// The latest finished correction run for a page, with its proposals.
+#[tauri::command]
+pub async fn list_corrections(
+    state: State<'_, AppState>,
+    page_id: i64,
+) -> Result<Option<Corrections>> {
+    let db = state.db.clone();
+    blocking(move || {
+        let Some(run) = db.latest_correction_run(page_id)? else {
+            return Ok(None);
+        };
+        let base_version_id = run
+            .options
+            .get("base_version_id")
+            .and_then(|v| v.as_i64())
+            .unwrap_or(0);
+        let current = db.current_version(page_id)?;
+        let proposals = match &current {
+            Some(cur) => db
+                .proposals(run.id)?
+                .into_iter()
+                .map(|p| correction::view(p, cur))
+                .collect(),
+            None => vec![],
+        };
+        let dropped = db
+            .run_usage(run.id)?
+            .and_then(|u| u.get("dropped").cloned())
+            .and_then(|d| serde_json::from_value(d).ok())
+            .unwrap_or_default();
+        Ok(Some(Corrections {
+            base_version_id,
+            current_version_id: current.map(|c| c.id),
+            proposals,
+            run,
+            dropped,
+        }))
+    })
+    .await
+}
+
+#[tauri::command]
+pub async fn apply_corrections(
+    state: State<'_, AppState>,
+    page_id: i64,
+    run_id: i64,
+    accepted: Vec<i64>,
+) -> Result<correction::ApplyReport> {
+    let db = state.db.clone();
+    blocking(move || correction::apply(&db, page_id, run_id, &accepted)).await
 }
 
 #[tauri::command]
