@@ -177,3 +177,116 @@ fn live_claude_correction() {
     }
     assert!(out.iter().all(|c| *c < 0.01));
 }
+
+/// Tiling on a tall page: six test pages stacked, whole vs strips.
+#[test]
+#[ignore]
+fn live_claude_tiling() {
+    use akkhara_lib::tiling;
+    use image::GenericImageView;
+    // A long chat screenshot: the same chat 8 times (repeated timestamps too).
+    let ids = ["15-screen-chat"; 8];
+    let imgs: Vec<_> = ids
+        .iter()
+        .map(|id| prep::load_oriented(&testset().join(format!("pages/{id}.png"))).unwrap())
+        .collect();
+    let w = imgs.iter().map(|i| i.width()).max().unwrap();
+    let h: u32 = imgs.iter().map(|i| i.height()).sum();
+    let mut tall = image::RgbaImage::from_pixel(w, h, image::Rgba([255, 255, 255, 255]));
+    let mut y = 0;
+    for i in &imgs {
+        image::imageops::overlay(&mut tall, &i.to_rgba8(), 0, y as i64);
+        y += i.height();
+    }
+    let gt: String = ids
+        .iter()
+        .map(|id| {
+            std::fs::read_to_string(testset().join(format!("gt/{id}.txt")))
+                .unwrap()
+                .replace("\r\n", "\n")
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let dir = tempfile::tempdir().unwrap();
+    let full = dir.path().join("tall.png");
+    let tall = image::DynamicImage::ImageRgba8(tall);
+    // "Before": how the page was prepared without tiling (capped at 3000 px).
+    let flat = dir.path().join("flat.png");
+    prep::apply(
+        tall.clone(),
+        &PrepSettings {
+            tiles: 0,
+            ..PrepSettings::enhance()
+        },
+    )
+    .save(&flat)
+    .unwrap();
+    prep::apply(
+        tall,
+        &PrepSettings {
+            tiles: tiling::AUTO,
+            ..PrepSettings::enhance()
+        },
+    )
+    .save(&full)
+    .unwrap();
+    let (fw, fh) = image::open(&full).unwrap().dimensions();
+    let n = tiling::tile_count(tiling::AUTO, fw, fh);
+    println!("tall page {fw}x{fh}, auto tiles = {n}");
+    let p = Claude {
+        override_path: None,
+    };
+    let score = |t: akkhara_lib::transcript::Transcription| {
+        100.0
+            * grapheme::cer(
+                &gt,
+                &blocks_to_text(&normalize_blocks(&t.blocks, Level::Full).blocks),
+            )
+    };
+
+    let (flw, flh) = image::open(&flat).unwrap().dimensions();
+    let whole = providers::transcribe(&p, &sonnet(&flat), &AtomicBool::new(false))
+        .unwrap()
+        .transcription
+        .unwrap();
+    println!("whole page ({flw}x{flh}): CER {:.2}%", score(whole));
+
+    let img = image::open(&full).unwrap();
+    let mut parts = Vec::new();
+    for (i, (y0, y1)) in tiling::strips(fh, n).into_iter().enumerate() {
+        let path = dir.path().join(format!("s{i}.png"));
+        img.crop_imm(0, y0, fw, y1 - y0).save(&path).unwrap();
+        let t = providers::transcribe(&p, &sonnet(&path), &AtomicBool::new(false))
+            .unwrap()
+            .transcription
+            .unwrap();
+        parts.push(((y0 as f64 / fh as f64, y1 as f64 / fh as f64), t));
+    }
+    let merged = tiling::merge(parts);
+    let got: Vec<String> = merged.blocks.iter().map(|b| b.text.clone()).collect();
+    let want: Vec<&str> = gt.lines().collect();
+    println!("lines: got {} want {}", got.len(), want.len());
+    for (i, w) in want.iter().enumerate() {
+        if got.get(i).map(|g| g.as_str()) != Some(*w) {
+            println!(
+                "  first mismatch at {i}: got {:?} want {:?} next got {:?}",
+                got.get(i),
+                w,
+                got.get(i + 1)
+            );
+            break;
+        }
+    }
+    println!("{n} strips: CER {:.2}%", score(merged));
+}
+
+fn sonnet(img: &Path) -> StageRequest<'_> {
+    StageRequest {
+        image: img,
+        mode: "screenshot",
+        model: Some("sonnet"),
+        effort: None,
+        timeout: Duration::from_secs(400),
+        schema: providers::SCHEMA,
+    }
+}

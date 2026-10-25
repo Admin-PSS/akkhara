@@ -31,6 +31,8 @@ pub struct PrepSettings {
     /// Double the size when the page is narrower than 1600 px.
     pub upscale: bool,
     pub sharpen: bool,
+    /// Tiling: 0 = off (default), 1 = auto (tall pages only), 2..=6 strips.
+    pub tiles: u8,
 }
 
 impl Default for PrepSettings {
@@ -49,6 +51,7 @@ impl PrepSettings {
             contrast: 0.0,
             upscale: false,
             sharpen: false,
+            tiles: 0,
         }
     }
 
@@ -70,6 +73,8 @@ impl PrepSettings {
 
 /// Longest side of a prepared image; bigger pages are scaled down.
 pub const MAX_SIDE: u32 = 3000;
+/// Longest side of a tall page that will be cut into strips.
+pub const MAX_TALL_SIDE: u32 = 8000;
 
 /// Decode and apply EXIF orientation so the page is upright.
 pub fn load_oriented(path: &Path) -> Result<DynamicImage> {
@@ -143,9 +148,13 @@ pub fn apply(mut img: DynamicImage, s: &PrepSettings) -> DynamicImage {
     }
     let (w, h) = img.dimensions();
     let mut scale = if s.upscale && w < 1600 { 2.0 } else { 1.0 };
+    // Tall pages are transcribed in strips, so keep their resolution: the cap
+    // grows with the number of strips (up to the CLIs' 8000 px limit).
+    let strips = crate::tiling::tile_count(s.tiles, w, h) as f64;
+    let cap = (MAX_SIDE as f64 * strips).min(MAX_TALL_SIDE as f64);
     let longest = (w.max(h) as f64) * scale;
-    if longest > MAX_SIDE as f64 {
-        scale *= MAX_SIDE as f64 / longest;
+    if longest > cap {
+        scale *= cap / longest;
     }
     if (scale - 1.0f64).abs() > 1e-3 {
         let nw = ((w as f64 * scale).round() as u32).max(1);
@@ -193,6 +202,20 @@ mod tests {
         let big = DynamicImage::ImageRgb8(RgbImage::new(5000, 1000));
         assert_eq!(
             apply(big, &PrepSettings::enhance()).dimensions().0,
+            MAX_SIDE
+        );
+    }
+
+    #[test]
+    fn tall_pages_keep_resolution_only_when_tiled() {
+        let tall = DynamicImage::ImageRgb8(RgbImage::new(420, 3080));
+        let auto = PrepSettings {
+            tiles: crate::tiling::AUTO,
+            ..PrepSettings::enhance()
+        };
+        assert_eq!(apply(tall.clone(), &auto).dimensions(), (840, 6160));
+        assert_eq!(
+            apply(tall, &PrepSettings::enhance()).dimensions().1,
             MAX_SIDE
         );
     }

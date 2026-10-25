@@ -125,6 +125,11 @@ impl Storage {
 
     /// Prepared PNG for this image and settings, built once and cached.
     pub fn prepared(&self, image_file: &str, settings: &PrepSettings) -> Result<PathBuf> {
+        // Tiling does not change the image; keep it out of the cache key.
+        let settings = &PrepSettings {
+            tiles: 0,
+            ..settings.clone()
+        };
         let key =
             sha256_hex(format!("{image_file}|{}", serde_json::to_string(settings)?).as_bytes());
         let out = self
@@ -136,6 +141,37 @@ impl Storage {
             let mut buf = std::io::Cursor::new(Vec::new());
             img.write_to(&mut buf, ImageFormat::Png)?;
             write_atomic(&out, buf.get_ref())?;
+        }
+        Ok(out)
+    }
+
+    /// Cut a prepared image into overlapping horizontal strips (cached).
+    /// Returns each strip's file and its [y0, y1) as fractions of the page.
+    pub fn strips(&self, prepared: &Path, n: usize) -> Result<Vec<(PathBuf, f64, f64)>> {
+        let stem = prepared
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .ok_or_else(|| msg("bad path"))?;
+        let (_, h) = image::image_dimensions(prepared)?;
+        let rows = crate::tiling::strips(h, n);
+        let mut img = None;
+        let mut out = Vec::new();
+        for (i, (y0, y1)) in rows.into_iter().enumerate() {
+            let path = self
+                .root
+                .join("prepared")
+                .join(format!("{stem}-t{n}-{i}.png"));
+            if !path.exists() {
+                let full = match &img {
+                    Some(i) => i,
+                    None => img.insert(image::open(prepared)?),
+                };
+                let strip = full.crop_imm(0, y0, full.width(), y1 - y0);
+                let mut buf = std::io::Cursor::new(Vec::new());
+                strip.write_to(&mut buf, ImageFormat::Png)?;
+                write_atomic(&path, buf.get_ref())?;
+            }
+            out.push((path, y0 as f64 / h as f64, y1 as f64 / h as f64));
         }
         Ok(out)
     }
@@ -230,6 +266,27 @@ mod tests {
         for h in handles {
             h.join().unwrap().unwrap();
         }
+    }
+
+    #[test]
+    fn strips_overlap_and_cover_the_page() {
+        let app = tempfile::tempdir().unwrap();
+        let st = Storage::new(app.path()).unwrap();
+        let img = st.import_bytes(&png_bytes(300, 1200)).unwrap();
+        let prepared = st.prepared(&img.file, &PrepSettings::none()).unwrap();
+        let s = st.strips(&prepared, 3).unwrap();
+        assert_eq!(s.len(), 3);
+        assert_eq!((s[0].1, s[2].2), (0.0, 1.0));
+        assert!(s[1].1 < s[0].2);
+        let (w, h) = image::image_dimensions(&s[1].0).unwrap();
+        assert_eq!(w, 300);
+        assert!(h > 400 && h < 600);
+        // Same tiles setting or not, the prepared image is the same file.
+        let tiled = PrepSettings {
+            tiles: 3,
+            ..PrepSettings::none()
+        };
+        assert_eq!(st.prepared(&img.file, &tiled).unwrap(), prepared);
     }
 
     #[test]

@@ -13,6 +13,7 @@ use crate::db::{Db, Run, VersionMeta};
 use crate::normalize::{normalize_blocks, Level};
 use crate::providers::{self, OcrProvider, ProviderId, RunError, StageRequest};
 use crate::storage::Storage;
+use crate::tiling;
 use crate::transcript::Block;
 
 pub const WORKERS: usize = 2;
@@ -132,6 +133,56 @@ impl Jobs {
         }
         Ok(())
     }
+}
+
+/// Transcribe strip by strip (checking for cancel between strips) and merge.
+/// If any strip cannot be parsed, keep all raw text for review instead.
+fn transcribe_tiled(
+    provider: &dyn OcrProvider,
+    req: &StageRequest,
+    strips: &[(std::path::PathBuf, f64, f64)],
+    cancel: &AtomicBool,
+) -> Result<providers::StageResult, RunError> {
+    let mut parts = Vec::new();
+    let mut raws = Vec::new();
+    let mut notes = vec![format!(
+        "Transcribed in {} overlapping strips.",
+        strips.len()
+    )];
+    let mut usage = Vec::new();
+    for (i, (path, y0, y1)) in strips.iter().enumerate() {
+        if cancel.load(Ordering::SeqCst) {
+            return Err(RunError::Cancelled);
+        }
+        let r = providers::transcribe(
+            provider,
+            &StageRequest {
+                image: path,
+                ..*req
+            },
+            cancel,
+        )?;
+        notes.extend(
+            r.parse_notes
+                .iter()
+                .map(|n| format!("strip {}: {n}", i + 1)),
+        );
+        usage.push(r.usage);
+        raws.push(r.raw_text);
+        if let Some(t) = r.transcription {
+            parts.push(((*y0, *y1), t));
+        }
+    }
+    let transcription = (parts.len() == strips.len()).then(|| tiling::merge(parts));
+    Ok(providers::StageResult {
+        transcription,
+        parse_notes: notes,
+        raw_text: raws.join(
+            "
+",
+        ),
+        usage: serde_json::Value::Array(usage),
+    })
 }
 
 /// Stage D: ask for proposals against the version recorded at queue time.
@@ -258,7 +309,19 @@ fn process(
         req.schema = providers::CORRECT_SCHEMA;
         return correct_run(db, &*provider, &req, &run, cancel, finish);
     }
-    let result = providers::transcribe(&*provider, &req, cancel);
+    let tiles = image::image_dimensions(&image)
+        .map(|(w, h)| tiling::tile_count(run.prep.tiles, w, h))
+        .unwrap_or(1);
+    let result = if tiles > 1 {
+        match storage.strips(&image, tiles) {
+            Ok(strips) => transcribe_tiled(&*provider, &req, &strips, cancel),
+            Err(e) => Err(RunError::Failed(format!(
+                "Could not cut the page into strips: {e}"
+            ))),
+        }
+    } else {
+        providers::transcribe(&*provider, &req, cancel)
+    };
     if cancel.load(Ordering::SeqCst) {
         return finish("cancelled", None, None);
     }

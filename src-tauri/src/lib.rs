@@ -9,6 +9,7 @@ pub mod prep;
 pub mod providers;
 pub mod service;
 pub mod storage;
+pub mod tiling;
 pub mod transcript;
 pub mod zawgyi;
 
