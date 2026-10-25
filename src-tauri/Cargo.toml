@@ -16,6 +16,7 @@ base64 = "0.22"
 chrono = "0.4"
 hex = "0.4"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "tiff", "gif", "bmp"] }
+pdfium-render = "0.9.4"
 regex = "1"
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
@@ -27,6 +28,7 @@ tempfile = "3"
 thiserror = "2"
 unicode-normalization = "0.1"
 unicode-segmentation = "1"
+zip = { version = "9.1.0", default-features = false, features = ["deflate"] }
 
 [dev-dependencies]
 tempfile = "3"

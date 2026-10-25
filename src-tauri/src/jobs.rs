@@ -22,8 +22,17 @@ pub const RUN_TIMEOUT: Duration = Duration::from_secs(600);
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Event {
-    RunUpdated { run: Box<Run> },
-    PageUpdated { page_id: i64 },
+    RunUpdated {
+        run: Box<Run>,
+    },
+    PageUpdated {
+        page_id: i64,
+    },
+    ImportProgress {
+        project_id: i64,
+        done: usize,
+        total: usize,
+    },
 }
 
 pub type Emit = Arc<dyn Fn(Event) + Send + Sync>;

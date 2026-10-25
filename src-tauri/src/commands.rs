@@ -23,6 +23,9 @@ pub struct AppState {
     pub db: Arc<Db>,
     pub storage: Arc<Storage>,
     pub jobs: Jobs,
+    pub emit: crate::jobs::Emit,
+    /// Folders to look for the bundled PDFium library.
+    pub pdfium_dirs: Vec<PathBuf>,
 }
 
 pub fn provider(db: &Db, id: ProviderId) -> Box<dyn OcrProvider> {
@@ -158,6 +161,59 @@ pub async fn import_files(
                 }),
             }
         }
+        Ok(report)
+    })
+    .await
+}
+
+/// Import a PDF: one page per PDF page, rendered at `dpi`. Progress is
+/// reported with `import_progress` events. The PDF itself is only read.
+#[tauri::command]
+pub async fn import_pdf(
+    state: State<'_, AppState>,
+    project_id: i64,
+    path: String,
+    dpi: u32,
+) -> Result<ImportReport> {
+    let (db, st, emit, dirs) = (
+        state.db.clone(),
+        state.storage.clone(),
+        state.emit.clone(),
+        state.pdfium_dirs.clone(),
+    );
+    blocking(move || {
+        let pdfium = crate::pdf::load(&dirs)?;
+        let src = PathBuf::from(&path);
+        let name = src
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_else(|| path.clone());
+        let prep = default_prep(&db);
+        let mut report = ImportReport {
+            added: vec![],
+            errors: vec![],
+        };
+        crate::pdf::render_pages(&pdfium, &src, dpi, |i, total, img| {
+            let mut png = std::io::Cursor::new(Vec::new());
+            img.write_to(&mut png, image::ImageFormat::Png)?;
+            let label = format!("{name} — p. {}", i + 1);
+            match st
+                .import_bytes(png.get_ref())
+                .and_then(|s| db.add_page(project_id, &s, Some(&path), &label, &prep))
+            {
+                Ok(id) => report.added.push(id),
+                Err(e) => report.errors.push(ImportError {
+                    name: label,
+                    error: e.to_string(),
+                }),
+            }
+            emit(crate::jobs::Event::ImportProgress {
+                project_id,
+                done: i + 1,
+                total,
+            });
+            Ok(())
+        })?;
         Ok(report)
     })
     .await
@@ -531,9 +587,36 @@ pub async fn export_txt(
     project_id: i64,
     path: String,
     page_breaks: bool,
+    zawgyi: bool,
 ) -> Result<()> {
     let db = state.db.clone();
-    blocking(move || service::export_txt(&db, project_id, Path::new(&path), page_breaks)).await
+    blocking(move || service::export_txt(&db, project_id, Path::new(&path), page_breaks, zawgyi))
+        .await
+}
+
+#[tauri::command]
+pub async fn export_docx(
+    state: State<'_, AppState>,
+    project_id: i64,
+    path: String,
+    page_breaks: bool,
+    font: String,
+) -> Result<()> {
+    let db = state.db.clone();
+    blocking(move || service::export_docx(&db, project_id, Path::new(&path), page_breaks, &font))
+        .await
+}
+
+/// Unicode → Zawgyi (for "copy as Zawgyi"). Unicode stays the stored form.
+#[tauri::command]
+pub async fn to_zawgyi(text: String) -> Result<String> {
+    blocking(move || Ok(crate::zawgyi::unicode_to_zawgyi(&text))).await
+}
+
+/// Zawgyi → Unicode, only when the user asks (e.g. text they pasted).
+#[tauri::command]
+pub async fn from_zawgyi(text: String) -> Result<String> {
+    blocking(move || Ok(crate::zawgyi::zawgyi_to_unicode(&text))).await
 }
 
 // ---- settings

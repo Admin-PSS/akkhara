@@ -1,10 +1,12 @@
 pub mod commands;
 pub mod correction;
 pub mod db;
+pub mod docx;
 pub mod error;
 pub mod grapheme;
 pub mod jobs;
 pub mod normalize;
+pub mod pdf;
 pub mod prep;
 pub mod providers;
 pub mod service;
@@ -35,8 +37,14 @@ pub fn run() {
             });
             let pdb = db.clone();
             let provider_for: jobs::ProviderFor = Arc::new(move |id| commands::provider(&pdb, id));
-            let jobs = jobs::Jobs::start(db.clone(), storage.clone(), provider_for, emit);
-            app.manage(AppState { db, storage, jobs });
+            let jobs = jobs::Jobs::start(db.clone(), storage.clone(), provider_for, emit.clone());
+            app.manage(AppState {
+                db,
+                storage,
+                jobs,
+                emit,
+                pdfium_dirs: pdf::search_dirs(app.path().resource_dir().ok()),
+            });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -47,6 +55,7 @@ pub fn run() {
             commands::delete_project,
             commands::list_pages,
             commands::import_files,
+            commands::import_pdf,
             commands::import_image_data,
             commands::delete_page,
             commands::page_image,
@@ -68,6 +77,9 @@ pub fn run() {
             commands::page_text,
             commands::project_text,
             commands::export_txt,
+            commands::export_docx,
+            commands::to_zawgyi,
+            commands::from_zawgyi,
             commands::get_settings,
             commands::set_setting,
         ])

@@ -87,24 +87,60 @@ pub fn project_text(db: &Db, project_id: i64, page_breaks: bool) -> Result<Strin
     Ok(parts.join(if page_breaks { "\n\u{000C}\n" } else { "\n\n" }))
 }
 
-/// Write UTF-8 text to a path the user chose. Never overwrites an image the
-/// user imported from.
-pub fn export_txt(db: &Db, project_id: i64, path: &Path, page_breaks: bool) -> Result<()> {
+/// Exports never overwrite a file the user imported from.
+fn guard_target(db: &Db, path: &Path) -> Result<()> {
     if path.exists() {
         let target = std::fs::canonicalize(path)?;
         for src in db.source_paths()? {
             if std::fs::canonicalize(&src).is_ok_and(|s| s == target) {
                 return Err(msg(
-                    "That file is one of your original images; choose another name.",
+                    "That file is one of your original files; choose another name.",
                 ));
             }
         }
     }
+    Ok(())
+}
+
+/// Write the project as UTF-8 text to a path the user chose. `zawgyi`
+/// writes a Zawgyi copy for legacy systems (Unicode stays the source).
+pub fn export_txt(
+    db: &Db,
+    project_id: i64,
+    path: &Path,
+    page_breaks: bool,
+    zawgyi: bool,
+) -> Result<()> {
+    guard_target(db, path)?;
     let mut text = project_text(db, project_id, page_breaks)?;
+    if zawgyi {
+        text = crate::zawgyi::unicode_to_zawgyi(&text);
+    }
     if !text.ends_with('\n') {
         text.push('\n');
     }
     std::fs::write(path, text)?;
+    Ok(())
+}
+
+/// Write the project as .docx: one section per page, headings preserved,
+/// Burmese runs in `font`.
+pub fn export_docx(
+    db: &Db,
+    project_id: i64,
+    path: &Path,
+    page_breaks: bool,
+    font: &str,
+) -> Result<()> {
+    guard_target(db, path)?;
+    let mut pages = Vec::new();
+    for p in db.list_pages(project_id)? {
+        if let Some(v) = db.current_version(p.id)? {
+            pages.push(v.blocks);
+        }
+    }
+    let bytes = crate::docx::build(&db.project_name(project_id)?, &pages, font, page_breaks)?;
+    std::fs::write(path, bytes)?;
     Ok(())
 }
 
@@ -216,7 +252,7 @@ mod tests {
         let (db, project, _, _) = setup();
         let dir = tempfile::tempdir().unwrap();
         let out = dir.path().join("out.txt");
-        export_txt(&db, project, &out, false).unwrap();
+        export_txt(&db, project, &out, false, false).unwrap();
         assert_eq!(std::fs::read_to_string(&out).unwrap(), "ဗုဒ္ဓံ သရဏံ\nဓမ္မံ သရဏံ\n");
 
         // Pretend the user imported this very file, then try to export over it.
@@ -236,7 +272,18 @@ mod tests {
             &PrepSettings::none(),
         )
         .unwrap();
-        assert!(export_txt(&db, project, &orig, false).is_err());
+        assert!(export_txt(&db, project, &orig, false, false).is_err());
+        assert!(export_docx(&db, project, &orig, false, "Padauk").is_err());
+        assert_eq!(std::fs::read(&orig).unwrap(), b"img");
+
+        // Zawgyi copy round-trips back to the same Unicode text.
+        let zg = dir.path().join("zg.txt");
+        export_txt(&db, project, &zg, false, true).unwrap();
+        let back = crate::zawgyi::zawgyi_to_unicode(&std::fs::read_to_string(&zg).unwrap());
+        assert_eq!(back, "ဗုဒ္ဓံ သရဏံ\nဓမ္မံ သရဏံ\n");
+        let docx = dir.path().join("out.docx");
+        export_docx(&db, project, &docx, true, "Noto Sans Myanmar").unwrap();
+        assert_eq!(&std::fs::read(&docx).unwrap()[..2], b"PK");
         assert_eq!(std::fs::read(&orig).unwrap(), b"img");
     }
 }
