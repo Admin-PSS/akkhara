@@ -127,11 +127,41 @@ fn myanmar_chars(text: &str) -> usize {
 
 /// Confident decision for one piece of text: high probability, enough
 /// evidence, and conversion would actually change something (if it would
-/// not, the encoding does not matter).
+/// not, the encoding does not matter) without breaking it.
 pub fn is_zawgyi(text: &str) -> bool {
     myanmar_chars(text) >= MIN_CHARS
         && zawgyi_probability(text) > THRESHOLD
-        && zawgyi_to_unicode(text) != text
+        && converts_cleanly(text)
+}
+
+/// Can U+1031 (ေ) follow this character in well-formed Unicode? It sits
+/// after its consonant (stacked or with medials), never after an asat, a
+/// vowel sign, a space or the start of the text.
+fn e_may_follow(c: char) -> bool {
+    matches!(c as u32,
+        0x1000..=0x102A | 0x103B..=0x103F | 0x104E | 0x1050..=0x1055 | 0x105A..=0x105D
+        | 0x1061 | 0x1065..=0x1066 | 0x106E..=0x1070 | 0x1075..=0x1081 | 0x108E)
+}
+
+fn misplaced_e(text: &str) -> usize {
+    let mut prev = None;
+    let mut n = 0;
+    for c in text.chars() {
+        if c == '\u{1031}' && !prev.is_some_and(e_may_follow) {
+            n += 1;
+        }
+        prev = Some(c);
+    }
+    n
+}
+
+/// Conversion changes something and does not leave the text less
+/// well-formed. Real Zawgyi read as Unicode has ေ before its consonant, so
+/// converting fixes it; valid Unicode such as မေတ္တာ, which the detector can
+/// take for Zawgyi (္ is Zawgyi's asat), would come out broken (မတ်ေတာ).
+fn converts_cleanly(text: &str) -> bool {
+    let out = zawgyi_to_unicode(text);
+    out != text && misplaced_e(&out) <= misplaced_e(text)
 }
 
 /// Per-block decisions using page context: a block converts if it is
@@ -142,8 +172,7 @@ pub fn zawgyi_blocks(texts: &[&str]) -> Vec<bool> {
     texts
         .iter()
         .map(|t| {
-            is_zawgyi(t)
-                || (page_is_zawgyi && zawgyi_probability(t) > 0.5 && zawgyi_to_unicode(t) != *t)
+            is_zawgyi(t) || (page_is_zawgyi && zawgyi_probability(t) > 0.5 && converts_cleanly(t))
         })
         .collect()
 }
@@ -301,6 +330,17 @@ mod tests {
         // A short Unicode word the detector leans Zawgyi on is not flagged.
         assert!(zawgyi_probability("ဘာသာစကား") > THRESHOLD);
         assert!(!is_zawgyi("ဘာသာစကား"));
+    }
+
+    #[test]
+    fn unicode_that_conversion_would_break_is_not_zawgyi() {
+        // Found on a handwriting page: ္ reads as Zawgyi's asat.
+        assert!(zawgyi_probability("မေတ္တာပို၍") > THRESHOLD);
+        assert!(!is_zawgyi("မေတ္တာပို၍"));
+        assert_eq!(zawgyi_blocks(&["မေတ္တာပို၍"]), vec![false]);
+        // Real Zawgyi still converts.
+        let zg = unicode_to_zawgyi("မေတ္တာ ကရုဏာ မုဒိတာ ဥပေက္ခာ တရားလေးပါး");
+        assert!(is_zawgyi(&zg));
     }
 
     #[test]
