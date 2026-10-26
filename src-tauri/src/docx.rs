@@ -12,7 +12,7 @@ use crate::transcript::{Block, BlockKind};
 /// so it is the default; Noto Sans Myanmar and Padauk are free to install.
 pub const FONTS: [&str; 3] = ["Myanmar Text", "Noto Sans Myanmar", "Padauk"];
 
-fn esc(s: &str) -> String {
+pub(crate) fn esc(s: &str) -> String {
     let mut o = String::with_capacity(s.len());
     for c in s.chars() {
         match c {

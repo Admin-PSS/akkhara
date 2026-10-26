@@ -15,17 +15,26 @@ import { useT } from "../lib/i18n";
 function Modal({
 	title,
 	onClose,
+	busy = false,
 	children,
-}: { title: string; onClose: () => void; children: ReactNode }) {
+}: {
+	title: string;
+	onClose: () => void;
+	/** Work is running: busy cursor, and the dialog cannot be dismissed. */
+	busy?: boolean;
+	children: ReactNode;
+}) {
+	const close = busy ? () => {} : onClose;
 	return (
 		// biome-ignore lint/a11y/useKeyWithClickEvents: Escape is handled on the dialog; this is the backdrop
-		<div className="overlay" onClick={onClose}>
+		<div className={busy ? "overlay busy" : "overlay"} onClick={close}>
 			<dialog
 				open
 				className="dialog"
 				aria-label={title}
+				aria-busy={busy}
 				onClick={(e) => e.stopPropagation()}
-				onKeyDown={(e) => e.key === "Escape" && onClose()}
+				onKeyDown={(e) => e.key === "Escape" && close()}
 			>
 				<h2>{title}</h2>
 				{children}
@@ -86,7 +95,7 @@ export function PdfDialog({
 	);
 }
 
-type Format = "txt" | "txt_zawgyi" | "docx" | "pdf";
+type Format = "txt" | "txt_zawgyi" | "docx" | "pdf" | "epub";
 
 export function ExportDialog({
 	projectId,
@@ -112,9 +121,13 @@ export function ExportDialog({
 		(settings["export.content"] as Content) || "transcript",
 	);
 	const direction = (settings["translate.direction"] as Direction) || "my-en";
+	const [busy, setBusy] = useState(false);
 
 	const run = async () => {
-		const ext = format === "docx" ? "docx" : format === "pdf" ? "pdf" : "txt";
+		const ext =
+			format === "docx" || format === "pdf" || format === "epub"
+				? format
+				: "txt";
 		const suffix =
 			(format === "txt_zawgyi" ? " (Zawgyi)" : "") +
 			(content === "transcript"
@@ -124,16 +137,19 @@ export function ExportDialog({
 			defaultPath: `${name}${suffix}.${ext}`,
 			filters: [
 				{
-					name: ext === "docx" ? "Word" : ext === "pdf" ? "PDF" : "Text",
+					name: { docx: "Word", pdf: "PDF", epub: "EPUB", txt: "Text" }[ext],
 					extensions: [ext],
 				},
 			],
 		});
 		if (!path) return;
+		setBusy(true);
 		try {
 			setSetting("export.content", content);
 			if (format === "pdf") {
 				await api.exportPdf(projectId, path);
+			} else if (format === "epub") {
+				await api.exportEpub(projectId, path);
 			} else if (format === "docx") {
 				setSetting("export.font", font);
 				await api.exportDocx(
@@ -158,73 +174,90 @@ export function ExportDialog({
 			onClose();
 		} catch (e) {
 			notify(errorText(e), true);
+		} finally {
+			setBusy(false);
 		}
 	};
 
 	return (
-		<Modal title={t("export.menu")} onClose={onClose}>
-			<label className="row" style={{ marginBottom: 8 }}>
-				{t("export.content")}
-				<select
-					value={content}
-					onChange={(e) => setContent(e.target.value as Content)}
-				>
-					<option value="transcript">{t("export.transcript")}</option>
-					<option value="translation">
-						{t("export.translation")} (
-						{direction === "my-en" ? t("tr.myEn") : t("tr.enMy")})
-					</option>
-					<option value="both">{t("export.both")}</option>
-				</select>
-			</label>
-			{(["txt", "txt_zawgyi", "docx", "pdf"] as Format[]).map((f) => (
-				<label key={f} className="row" style={{ padding: "3px 0" }}>
-					<input
-						type="radio"
-						name="format"
-						checked={format === f}
-						onChange={() => setFormat(f)}
-					/>
-					{t(
-						(
-							{
-								txt: "export.txt",
-								txt_zawgyi: "export.txtZawgyi",
-								docx: "export.docx",
-								pdf: "export.pdf",
-							} as const
-						)[f],
-					)}
+		<Modal title={t("export.menu")} onClose={onClose} busy={busy}>
+			<fieldset className="plain" disabled={busy}>
+				<label className="row" style={{ marginBottom: 8 }}>
+					{t("export.content")}
+					<select
+						value={content}
+						onChange={(e) => setContent(e.target.value as Content)}
+					>
+						<option value="transcript">{t("export.transcript")}</option>
+						<option value="translation">
+							{t("export.translation")} (
+							{direction === "my-en" ? t("tr.myEn") : t("tr.enMy")})
+						</option>
+						<option value="both">{t("export.both")}</option>
+					</select>
 				</label>
-			))}
-			{format === "pdf" && <p className="small muted">{t("export.pdfHint")}</p>}
-			{format === "docx" && (
-				<div style={{ marginTop: 8 }}>
-					<label className="row">
-						{t("export.font")}
-						<select value={font} onChange={(e) => setFont(e.target.value)}>
-							{DOCX_FONTS.map((f) => (
-								<option key={f} value={f}>
-									{f}
-								</option>
-							))}
-						</select>
+				{(["txt", "txt_zawgyi", "docx", "pdf", "epub"] as Format[]).map((f) => (
+					<label key={f} className="row" style={{ padding: "3px 0" }}>
+						<input
+							type="radio"
+							name="format"
+							checked={format === f}
+							onChange={() => setFormat(f)}
+						/>
+						{t(
+							(
+								{
+									txt: "export.txt",
+									txt_zawgyi: "export.txtZawgyi",
+									docx: "export.docx",
+									pdf: "export.pdf",
+									epub: "export.epub",
+								} as const
+							)[f],
+						)}
 					</label>
-					<p className="small muted">{t("export.fontHint")}</p>
+				))}
+				{format === "pdf" && (
+					<p className="small muted">{t("export.pdfHint")}</p>
+				)}
+				{format === "epub" && (
+					<p className="small muted">{t("export.epubHint")}</p>
+				)}
+				{format === "docx" && (
+					<div style={{ marginTop: 8 }}>
+						<label className="row">
+							{t("export.font")}
+							<select value={font} onChange={(e) => setFont(e.target.value)}>
+								{DOCX_FONTS.map((f) => (
+									<option key={f} value={f}>
+										{f}
+									</option>
+								))}
+							</select>
+						</label>
+						<p className="small muted">{t("export.fontHint")}</p>
+					</div>
+				)}
+				<div className="row" style={{ marginTop: 12 }}>
+					<span className="small muted">
+						{pageBreaks ? `✓ ${t("ws.pageBreaks")}` : ""}
+					</span>
+					<div className="grow" />
+					<button type="button" onClick={onClose}>
+						{t("common.cancel")}
+					</button>
+					<button type="button" className="primary" onClick={run}>
+						{busy ? (
+							<>
+								<span className="spinner" aria-hidden="true" />
+								{t("export.saving")}
+							</>
+						) : (
+							t("export.save")
+						)}
+					</button>
 				</div>
-			)}
-			<div className="row" style={{ marginTop: 12 }}>
-				<span className="small muted">
-					{pageBreaks ? `✓ ${t("ws.pageBreaks")}` : ""}
-				</span>
-				<div className="grow" />
-				<button type="button" onClick={onClose}>
-					{t("common.cancel")}
-				</button>
-				<button type="button" className="primary" onClick={run}>
-					{t("export.save")}
-				</button>
-			</div>
+			</fieldset>
 		</Modal>
 	);
 }

@@ -194,6 +194,40 @@ pub fn export_pdf(
     Ok(())
 }
 
+/// Fixed-layout EPUB of the whole project: each page image as it was
+/// imported (rotation and crop applied, no enhancement), at its own size,
+/// with the current transcript as transparent, selectable text.
+pub fn export_epub(
+    db: &Db,
+    storage: &crate::storage::Storage,
+    project_id: i64,
+    path: &Path,
+) -> Result<()> {
+    guard_target(db, path)?;
+    let (mut pages, mut langs) = (Vec::new(), Vec::new());
+    for p in db.list_pages(project_id)? {
+        let geometry = crate::prep::PrepSettings {
+            rotate: p.prep.rotate,
+            crop: p.prep.crop,
+            ..crate::prep::PrepSettings::none()
+        };
+        let image = crate::prep::apply(
+            crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
+            &geometry,
+        );
+        let (blocks, seen) = db
+            .current_version(p.id)?
+            .map(|v| (v.blocks, v.meta.page_language))
+            .unwrap_or_default();
+        pages.push(crate::searchable::PageInput { image, blocks });
+        langs.push(seen);
+    }
+    let modified = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
+    let bytes = crate::epub::build(&db.project_name(project_id)?, &modified, &pages, &langs)?;
+    std::fs::write(path, bytes)?;
+    Ok(())
+}
+
 /// The user edits a translation: a new translation row marked edited
 /// (kept on later runs for the same source text).
 pub fn save_translation(

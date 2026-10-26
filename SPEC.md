@@ -241,6 +241,7 @@ referenced.
 | `.docx` | Yes | Embedded Myanmar font name, headings preserved. |
 | Zawgyi copy | Yes | For legacy systems; Unicode stays the source of truth. |
 | Searchable PDF | Later | Invisible text layer over page images, positioned from regions; needs reliable region data. |
+| Fixed-layout EPUB | Yes (added 2026-10-26 on request) | EPUB 3 `pre-paginated`, one EPUB page per project page at its own image size, never split or paired (`rendition:spread none`). Transparent selectable text over each page image, positioned from regions; contents from headings. No embedded font. The only ebook format besides PDF. |
 
 ## 10. Phases
 

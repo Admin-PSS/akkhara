@@ -564,6 +564,8 @@ export const api = {
 	newChat: (projectId: number) => invoke<number>("new_chat", { projectId }),
 	exportPdf: (projectId: number, path: string) =>
 		invoke<void>("export_pdf", { projectId, path }),
+	exportEpub: (projectId: number, path: string) =>
+		invoke<void>("export_epub", { projectId, path }),
 	evalStart: (
 		folder: string,
 		providerId: ProviderId,

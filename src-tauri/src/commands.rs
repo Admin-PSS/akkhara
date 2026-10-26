@@ -714,6 +714,13 @@ pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: Strin
     .await
 }
 
+/// Fixed-layout EPUB: original page images with selectable transparent text.
+#[tauri::command]
+pub async fn export_epub(state: State<'_, AppState>, project_id: i64, path: String) -> Result<()> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || service::export_epub(&db, &st, project_id, Path::new(&path))).await
+}
+
 // ---- test-set evaluation (dev tools, SPEC §11)
 
 /// Start evaluating a test-set folder in the background. Progress and the

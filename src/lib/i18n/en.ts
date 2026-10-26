@@ -151,6 +151,7 @@ export const en = {
 		"Readers need this font installed. Myanmar Text comes with Windows.",
 	"export.copyZawgyi": "Copy all as Zawgyi",
 	"export.save": "Save…",
+	"export.saving": "Exporting…",
 	"prep.tiles": "Strips",
 	"prep.tilesOff": "Off",
 	"prep.tilesAuto": "Auto (tall pages)",
@@ -252,6 +253,9 @@ export const en = {
 	"export.pdf": "Searchable PDF (.pdf)",
 	"export.pdfHint":
 		"Page images with the transcript as invisible text you can search and copy. The text sits on the right paragraph, not always on the exact word.",
+	"export.epub": "EPUB, original pages (.epub)",
+	"export.epubHint":
+		"Fixed-layout EPUB: every page keeps its original look and size, with the transcript as invisible text you can search, select and copy. The text sits on the right paragraph, not always on the exact word.",
 	"ev.title": "Evaluate a test set",
 	"ev.open": "Developer: evaluate test set",
 	"ev.choose": "Choose folder…",

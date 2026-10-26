@@ -187,3 +187,20 @@ pages, before changing defaults.
 - **Licensing:** publisher and bundle identifier (SPEC §12).
 - Searchable PDF placement is block-level; word-level needs a layout
   detector (SPEC §12 question, still open).
+
+## Addendum 2026-10-26: fixed-layout EPUB export
+
+- Done: `src-tauri/src/epub.rs`, `export_epub` command, new option in the export
+  dialog (en/my strings). TXT, DOCX and PDF exports are unchanged.
+- Fixed with it: Zawgyi detection took valid Unicode `မေတ္တာပို၍` for Zawgyi
+  (found by the new handwriting ground truth). Conversion is now refused when
+  it would leave `ေ` in an impossible position (`zawgyi::converts_cleanly`).
+- Verified: 5 unit tests (mimetype, page sizes, spread none, Burmese text and
+  escaping, contents); all Rust tests and clippy, `bun run check`, bun tests.
+  A sample from the two handwriting photos opens in calibre 8.11 (`ebook-meta`,
+  `ebook-convert` to text: page text intact) and renders in Chromium with
+  invisible, selectable text.
+- Language: each page is tagged with the language the transcription saw
+  (`page_language`), the book with the most common one; Burmese by default.
+- Open: `epubcheck` not run (no Java on this machine); not yet tried on a real
+  project export or in calibre's viewer by hand.

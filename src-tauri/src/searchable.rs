@@ -25,7 +25,7 @@ fn pdf_err(e: PdfiumError) -> crate::error::AppError {
     msg(format!("PDF error: {e:?}"))
 }
 
-fn jpeg(img: &DynamicImage) -> Result<Vec<u8>> {
+pub(crate) fn jpeg(img: &DynamicImage) -> Result<Vec<u8>> {
     let mut out = Cursor::new(Vec::new());
     let rgb = DynamicImage::ImageRgb8(img.to_rgb8());
     image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, JPEG_QUALITY)

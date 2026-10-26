@@ -4,6 +4,7 @@ pub mod correction;
 pub mod crosscheck;
 pub mod db;
 pub mod docx;
+pub mod epub;
 pub mod error;
 pub mod eval;
 pub mod grapheme;
@@ -89,6 +90,7 @@ pub fn run() {
             commands::export_txt,
             commands::export_docx,
             commands::export_pdf,
+            commands::export_epub,
             commands::eval_start,
             commands::eval_cancel,
             commands::eval_reports,
