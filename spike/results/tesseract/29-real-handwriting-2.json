@@ -1,0 +1,17 @@
+{
+  "page": "29-real-handwriting-2",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "Q2009Ors\r\n\r\nTI QO\r\nယာနုမှတ်တိုင်\r\nရိင်ဲစေမယ်`\r\nခ္ယန္ညေစယ် စူး\r\n၀ ထဲ့ဏ်ဝိုက်ဝူးဝေ့\r\n၈ရွှေခြြေတလစမ်းနာတွက်\r\nခရီး က်တုဒာခါ\r\nတွဃ်တာတုသူၤဖယ်ခါတဲ လူ\r\nစာနှာဇာသျ« MVHS\r\nကဆမ aS\r\nBQHM Bod\r\nSoion Foss\r\nCRRAHOMH OU .. 19\r\non ဒ ပေမယ်.\r\nရင်က ဇဗျာတပုဒ်နဲ့\r\n%ဝဏိုချတ်ဖောင်ဧယင်း\r\nန၂ဘငအဖင်း\r\nစောင်း ရောင်း လ်း တွေကို\r\n၃ပေကာန္ကံ ရှောင်ထွက်\r\nခံဃယူခု၂က်ကို့3+သက်သွင်း\r\nU2 EAWVBERSE VOD ...00\r\n\r\n၈ ရဲရဲဆုဂ် ORE\r\nမာနုမွတ်တိုင်\r\nယို စေဝဲ\r\nဒီမွာနရဲ့တယ်`\r\nSign Goins\r\nခွမွာကြေရဲ့တယ် ... ၈\r\n\r\nစ\r\n\r\n+\r\n\r\n:\r\n\r\n~\r\n\r\nသ့ဆတ် ကျော်\r\n\r\nXK oll\r\n\r\n1",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 2227,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

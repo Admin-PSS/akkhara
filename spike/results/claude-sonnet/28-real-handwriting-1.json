@@ -1,0 +1,126 @@
+{
+  "page": "28-real-handwriting-1",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "<၁၈>\nပလေတိုနစ်ချစ်ခြင်း < Ptalonic Love >\nပလက်ဝမ်းဆီ ပဋိအချစ်တကား သွေးသားမဆော် ကျွေး ၊ ဓ ဖော်တို့ တကျာမကို မေတ္တာနို့ကျ ရာသက်ပန်တိုင် ချစ်မကျိုးငိုက် ခန္တာရိုက်လဲ မပေါင်းဘိုက်ပဲ သန့်စင်မှန်မြတ် ခွဲလန်းတဝဲ၏ ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "other",
+        "text": "<၁၈>",
+        "region": {
+          "x": 0.34,
+          "y": 0.03,
+          "w": 0.15,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 1,
+            "end": 3,
+            "alternatives": [
+              "၁၁",
+              "၁၆",
+              "၁၃"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "heading",
+        "text": "ပလေတိုနစ်ချစ်ခြင်း < Ptalonic Love >",
+        "region": {
+          "x": 0.21,
+          "y": 0.09,
+          "w": 0.52,
+          "h": 0.12
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 16,
+            "alternatives": [
+              "ပလေတိုနစ်ချစ်ခြင်း"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ပလက်ဝမ်းဆီ ပဋိအချစ်တကား သွေးသားမဆော် ကျွေး ၊ ဓ ဖော်တို့ တကျာမကို မေတ္တာနို့ကျ ရာသက်ပန်တိုင် ချစ်မကျိုးငိုက် ခန္တာရိုက်လဲ မပေါင်းဘိုက်ပဲ သန့်စင်မှန်မြတ် ခွဲလန်းတဝဲ၏ ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.3,
+          "w": 0.3,
+          "h": 0.65
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 300,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Handwritten poem, heavily ambiguous letterforms; body text is a low-confidence best guess."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 9932,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.030382,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5887,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 683,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5887,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 683,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 5887,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5887
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 8242
+  }
+}

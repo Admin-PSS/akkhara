@@ -6,27 +6,27 @@ Grapheme CER (UAX #29 clusters, NFC). **CER** ignores whitespace; **CER+ws** col
 
 | Config | Pages | Failed | Needs review | Tool calls | CER | CER+ws | Median time |
 |---|---|---|---|---|---|---|---|
-| `claude-opus` (claude opus) | 27 | 0 | 0 | 0 | **0.0%** | 0.1% | 14.8s |
-| `claude-sonnet` (claude sonnet) | 27 | 0 | 0 | 0 | **0.7%** | 0.7% | 8.7s |
-| `claude-sonnet-enhance` (claude sonnet prep=enhance) | 27 | 0 | 0 | 0 | **0.2%** | 0.3% | 9.6s |
+| `claude-opus` (claude opus) | 29 | 0 | 0 | 0 | **1.6%** | 1.7% | 14.8s |
+| `claude-sonnet` (claude sonnet) | 29 | 0 | 0 | 0 | **3.5%** | 3.3% | 8.7s |
+| `claude-sonnet-enhance` (claude sonnet prep=enhance) | 29 | 0 | 0 | 0 | **2.5%** | 2.5% | 9.7s |
 | `codex-luna` (codex gpt-6-luna) | 27 | 0 | 0 | 0 | **27.4%** | 24.2% | 14.9s |
 | `codex-luna-enhance` (codex gpt-6-luna prep=enhance) | 27 | 0 | 0 | 0 | **18.0%** | 15.7% | 14.9s |
 | `codex-luna-high` (codex gpt-6-luna high) | 27 | 0 | 0 | 0 | **22.6%** | 20.6% | 26.8s |
-| `tesseract` (tesseract) | 27 | 0 | 0 | 0 | **45.1%** | 46.1% | 1.0s |
+| `tesseract` (tesseract) | 29 | 0 | 0 | 0 | **49.1%** | 49.9% | 1.1s |
 | `tesseract-enhance` (tesseract prep=enhance) | 27 | 0 | 0 | 0 | **66.6%** | 65.4% | 1.0s |
 
 ## CER by category
 
-| Config | clean_print | pali | mixed | screenshot | form | old_print_sim | sign |
-|---|---|---|---|---|---|---|---|
-| `claude-opus` | 0.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| `claude-sonnet` | 0.7% | 2.5% | 0.0% | 0.0% | 0.0% | 0.3% | 0.0% |
-| `claude-sonnet-enhance` | 0.3% | 0.7% | 0.0% | 0.0% | 0.0% | 0.0% | 1.4% |
-| `codex-luna` | 24.1% | 43.4% | 11.3% | 28.9% | 16.6% | 49.0% | 11.3% |
-| `codex-luna-enhance` | 8.0% | 45.7% | 8.5% | 4.2% | 17.1% | 41.5% | 14.1% |
-| `codex-luna-high` | 12.6% | 37.7% | 6.9% | 38.4% | 17.1% | 47.3% | 8.5% |
-| `tesseract` | 54.4% | 47.8% | 19.4% | 44.0% | 50.3% | 52.1% | 39.4% |
-| `tesseract-enhance` | 85.0% | 69.7% | 35.6% | 58.9% | 85.5% | 61.3% | 22.5% |
+| Config | clean_print | pali | mixed | screenshot | form | old_print_sim | sign | handwriting |
+|---|---|---|---|---|---|---|---|---|
+| `claude-opus` | 0.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 13.4% |
+| `claude-sonnet` | 0.7% | 2.5% | 0.0% | 0.0% | 0.0% | 0.3% | 0.0% | 25.0% |
+| `claude-sonnet-enhance` | 0.3% | 0.7% | 0.0% | 0.0% | 0.0% | 0.0% | 1.4% | 19.8% |
+| `codex-luna` | 24.1% | 43.4% | 11.3% | 28.9% | 16.6% | 49.0% | 11.3% | – |
+| `codex-luna-enhance` | 8.0% | 45.7% | 8.5% | 4.2% | 17.1% | 41.5% | 14.1% | – |
+| `codex-luna-high` | 12.6% | 37.7% | 6.9% | 38.4% | 17.1% | 47.3% | 8.5% | – |
+| `tesseract` | 54.4% | 47.8% | 19.4% | 44.0% | 50.3% | 52.1% | 39.4% | 79.4% |
+| `tesseract-enhance` | 85.0% | 69.7% | 35.6% | 58.9% | 85.5% | 61.3% | 22.5% | – |
 
 ## CER by page
 
@@ -59,3 +59,5 @@ Grapheme CER (UAX #29 clusters, NFC). **CER** ignores whitespace; **CER+ws** col
 | 25-sign-nosmoking (sign) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 100.0% | 33.3% |
 | 26-sign-street (sign) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 31.0% | 31.0% |
 | 27-sign-shop (sign) | 0.0% | 0.0% | 4.2% | 33.3% | 41.7% | 25.0% | 4.2% | 4.2% |
+| 28-real-handwriting-1 (handwriting) | 27.0% | 29.6% | 36.5% |  |  |  | 100.0% |  |
+| 29-real-handwriting-2 (handwriting) | 7.7% | 23.1% | 12.8% |  |  |  | 70.7% |  |

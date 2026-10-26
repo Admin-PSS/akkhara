@@ -1,0 +1,364 @@
+{
+  "page": "28-real-handwriting-1",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "< ၁၃ >\nပလေတိုနစ်အချစ်\n< Ptalonic Love >\nပလက်တိုဆို\nပိုဒ်အချစ်တကား\nတွေ့နူးသားမရတော်\nကျား၊ မ ဖော်တို့\nတကျွာမကို\nမေတ္တာနိုင့်ရှု\nရာသက်ပန်တိုင်\nချစ်မကျွေးနိုင်ဆိုက်\nခန္ဓာရှိကလဲ\nမပေါင်းသင်ဆိုက်ပဲ\nသန့်စင်မှုမြတ်\nခွဲလန်းတော်ငေါ် ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "< ၁၃ >",
+        "region": {
+          "x": 0.35,
+          "y": 0.03,
+          "w": 0.14,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "heading",
+        "text": "ပလေတိုနစ်အချစ်",
+        "region": {
+          "x": 0.21,
+          "y": 0.09,
+          "w": 0.5,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "ပလေတိုး",
+              "ပလက်တို"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "heading",
+        "text": "< Ptalonic Love >",
+        "region": {
+          "x": 0.21,
+          "y": 0.17,
+          "w": 0.52,
+          "h": 0.06
+        },
+        "uncertain": [
+          {
+            "start": 2,
+            "end": 10,
+            "alternatives": [
+              "Platonic"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပလက်တိုဆို",
+        "region": {
+          "x": 0.2,
+          "y": 0.29,
+          "w": 0.23,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 6,
+            "alternatives": [
+              "ဝဝိုဒ်ဆဲ",
+              "တိုဒ်ဆို"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ပိုဒ်အချစ်တကား",
+        "region": {
+          "x": 0.2,
+          "y": 0.35,
+          "w": 0.25,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 2,
+            "alternatives": [
+              "ဆို",
+              "ပို့"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "တွေ့နူးသားမရတော်",
+        "region": {
+          "x": 0.2,
+          "y": 0.39,
+          "w": 0.31,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 3,
+            "alternatives": [
+              "ဝေ့နှူး",
+              "တွေ့နှုး"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ကျား၊ မ ဖော်တို့",
+        "region": {
+          "x": 0.2,
+          "y": 0.44,
+          "w": 0.3,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "paragraph",
+        "text": "တကျွာမကို",
+        "region": {
+          "x": 0.2,
+          "y": 0.5,
+          "w": 0.22,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 1,
+            "end": 5,
+            "alternatives": [
+              "ကျာမ",
+              "က္ကာမ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b9",
+        "kind": "paragraph",
+        "text": "မေတ္တာနိုင့်ရှု",
+        "region": {
+          "x": 0.2,
+          "y": 0.55,
+          "w": 0.21,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 6,
+            "alternatives": [
+              "ခိုင့်ရှ",
+              "နှင့်ရှု"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b10",
+        "kind": "paragraph",
+        "text": "ရာသက်ပန်တိုင်",
+        "region": {
+          "x": 0.2,
+          "y": 0.61,
+          "w": 0.27,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b11",
+        "kind": "paragraph",
+        "text": "ချစ်မကျွေးနိုင်ဆိုက်",
+        "region": {
+          "x": 0.2,
+          "y": 0.66,
+          "w": 0.28,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 2,
+            "end": 5,
+            "alternatives": [
+              "ကြွင်း",
+              "ကျွ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b12",
+        "kind": "paragraph",
+        "text": "ခန္ဓာရှိကလဲ",
+        "region": {
+          "x": 0.2,
+          "y": 0.72,
+          "w": 0.21,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b13",
+        "kind": "paragraph",
+        "text": "မပေါင်းသင်ဆိုက်ပဲ",
+        "region": {
+          "x": 0.2,
+          "y": 0.78,
+          "w": 0.28,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 4,
+            "end": 8,
+            "alternatives": [
+              "ဘဲတိုက်ပါ",
+              "သင်ဆိုက်ပါ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b14",
+        "kind": "paragraph",
+        "text": "သန့်စင်မှုမြတ်",
+        "region": {
+          "x": 0.2,
+          "y": 0.83,
+          "w": 0.28,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 5,
+            "alternatives": [
+              "မှုန်",
+              "မှုံ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b15",
+        "kind": "paragraph",
+        "text": "ခွဲလန်းတော်ငေါ် ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.88,
+          "w": 0.32,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "စွဲ",
+              "ချွဲ"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 6,
+            "alternatives": [
+              "ချော်",
+              "ငါ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "I transcribed this handwritten poem page into 15 blocks: the page number ၁၃, the Burmese title, the English title, and 12 lines of the poem. Each poem line has its own block because the verse lines are short. The English is written as \"Ptalonic\", probably meaning Platonic, and I kept that spelling. Several words are hard to read because the medials and vowel signs run together, so they are marked uncertain. These include the title's first syllables and the words in lines 1–3, 5–6, 8, 10–12. The poem's last line ends with ။."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 38375,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.11862800000000001,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5930,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 3559,
+      "output_tokens_details": {
+        "thinking_tokens": 1579
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5930,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3559,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 5930,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5930
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 36704
+  }
+}

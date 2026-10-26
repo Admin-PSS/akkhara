@@ -1,0 +1,17 @@
+{
+  "page": "28-real-handwriting-1",
+  "provider": "tesseract",
+  "model": null,
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "",
+  "parsed": null,
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 1308,
+  "promptVersion": "none",
+  "toolCalls": [],
+  "usage": null
+}

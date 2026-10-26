@@ -1,0 +1,586 @@
+{
+  "page": "29-real-handwriting-2",
+  "provider": "claude",
+  "model": "opus",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "စူးမယ့်မာန\nရဲရဲဆုပ်ကိုင်\nမာနမှတ်တိုင်\nနိုင်မြဲစေမယ်\nရှင်မြဲနေမယ် ...။\nတိုက်ခိုက်တိုးဝှေ့\nကျော့ခြေတလှမ်းအတွက်\nခရီးဆက်တဲ့အခါ\nတွယ်တာတဲ့သူ၊ဖယ်ရှားတဲ့လူ\nတဏှာတဲ့သူ၊ မာယာနဲ့လူ\nလူ...\nလူများစွာနဲ့\nတွဲဖက်တာရှိခဲ့\nခွဲထွက်တာရှိမယ်\nစွဲဖက်တာရှိမယ်\nကွဲအက်တာရှိမယ် ...။\nဒါပေမယ့်\nရင်ထဲက ကဗျာတပုဒ်နဲ့\nအဝကိုခုတ်မောင်းယင်း\nအတင်းအဖျင်း\nစောင်းမြောင်းကဲ့ရဲ့ခြင်းတွေကို\nဥပေက္ခာနဲ့ကျော်ထွက်\nခံယူချက်ကိုအသက်သွင်း\nယုံကြည်ခြင်းကိုပွေ့ဖက်ဆဲ ...။\nရဲရဲဆုပ်ကိုင်\nမာနမှတ်တိုင်\nမယိုင်စေပဲ\nဒီမှာနေရတယ်\nဒီမှာဝေရတယ်\nဒီမှာကြွေရတယ် ...။\nသူထက်ကျော်\nX .။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စူးမယ့်မာန",
+        "region": {
+          "x": 0.36,
+          "y": 0.07,
+          "w": 0.32,
+          "h": 0.035
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "ရူး"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရဲရဲဆုပ်ကိုင်",
+        "region": {
+          "x": 0.27,
+          "y": 0.125,
+          "w": 0.28,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မာနမှတ်တိုင်",
+        "region": {
+          "x": 0.27,
+          "y": 0.15,
+          "w": 0.28,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "နိုင်မြဲစေမယ်",
+        "region": {
+          "x": 0.27,
+          "y": 0.172,
+          "w": 0.28,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ရှင်မြဲနေမယ် ...။",
+        "region": {
+          "x": 0.27,
+          "y": 0.195,
+          "w": 0.4,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 2,
+            "alternatives": [
+              "ရှိုင်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "တိုက်ခိုက်တိုးဝှေ့",
+        "region": {
+          "x": 0.27,
+          "y": 0.22,
+          "w": 0.4,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ကျော့ခြေတလှမ်းအတွက်",
+        "region": {
+          "x": 0.27,
+          "y": 0.245,
+          "w": 0.48,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "ရှေ့",
+              "ကျော်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "paragraph",
+        "text": "ခရီးဆက်တဲ့အခါ",
+        "region": {
+          "x": 0.27,
+          "y": 0.27,
+          "w": 0.4,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b9",
+        "kind": "paragraph",
+        "text": "တွယ်တာတဲ့သူ၊ဖယ်ရှားတဲ့လူ",
+        "region": {
+          "x": 0.27,
+          "y": 0.293,
+          "w": 0.58,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b10",
+        "kind": "paragraph",
+        "text": "တဏှာတဲ့သူ၊ မာယာနဲ့လူ",
+        "region": {
+          "x": 0.27,
+          "y": 0.318,
+          "w": 0.55,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 2,
+            "alternatives": [
+              "တန်ခိုး",
+              "တနာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b11",
+        "kind": "paragraph",
+        "text": "လူ...",
+        "region": {
+          "x": 0.27,
+          "y": 0.342,
+          "w": 0.12,
+          "h": 0.02
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b12",
+        "kind": "paragraph",
+        "text": "လူများစွာနဲ့",
+        "region": {
+          "x": 0.27,
+          "y": 0.365,
+          "w": 0.3,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b13",
+        "kind": "paragraph",
+        "text": "တွဲဖက်တာရှိခဲ့",
+        "region": {
+          "x": 0.27,
+          "y": 0.39,
+          "w": 0.4,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 5,
+            "end": 6,
+            "alternatives": [
+              "၁၀၅"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b14",
+        "kind": "paragraph",
+        "text": "ခွဲထွက်တာရှိမယ်",
+        "region": {
+          "x": 0.27,
+          "y": 0.413,
+          "w": 0.4,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b15",
+        "kind": "paragraph",
+        "text": "စွဲဖက်တာရှိမယ်",
+        "region": {
+          "x": 0.27,
+          "y": 0.437,
+          "w": 0.4,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 2,
+            "alternatives": [
+              "စွဲမြဲ",
+              "ဖွဲ့ဖက်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b16",
+        "kind": "paragraph",
+        "text": "ကွဲအက်တာရှိမယ် ...။",
+        "region": {
+          "x": 0.27,
+          "y": 0.46,
+          "w": 0.52,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b17",
+        "kind": "paragraph",
+        "text": "ဒါပေမယ့်",
+        "region": {
+          "x": 0.29,
+          "y": 0.49,
+          "w": 0.2,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b18",
+        "kind": "paragraph",
+        "text": "ရင်ထဲက ကဗျာတပုဒ်နဲ့",
+        "region": {
+          "x": 0.29,
+          "y": 0.515,
+          "w": 0.5,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b19",
+        "kind": "paragraph",
+        "text": "အဝကိုခုတ်မောင်းယင်း",
+        "region": {
+          "x": 0.29,
+          "y": 0.54,
+          "w": 0.5,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 1,
+            "end": 2,
+            "alternatives": [
+              "ဝေး"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b20",
+        "kind": "paragraph",
+        "text": "အတင်းအဖျင်း",
+        "region": {
+          "x": 0.29,
+          "y": 0.565,
+          "w": 0.32,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 6,
+            "alternatives": [
+              "အဓမ္မ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b21",
+        "kind": "paragraph",
+        "text": "စောင်းမြောင်းကဲ့ရဲ့ခြင်းတွေကို",
+        "region": {
+          "x": 0.29,
+          "y": 0.587,
+          "w": 0.62,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "လော"
+            ]
+          },
+          {
+            "start": 6,
+            "end": 7,
+            "alternatives": [
+              "ဖြ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b22",
+        "kind": "paragraph",
+        "text": "ဥပေက္ခာနဲ့ကျော်ထွက်",
+        "region": {
+          "x": 0.29,
+          "y": 0.61,
+          "w": 0.5,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b23",
+        "kind": "paragraph",
+        "text": "ခံယူချက်ကိုအသက်သွင်း",
+        "region": {
+          "x": 0.29,
+          "y": 0.633,
+          "w": 0.5,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b24",
+        "kind": "paragraph",
+        "text": "ယုံကြည်ခြင်းကိုပွေ့ဖက်ဆဲ ...။",
+        "region": {
+          "x": 0.29,
+          "y": 0.655,
+          "w": 0.65,
+          "h": 0.03
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b25",
+        "kind": "paragraph",
+        "text": "ရဲရဲဆုပ်ကိုင်",
+        "region": {
+          "x": 0.29,
+          "y": 0.718,
+          "w": 0.3,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b26",
+        "kind": "paragraph",
+        "text": "မာနမှတ်တိုင်",
+        "region": {
+          "x": 0.29,
+          "y": 0.742,
+          "w": 0.3,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b27",
+        "kind": "paragraph",
+        "text": "မယိုင်စေပဲ",
+        "region": {
+          "x": 0.29,
+          "y": 0.765,
+          "w": 0.25,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b28",
+        "kind": "paragraph",
+        "text": "ဒီမှာနေရတယ်",
+        "region": {
+          "x": 0.29,
+          "y": 0.79,
+          "w": 0.3,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b29",
+        "kind": "paragraph",
+        "text": "ဒီမှာဝေရတယ်",
+        "region": {
+          "x": 0.29,
+          "y": 0.813,
+          "w": 0.3,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 2,
+            "end": 3,
+            "alternatives": [
+              "သေ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b30",
+        "kind": "paragraph",
+        "text": "ဒီမှာကြွေရတယ် ...။",
+        "region": {
+          "x": 0.29,
+          "y": 0.837,
+          "w": 0.48,
+          "h": 0.025
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b31",
+        "kind": "other",
+        "text": "သူထက်ကျော်",
+        "region": {
+          "x": 0.65,
+          "y": 0.865,
+          "w": 0.3,
+          "h": 0.025
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 3,
+            "alternatives": [
+              "သုဝဏ်",
+              "သူ့ဝက်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b32",
+        "kind": "other",
+        "text": "X .။",
+        "region": {
+          "x": 0.74,
+          "y": 0.895,
+          "w": 0.12,
+          "h": 0.02
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": [
+              "X .11",
+              "x.။"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "This is a handwritten Burmese poem. I put each verse line in its own block. The small square marks at the start of each stanza aren't included in the text. Several readings are doubtful and are marked as uncertain: the title's first letter, ကျော့ခြေ, တဏှာ, ခဲ့ (could also be read as ၁၀၅), စွဲဖက်, အဝ, အဖျင်း, စောင်းမြောင်း, ဝေရတယ်, and the signature. The mark under the signature looks like \"X .။\". There are stains in the margins, but they don't cover any text."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 70428,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.19081599999999999,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5996,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 7142,
+      "output_tokens_details": {
+        "thinking_tokens": 3718
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5996,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 7142,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 5996,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5996
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 68777
+  }
+}

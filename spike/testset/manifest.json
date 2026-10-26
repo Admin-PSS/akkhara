@@ -259,14 +259,14 @@
 			"id": "28-real-handwriting-1",
 			"category": "handwriting",
 			"source": "real",
-			"status": "needed",
+			"status": "ready",
 			"want": "A handwritten Burmese note or letter, phone photo, 5-10 lines."
 		},
 		{
 			"id": "29-real-handwriting-2",
 			"category": "handwriting",
 			"source": "real",
-			"status": "needed",
+			"status": "ready",
 			"want": "Handwriting in a different hand, e.g. a notebook page or form filled by hand."
 		},
 		{

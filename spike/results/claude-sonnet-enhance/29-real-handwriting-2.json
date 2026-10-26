@@ -1,0 +1,161 @@
+{
+  "page": "29-real-handwriting-2",
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "enhance",
+  "ok": true,
+  "text": "စူးမယ့်မာန\nရဲရဲဆုပ်ကိုင် မာနမှတ်တိုင် နိုင်မြဲစေမယ် နိုင်မြဲနေမယ် ...။\nတိုက်ခိုက်တိုးဝှေ့ ရှာဖွေတလျှမ်းအတွက် ခရီးဆက်တဲ့အခါ တွေ့တာတဲ့သူဖယ်ရှိတဲ့လူ စာနာစာဉ့်သူ မာယာနဲ့လူ လူ... လူများစွာနဲ့ တွဲဖက်တာရှိခဲ့ပြီ ခွဲထွက်တာရှိမယ် ဆွဲဖက်တာရှိမယ် ကွဲအက်တာရှိမယ် ...။\nဒါပေမယ့် ရင်ထဲက ဂါဗျာတပုဒ်နဲ့ အဝကိုခုတ်ဖောင်းယင်း အတင်းအဖျင်း ဟောင်းမြောင်းကဲ့ရဲ့ခြင်းတွေကို ဉာပေကွာနဲ့ရောက်ထွက် ခံယူချက်ကိုအသက်သွင်း ယုံကြည်ခြင်းကိုပွေ့ဖက်ဆဲ ...။\nရဲရဲဆုပ်ကိုင် မာနမှတ်တိုင် မယိုင်စေပဲ ဒီမှာနေရှိတယ် ဒီမှာဝေရှိတယ် ဒီမှာကြွေရှိတယ် ...။\nသူဝက်ကျော်\nx.။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စူးမယ့်မာန",
+        "region": {
+          "x": 0.37,
+          "y": 0.07,
+          "w": 0.3,
+          "h": 0.03
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "စူးမယ်ဟာန"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရဲရဲဆုပ်ကိုင် မာနမှတ်တိုင် နိုင်မြဲစေမယ် နိုင်မြဲနေမယ် ...။",
+        "region": {
+          "x": 0.22,
+          "y": 0.13,
+          "w": 0.4,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "တိုက်ခိုက်တိုးဝှေ့ ရှာဖွေတလျှမ်းအတွက် ခရီးဆက်တဲ့အခါ တွေ့တာတဲ့သူဖယ်ရှိတဲ့လူ စာနာစာဉ့်သူ မာယာနဲ့လူ လူ... လူများစွာနဲ့ တွဲဖက်တာရှိခဲ့ပြီ ခွဲထွက်တာရှိမယ် ဆွဲဖက်တာရှိမယ် ကွဲအက်တာရှိမယ် ...။",
+        "region": {
+          "x": 0.23,
+          "y": 0.23,
+          "w": 0.62,
+          "h": 0.27
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဒါပေမယ့် ရင်ထဲက ဂါဗျာတပုဒ်နဲ့ အဝကိုခုတ်ဖောင်းယင်း အတင်းအဖျင်း ဟောင်းမြောင်းကဲ့ရဲ့ခြင်းတွေကို ဉာပေကွာနဲ့ရောက်ထွက် ခံယူချက်ကိုအသက်သွင်း ယုံကြည်ခြင်းကိုပွေ့ဖက်ဆဲ ...။",
+        "region": {
+          "x": 0.26,
+          "y": 0.51,
+          "w": 0.67,
+          "h": 0.18
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ရဲရဲဆုပ်ကိုင် မာနမှတ်တိုင် မယိုင်စေပဲ ဒီမှာနေရှိတယ် ဒီမှာဝေရှိတယ် ဒီမှာကြွေရှိတယ် ...။",
+        "region": {
+          "x": 0.25,
+          "y": 0.72,
+          "w": 0.4,
+          "h": 0.14
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "သူဝက်ကျော်",
+        "region": {
+          "x": 0.7,
+          "y": 0.89,
+          "w": 0.28,
+          "h": 0.02
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "other",
+        "text": "x.။",
+        "region": {
+          "x": 0.75,
+          "y": 0.91,
+          "w": 0.1,
+          "h": 0.01
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Handwritten poem; many words uncertain due to handwriting."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12315,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "cost_usd": 0.036210000000000006,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5954,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 1239,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5954,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1239,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 5954,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5954
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "duration_ms": 10028
+  }
+}
