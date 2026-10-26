@@ -83,3 +83,18 @@ Claude Code adapter; default model `claude-sonnet-5.5`.
 
 - Premium-request multipliers per model on the user's plan.
 - Opus 5.5 via Copilot on more handwriting before recommending it there.
+
+## Built into the app (2026-10-26)
+
+`src-tauri/src/providers/copilot.rs`. Differences from the spike adapter:
+the prompt goes on **stdin** (no `-p`), so long text-only prompts (repair up
+to 200 KB, translation) are not limited by the Windows command line;
+`COPILOT_ALLOW_ALL` and `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` are removed from
+the environment; the Copilot home is an `akkhara-run-*` dir, so the startup
+sweep removes one left by a crash. Models offered: `claude-sonnet-5.5`
+(default) and `claude-opus-5.5`, the two that were measured. Claude Haiku 5.5
+currently fails through Copilot (`thinking.type.enabled` 400).
+
+Verified: 6 unit tests; `cargo test --test live live_copilot -- --ignored`
+(found Copilot 1.0.103 via WinGet, 2 pages OCR, one text-only repair call,
+no temp dirs left).

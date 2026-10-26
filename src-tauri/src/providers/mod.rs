@@ -1,11 +1,13 @@
 //! OCR providers (SPEC §5). Each run happens in a fresh temp directory that
 //! holds only that run's files and is deleted afterwards, whatever happens.
 //! Least privilege: Claude Code gets no tools at all (the image travels in the
-//! stream-JSON message); Codex runs read-only with shell and web disabled.
+//! stream-JSON message); Codex runs read-only with shell and web disabled;
+//! Copilot gets no tools and its own empty settings folder per call.
 
 pub mod api;
 pub mod claude;
 pub mod codex;
+pub mod copilot;
 pub mod discover;
 pub mod process;
 
@@ -111,6 +113,8 @@ pub fn build_repair_prompt(raw: &str) -> String {
 pub enum ProviderId {
     Claude,
     Codex,
+    /// GitHub Copilot CLI.
+    Copilot,
     /// API-key providers (keys from environment variables only).
     Anthropic,
     #[serde(rename = "openai")]
@@ -123,6 +127,7 @@ impl ProviderId {
         match self {
             ProviderId::Claude => "claude",
             ProviderId::Codex => "codex",
+            ProviderId::Copilot => "copilot",
             ProviderId::Anthropic => "anthropic",
             ProviderId::OpenAi => "openai",
             ProviderId::Gemini => "gemini",
@@ -133,6 +138,7 @@ impl ProviderId {
         match s {
             "claude" => Some(ProviderId::Claude),
             "codex" => Some(ProviderId::Codex),
+            "copilot" => Some(ProviderId::Copilot),
             "anthropic" => Some(ProviderId::Anthropic),
             "openai" => Some(ProviderId::OpenAi),
             "gemini" => Some(ProviderId::Gemini),

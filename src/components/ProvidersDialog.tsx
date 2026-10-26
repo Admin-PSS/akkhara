@@ -90,9 +90,15 @@ export function ProvidersDialog({
 							<div className="small muted" style={{ marginTop: 4 }}>
 								{API_KEY_VARS[p.id]
 									? t("setup.apiHelp", { var: API_KEY_VARS[p.id] ?? "" })
-									: p.id === "claude"
-										? t("setup.claudeHelp")
-										: t("setup.codexHelp")}
+									: t(
+											(
+												{
+													claude: "setup.claudeHelp",
+													codex: "setup.codexHelp",
+													copilot: "setup.copilotHelp",
+												} as const
+											)[p.id as "claude" | "codex" | "copilot"],
+										)}
 							</div>
 						)}
 					</div>

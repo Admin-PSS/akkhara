@@ -112,6 +112,30 @@ pub fn find_codex(override_path: Option<&str>) -> Option<PathBuf> {
     }
 }
 
+/// GitHub Copilot CLI: WinGet installs a native `copilot.exe` (on PATH via
+/// WinGet\Links); npm installs a `copilot.cmd` shim.
+pub fn find_copilot(override_path: Option<&str>) -> Option<PathBuf> {
+    if let Some(p) = override_path.map(PathBuf::from).filter(|p| p.is_file()) {
+        return Some(p);
+    }
+    if cfg!(windows) {
+        on_path(&["copilot.exe"])
+            .or_else(|| {
+                first_existing([PathBuf::from(std::env::var_os("LOCALAPPDATA")?)
+                    .join("Microsoft\\WinGet\\Links\\copilot.exe")])
+            })
+            .or_else(|| on_path(&["copilot.cmd"]))
+            .or_else(|| {
+                first_existing([
+                    PathBuf::from(std::env::var_os("APPDATA")?).join("npm\\copilot.cmd")
+                ])
+            })
+    } else {
+        on_path(&["copilot"])
+            .or_else(|| first_existing(unix_dirs().into_iter().map(|d| d.join("copilot"))))
+    }
+}
+
 /// `<bin> --version`, first line, or None if it does not run.
 pub fn version(bin: &Path) -> Option<String> {
     let mut cmd = process::command(bin);

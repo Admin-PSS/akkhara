@@ -118,11 +118,13 @@ export const en = {
 
 	"setup.title": "AI providers",
 	"setup.none":
-		"Neither Claude Code nor Codex was found. Install one, sign in, then press Check again.",
+		"None of Claude Code, Codex or GitHub Copilot was found. Install one, sign in, then press Check again.",
 	"setup.claudeHelp":
 		"Claude Code: install from claude.com/claude-code, then run `claude` once and sign in.",
 	"setup.codexHelp":
 		"Codex: npm i -g @openai/codex@latest, then run `codex login`.",
+	"setup.copilotHelp":
+		"GitHub Copilot: winget install GitHub.Copilot (or npm i -g @github/copilot), then run `copilot` once and sign in with /login. Needs a Copilot subscription; each page uses premium requests.",
 	"setup.found": "Found",
 	"setup.notFound": "Not found",
 	"setup.recheck": "Check again",

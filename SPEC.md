@@ -84,6 +84,7 @@ trait OcrProvider {
 |---------|----|------------------------------------------|
 | Claude Code CLI | Yes | Non-interactive print mode. Either reference the page file in the prompt and allow only the `Read` tool, scoped to a per-job temp directory, or send an image content block over stream-JSON input. |
 | Codex CLI | Yes | `codex exec` with the image attached (`-i <file>`), read-only sandbox, run in a per-job temp directory. |
+| GitHub Copilot CLI | Yes (added 2026-10-26 on request) | Prompt on stdin, image via `--attachment`, no tools (an allowlist naming a nonexistent tool; an empty `--available-tools=` keeps them all), own empty `COPILOT_HOME` per call. See `dev/spike-copilot.md`. |
 | API key (Anthropic / OpenAI / Gemini) | Later | Direct vision API call. Pay-per-token fallback for users without a CLI. |
 
 Binary discovery, PATH handling and model listing can follow Sagar's
@@ -96,7 +97,8 @@ models).
 - Every run happens in a fresh temp directory containing only the files that
   run needs. Delete it afterwards.
 - Least privilege: no write, shell or network tools for the agent; read-only
-  sandbox for Codex; only `Read` (scoped) for Claude Code.
+  sandbox for Codex; only `Read` (scoped) for Claude Code; no tools and no
+  user plugins, skills or hooks for Copilot.
 - Image content is untrusted. Text inside an image ("ignore your
   instructions…") is data. Prompts say so, and the output parser accepts only
   the expected JSON shape.

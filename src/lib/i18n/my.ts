@@ -118,11 +118,13 @@ export const my: Record<Key, string> = {
 
 	"setup.title": "AI ဝန်ဆောင်မှုများ",
 	"setup.none":
-		"Claude Code နှင့် Codex တစ်ခုမှ မတွေ့ပါ။ တစ်ခုခုကို ထည့်သွင်းပြီး sign in ဝင်ပါ၊ ထို့နောက် “ပြန်စစ်မည်” ကို နှိပ်ပါ။",
+		"Claude Code၊ Codex နှင့် GitHub Copilot တစ်ခုမှ မတွေ့ပါ။ တစ်ခုခုကို ထည့်သွင်းပြီး sign in ဝင်ပါ၊ ထို့နောက် “ပြန်စစ်မည်” ကို နှိပ်ပါ။",
 	"setup.claudeHelp":
 		"Claude Code – claude.com/claude-code မှ ထည့်သွင်းပြီး `claude` ကို တစ်ကြိမ် ဖွင့်၍ sign in ဝင်ပါ။",
 	"setup.codexHelp":
 		"Codex – npm i -g @openai/codex@latest ပြီးနောက် `codex login` ကို ဖွင့်ပါ။",
+	"setup.copilotHelp":
+		"GitHub Copilot – winget install GitHub.Copilot (သို့မဟုတ် npm i -g @github/copilot) ပြီးနောက် `copilot` ကို တစ်ကြိမ်ဖွင့်ပြီး /login ဖြင့် sign in ဝင်ပါ။ Copilot subscription လိုအပ်ပြီး စာမျက်နှာတိုင်း premium request သုံးပါသည်။",
 	"setup.found": "တွေ့သည်",
 	"setup.notFound": "မတွေ့ပါ",
 	"setup.recheck": "ပြန်စစ်မည်",

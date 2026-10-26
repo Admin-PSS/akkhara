@@ -14,7 +14,8 @@ use crate::error::{msg, AppError, Result};
 use crate::jobs::Jobs;
 use crate::prep::PrepSettings;
 use crate::providers::{
-    self, claude::Claude, codex::Codex, ModelInfo, OcrProvider, ProviderId, ProviderStatus,
+    self, claude::Claude, codex::Codex, copilot::Copilot, ModelInfo, OcrProvider, ProviderId,
+    ProviderStatus,
 };
 use crate::service::{self, BlockEdit};
 use crate::storage::Storage;
@@ -40,6 +41,7 @@ pub fn provider(db: &Db, id: ProviderId) -> Box<dyn OcrProvider> {
     match id {
         ProviderId::Claude => Box::new(Claude { override_path }),
         ProviderId::Codex => Box::new(Codex { override_path }),
+        ProviderId::Copilot => Box::new(Copilot { override_path }),
         ProviderId::Anthropic => Box::new(providers::api::ApiProvider {
             api: providers::api::Api::Anthropic,
         }),
@@ -318,6 +320,7 @@ pub async fn provider_status(state: State<'_, AppState>) -> Result<Vec<ProviderS
         Ok([
             ProviderId::Claude,
             ProviderId::Codex,
+            ProviderId::Copilot,
             ProviderId::Anthropic,
             ProviderId::OpenAi,
             ProviderId::Gemini,

@@ -9,7 +9,9 @@ use std::time::Duration;
 use akkhara_lib::grapheme;
 use akkhara_lib::normalize::{normalize_blocks, Level};
 use akkhara_lib::prep::{self, PrepSettings};
-use akkhara_lib::providers::{self, claude::Claude, codex::Codex, OcrProvider, StageRequest};
+use akkhara_lib::providers::{
+    self, claude::Claude, codex::Codex, copilot::Copilot, OcrProvider, StageRequest,
+};
 use akkhara_lib::transcript::blocks_to_text;
 
 fn testset() -> PathBuf {
@@ -88,6 +90,43 @@ fn live_codex() {
         "gpt-6-luna",
         &[("11-mixed-unicode", "print")],
     );
+}
+
+/// Copilot: two pages, then a text-only call (the JSON repair path, no
+/// image attached). Every call must leave no temp dir or Copilot home.
+#[test]
+#[ignore]
+fn live_copilot() {
+    let p = Copilot {
+        override_path: None,
+    };
+    check(
+        &p,
+        "claude-sonnet-5.5",
+        &[
+            ("08-pali-mangala", "print"),
+            ("15-screen-chat", "screenshot"),
+        ],
+    );
+    let req = StageRequest {
+        image: Path::new(""),
+        mode: "print",
+        model: Some("claude-sonnet-5.5"),
+        effort: None,
+        timeout: Duration::from_secs(300),
+        schema: providers::SCHEMA,
+    };
+    let broken = r#"Here you go: {"page_language":["my"],"script_encoding_seen":"unicode","blocks":[{"id":"b1","kind":"paragraph","text":"ဓမ္မ","region":null,"uncertain":[],"illegible":false}],"notes":""} hope this helps"#;
+    let out = providers::text_call(
+        &p,
+        &req,
+        &providers::build_repair_prompt(broken),
+        &AtomicBool::new(false),
+    )
+    .expect("text call");
+    let (t, _) = akkhara_lib::transcript::parse(&out.text).expect("repaired JSON");
+    assert_eq!(t.blocks[0].text, "ဓမ္မ");
+    println!("repair ok, usage={}", out.usage);
 }
 
 #[test]
