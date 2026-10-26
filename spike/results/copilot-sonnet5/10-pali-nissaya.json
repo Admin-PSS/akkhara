@@ -1,0 +1,105 @@
+{
+  "page": "10-pali-nissaya",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ပါင်ူ နိသသယ\nသဒ္ဒါ = ယုံကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။\nဗုဒ္ဓ၊ ဓမ္မ၊ သံဃာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။\nဒါန၊ သီလ၊ ဘာဝနာ ကုသိုလ်တရားတို့ကို နေ့စဉ် ပွားများအားထုတ်ကြရစ၏။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ပါင်ူ နိသသယ",
+        "region": {
+          "x": 0.07,
+          "y": 0.13,
+          "w": 0.2,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 3,
+            "alternatives": [
+              "ပါင္ဋ",
+              "ပါင္ဌ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဒ္ဒါ = ယုံကြည်ခြင်း။ သီလ = စောင့်ထိန်းခြင်း။ ပညာ = သိမြင်ခြင်း။",
+        "region": {
+          "x": 0.07,
+          "y": 0.3,
+          "w": 0.6,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ဗုဒ္ဓ၊ ဓမ္မ၊ သံဃာ ရတနာသုံးပါးကို ကြည်ညိုလေးမြတ်စွာ ရှိခိုးပါ၏။",
+        "region": {
+          "x": 0.07,
+          "y": 0.43,
+          "w": 0.6,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဒါန၊ သီလ၊ ဘာဝနာ ကုသိုလ်တရားတို့ကို နေ့စဉ် ပွားများအားထုတ်ကြရစ၏။",
+        "region": {
+          "x": 0.07,
+          "y": 0.56,
+          "w": 0.65,
+          "h": 0.08
+        },
+        "uncertain": [
+          {
+            "start": 56,
+            "end": 58,
+            "alternatives": [
+              "ကြရ၏",
+              "ကြရစ၏"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Heading contains an unusual conjunct that may be a stylized rendering; best-guess transcription given. Last word of final line ('ကြရစ၏' vs 'ကြရ၏') is uncertain due to font style."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15422,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1850310000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:21:55.374Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

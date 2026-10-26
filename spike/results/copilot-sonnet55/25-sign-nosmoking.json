@@ -1,0 +1,62 @@
+{
+  "page": "25-sign-nosmoking",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "sign",
+  "prep": "none",
+  "ok": true,
+  "text": "ဆေးလိပ် မသောက်ရ\nNo Smoking",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆေးလိပ် မသောက်ရ",
+        "region": {
+          "x": 0.15,
+          "y": 0.34,
+          "w": 0.68,
+          "h": 0.2
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "No Smoking",
+        "region": {
+          "x": 0.38,
+          "y": 0.64,
+          "w": 0.25,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Red sign with white text, slightly rotated. Burmese line is the largest text, with an English translation below."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 9180,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1118220000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:33:07.738Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

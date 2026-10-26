@@ -1,0 +1,70 @@
+{
+  "page": "27-sign-shop",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "sign",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္လာ စတိုးဆိုင်\nဖုန်း ၀၉ ၇၉၉ ၄၅၆ ၁၂၃",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္လာ စတိုးဆိုင်",
+        "region": {
+          "x": 0.1,
+          "y": 0.25,
+          "w": 0.8,
+          "h": 0.3
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "မင်္ဂလာ",
+              "မင်္လာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "caption",
+        "text": "ဖုန်း ၀၉ ၇၉၉ ၄၅၆ ၁၂၃",
+        "region": {
+          "x": 0.2,
+          "y": 0.6,
+          "w": 0.6,
+          "h": 0.15
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The heading appears to read 'မင်္ဂလာ' (a common word meaning 'auspicious/blessing') but the visible stacking only shows what looks like 'မင်္လာ' due to rendering of the kinzi; transcribed as seen. Phone number digits transcribed as shown in Myanmar numerals."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14875,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1336810000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:23:57.216Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "page": "15-screen-chat",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ\n5:12 PM\nညနေ ၅ နာရီခွဲ အဆင်ပြေလား\n5:14 PM\nရပါတယ်။ ကော်ဖီဆိုင်မှာ စောင့်နေမယ် နော်\n5:15 PM\nဟုတ်ကဲ့ ခဏနေ တွေ့မယ်\n5:15 PM",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "paragraph",
+        "text": "မင်္ဂလာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ",
+        "region": {
+          "x": 0.04,
+          "y": 0.07,
+          "w": 0.72,
+          "h": 0.17
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 6,
+            "alternatives": [
+              "မင်္ဂလာ",
+              "မင်္ဂလာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "5:12 PM",
+        "region": {
+          "x": 0.06,
+          "y": 0.18,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ညနေ ၅ နာရီခွဲ အဆင်ပြေလား",
+        "region": {
+          "x": 0.25,
+          "y": 0.28,
+          "w": 0.72,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "5:14 PM",
+        "region": {
+          "x": 0.28,
+          "y": 0.39,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ရပါတယ်။ ကော်ဖီဆိုင်မှာ စောင့်နေမယ် နော်",
+        "region": {
+          "x": 0.04,
+          "y": 0.47,
+          "w": 0.72,
+          "h": 0.22
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.06,
+          "y": 0.67,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ဟုတ်ကဲ့ ခဏနေ တွေ့မယ်",
+        "region": {
+          "x": 0.25,
+          "y": 0.76,
+          "w": 0.72,
+          "h": 0.17
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "other",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.28,
+          "y": 0.87,
+          "w": 0.12,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Chat screenshot; the first word's kinzi was read as မင်္ဂလာ."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11592,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1667470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:25.449Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

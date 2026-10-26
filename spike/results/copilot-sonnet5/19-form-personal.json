@@ -1,0 +1,113 @@
+{
+  "page": "19-form-personal",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ကိုယ်ရေးအချက်အလက်\nအမည် – ဦးအောင်ကျော်မြင့်\nမွေးသက္ကရာဇ် – ၁၂-၀၃-၁၉၈၅\nဖုန်း – ၀၉-၄၂၀ ၁၃၃ ၄၅၆\nလိပ်စာ – အမှတ် ၄၅၊ ဗိုလ်ချုပ်လမ်း၊ ၇ ရပ်ကွက်၊ ဝါးတန်းမြို့နယ်\nဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ကိုယ်ရေးအချက်အလက်",
+        "region": {
+          "x": 0.08,
+          "y": 0.15,
+          "w": 0.3,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "အမည် – ဦးအောင်ကျော်မြင့်",
+        "region": {
+          "x": 0.08,
+          "y": 0.28,
+          "w": 0.3,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မွေးသက္ကရာဇ် – ၁၂-၀၃-၁၉၈၅",
+        "region": {
+          "x": 0.08,
+          "y": 0.39,
+          "w": 0.3,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဖုန်း – ၀၉-၄၂၀ ၁၃၃ ၄၅၆",
+        "region": {
+          "x": 0.08,
+          "y": 0.51,
+          "w": 0.3,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "လိပ်စာ – အမှတ် ၄၅၊ ဗိုလ်ချုပ်လမ်း၊ ၇ ရပ်ကွက်၊ ဝါးတန်းမြို့နယ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.62,
+          "w": 0.55,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဦးဝင်းနိုင်၏ ကိုယ်စား လက်မှတ်ရေးထိုးသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.74,
+          "w": 0.4,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14294,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1918560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:23:02.554Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

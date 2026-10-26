@@ -1,0 +1,118 @@
+{
+  "page": "08-pali-mangala",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္လသုတ်\nဝေံ မေ သုတံ – ကေံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟာရတိ ဇေတဝနေ အနာထပိဏ္ဍိကယ္သ အာရာမေ။\nအသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဥ္စ သေဝနာ။\nပူဇာ စ ပူဇနေယျာနံ၊ ဧတံ မင်္လမုတ္တမံ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္လသုတ်",
+        "region": {
+          "x": 0.07,
+          "y": 0.12,
+          "w": 0.2,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "မင်္ဂလသုတ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဝေံ မေ သုတံ – ကေံ သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟာရတိ ဇေတဝနေ အနာထပိဏ္ဍိကယ္သ အာရာမေ။",
+        "region": {
+          "x": 0.07,
+          "y": 0.28,
+          "w": 0.85,
+          "h": 0.12
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 2,
+            "alternatives": [
+              "ဧဝံ"
+            ]
+          },
+          {
+            "start": 65,
+            "end": 67,
+            "alternatives": [
+              "ကယ္သ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဥ္စ သေဝနာ။",
+        "region": {
+          "x": 0.07,
+          "y": 0.5,
+          "w": 0.6,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပူဇာ စ ပူဇနေယျာနံ၊ ဧတံ မင်္လမုတ္တမံ။",
+        "region": {
+          "x": 0.07,
+          "y": 0.62,
+          "w": 0.55,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 27,
+            "end": 32,
+            "alternatives": [
+              "မင်္ဂလမုတ္တမံ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "The heading and the final line of the verse both show 'မင်္လ' where 'မင်္ဂလ' (mangala) would be expected based on common Pali usage; transcribed exactly as shown without the ဂ character."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 16026,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1898060000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:21:38.920Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "page": "27-sign-shop",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "sign",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလာ စတိုးဆိုင်\nဖုန်း ၀၉ ၇၈၅ ၄၃၆ ၁၂၃",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလာ စတိုးဆိုင်",
+        "region": {
+          "x": 0.18,
+          "y": 0.3,
+          "w": 0.64,
+          "h": 0.25
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "မင်္ဂလာ",
+              "မင်္ဂလာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဖုန်း ၀၉ ၇၈၅ ၄၃၆ ၁၂၃",
+        "region": {
+          "x": 0.29,
+          "y": 0.62,
+          "w": 0.42,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 6,
+            "end": 20,
+            "alternatives": [
+              "၀၉ ၇၈၅ ၄၃၆ ၁၂၃"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "The sign's first line appears to read မင်္ဂလာ (Unicode, kinzi form). The phone digits are small and some may be misread."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10511,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1247470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:33:12.112Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

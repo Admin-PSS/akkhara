@@ -1,4 +1,5 @@
-// Phase 0 provider adapters: Claude Code CLI, Codex CLI, Tesseract baseline.
+// Phase 0 provider adapters: Claude Code CLI, Codex CLI, GitHub Copilot CLI,
+// Tesseract baseline.
 // Each run gets a fresh temp dir holding only what it needs, and the dir is
 // removed on success, failure, timeout and cancel. These are the exact flags
 // the Rust adapters in Phase 1 should reproduce.
@@ -14,7 +15,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { ROOT } from "./testset";
 
-export type Provider = "claude" | "codex" | "tesseract";
+export type Provider = "claude" | "codex" | "copilot" | "tesseract";
 export type Mode =
 	| "print"
 	| "old_print"
@@ -146,6 +147,7 @@ async function exec(
 		stdin?: string;
 		timeoutMs: number;
 		signal?: AbortSignal;
+		env?: Record<string, string>;
 	},
 ): Promise<ExecResult> {
 	const proc = Bun.spawn(cmd, {
@@ -153,7 +155,7 @@ async function exec(
 		stdin: opts.stdin === undefined ? "ignore" : "pipe",
 		stdout: "pipe",
 		stderr: "pipe",
-		env: { ...process.env, NO_COLOR: "1" },
+		env: { ...process.env, NO_COLOR: "1", ...opts.env },
 	});
 	let killedFor: ExecResult["killedFor"] = null;
 	const kill = (why: NonNullable<ExecResult["killedFor"]>) => {
@@ -231,7 +233,9 @@ export async function runProvider(req: RunRequest): Promise<RunResult> {
 				? await runClaude(req, tmp, image, result)
 				: req.provider === "codex"
 					? await runCodex(req, tmp, result)
-					: await runTesseract(req, tmp, result);
+					: req.provider === "copilot"
+						? await runCopilot(req, tmp, image, result)
+						: await runTesseract(req, tmp, result);
 		result.raw = r.stdout;
 		result.stderr = r.stderr.slice(-4000);
 		if (r.killedFor) {
@@ -347,6 +351,81 @@ async function runClaude(
 		acceptJson(JSON.stringify(final.structured_output), result);
 	else acceptJson(String(final.result ?? ""), result);
 	return r;
+}
+
+/** Strip one surrounding ```json fence; Copilot adds it on every answer. */
+export function unfence(text: string): string {
+	const m = text.trim().match(/^```(?:json)?\s*\n([\s\S]*?)\n?```$/);
+	return m?.[1] ?? text.trim();
+}
+
+// Copilot has no schema flag, so the schema goes into the prompt. Tools:
+// `--available-tools=` (empty) does NOT remove them (it ran a shell command
+// in the spike); an allowlist naming a tool that does not exist does. A
+// fresh COPILOT_HOME keeps the user's plugins, skills and hooks out and
+// holds the session files Copilot writes; it is deleted after the run.
+async function runCopilot(
+	req: RunRequest,
+	tmp: string,
+	image: string,
+	result: RunResult,
+) {
+	const home = mkdtempSync(join(tmpdir(), "akkhara-copilot-home-"));
+	try {
+		const prompt = `${buildPrompt(req.mode)}
+
+The page image is attached. Reply with only one JSON object that matches this JSON Schema, with no prose:
+${schemaText()}`;
+		const args = [
+			"copilot",
+			"-p",
+			prompt,
+			"--attachment",
+			image,
+			"--available-tools=akkhara_no_tools",
+			"--disable-builtin-mcps",
+			"--no-custom-instructions",
+			"--disallow-temp-dir",
+			"--no-auto-update",
+			"--output-format",
+			"json",
+			"--stream",
+			"off",
+			"--no-color",
+			"--log-level",
+			"none",
+		];
+		if (req.model) args.push("--model", req.model);
+		if (req.effort) args.push("--effort", req.effort);
+		const r = await exec(args, {
+			cwd: tmp,
+			timeoutMs: req.timeoutMs,
+			signal: req.signal,
+			env: { COPILOT_HOME: home },
+		});
+		let answer = "";
+		for (const line of r.stdout.split("\n")) {
+			let ev: { type?: string; data?: Record<string, unknown> };
+			try {
+				ev = JSON.parse(line);
+			} catch {
+				continue;
+			}
+			if (ev.type === "tool.execution_start")
+				result.toolCalls.push(String(ev.data?.toolName));
+			if (ev.type === "assistant.message" && ev.data?.content)
+				answer = String(ev.data.content);
+			if (ev.type === "session.usage_checkpoint" || ev.type === "result")
+				result.usage = ev.data ?? result.usage;
+		}
+		if (r.code === 0 && !r.killedFor) {
+			if (!answer) result.error = "copilot: no answer";
+			else acceptJson(unfence(answer), result);
+		}
+		return r;
+	} finally {
+		removeDir(home);
+	}
 }
 
 async function runCodex(req: RunRequest, tmp: string, result: RunResult) {

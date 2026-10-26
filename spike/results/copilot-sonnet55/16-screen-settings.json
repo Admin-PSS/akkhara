@@ -1,0 +1,126 @@
+{
+  "page": "16-screen-settings",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "none",
+  "ok": true,
+  "text": "ဆက်တင်များ\nဘာသာစကား\nမြန်မာ\nအကြောင်းကြားချက်များ\nကိုယ်ရေးအချက်အလက် လုံခြုံရေး\nအကူအညီ နှင့် တုံ့ပြန်ချက်\nအကောင့်မှ ထွက်မည်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆက်တင်များ",
+        "region": {
+          "x": 0.05,
+          "y": 0.1,
+          "w": 0.35,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "ဘာသာစကား",
+        "region": {
+          "x": 0.05,
+          "y": 0.28,
+          "w": 0.25,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "other",
+        "text": "မြန်မာ",
+        "region": {
+          "x": 0.85,
+          "y": 0.27,
+          "w": 0.12,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "အကြောင်းကြားချက်များ",
+        "region": {
+          "x": 0.05,
+          "y": 0.44,
+          "w": 0.4,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "ကိုယ်ရေးအချက်အလက် လုံခြုံရေး",
+        "region": {
+          "x": 0.05,
+          "y": 0.6,
+          "w": 0.6,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "အကူအညီ နှင့် တုံ့ပြန်ချက်",
+        "region": {
+          "x": 0.05,
+          "y": 0.76,
+          "w": 0.5,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "other",
+        "text": "အကောင့်မှ ထွက်မည်",
+        "region": {
+          "x": 0.05,
+          "y": 0.91,
+          "w": 0.4,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10388,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1466470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:34.875Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

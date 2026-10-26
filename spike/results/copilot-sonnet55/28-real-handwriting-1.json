@@ -1,0 +1,110 @@
+{
+  "page": "28-real-handwriting-1",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "<၁၈>\nပလေတိုနစ်ချစ်\n< Platonic Love >\nပလက်ဝမိုဆို ပို့အချစ်တကား ဘွဲ့းသားမရောင် ကျွား၊ ဧ ဖော်တို့ တကွာမကို မေတ္တာနို့ကျ ရာသက်ပန်တိုင် ချစ်မကျိုင်းစိုက် ခန္တာရှိက်လဲ မပေါင်းဘဲ့က်ပါ သန့်စင်မွန်မြတ် စွဲလန်းတဝဲ၏ ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "other",
+        "text": "<၁၈>",
+        "region": {
+          "x": 0.35,
+          "y": 0.03,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 1,
+            "end": 3,
+            "alternatives": [
+              "၁၁",
+              "၁၃",
+              "၁၉"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "heading",
+        "text": "ပလေတိုနစ်ချစ်",
+        "region": {
+          "x": 0.21,
+          "y": 0.09,
+          "w": 0.5,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 13,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "heading",
+        "text": "< Platonic Love >",
+        "region": {
+          "x": 0.21,
+          "y": 0.17,
+          "w": 0.52,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပလက်ဝမိုဆို ပို့အချစ်တကား ဘွဲ့းသားမရောင် ကျွား၊ ဧ ဖော်တို့ တကွာမကို မေတ္တာနို့ကျ ရာသက်ပန်တိုင် ချစ်မကျိုင်းစိုက် ခန္တာရှိက်လဲ မပေါင်းဘဲ့က်ပါ သန့်စင်မွန်မြတ် စွဲလန်းတဝဲ၏ ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.3,
+          "w": 0.3,
+          "h": 0.67
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 100,
+            "alternatives": []
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Handwritten, small, hard to read; the poem body is a low-confidence best-effort reading, and the page number and title are also uncertain."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 16187,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1968720000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:33:17.818Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

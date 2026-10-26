@@ -1,0 +1,95 @@
+{
+  "page": "05-clean-story",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ရွှေရောင်ငါးလေး\nရှေးအခါက တောအုပ်ကြီးတစ်ခုအနီးတွင် ရွာငယ်လေးတစ်ရွာ ရှိသည်။ ထိုရွာတွင် ကျွဲကျောင်းသား လူငယ်တစ်ဦး နေထိုင်သည်။\nသူသည် နေ့စဉ် နံနက်စောစော ထ၍ ကျွဲများကို မြက်ခင်းပြင်သို့ မောင်းနှင်သွားလေ့ရှိသည်။ တစ်နေ့တွင် သူသည် မြစ်ကမ်းနားတွင် ရွှေရောင်ငါးလေးတစ်ကောင်ကို တွေ့ရှိခဲ့သည်။\nငါးလေးက “ကျွန်ုပ်ကို ကယ်ပါ” ဟု ပြောသဖြင့် လူငယ်သည် အံ့ဩသွားလေသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရွှေရောင်ငါးလေး",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.14,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရှေးအခါက တောအုပ်ကြီးတစ်ခုအနီးတွင် ရွာငယ်လေးတစ်ရွာ ရှိသည်။ ထိုရွာတွင် ကျွဲကျောင်းသား လူငယ်တစ်ဦး နေထိုင်သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.37,
+          "w": 0.84,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 5,
+            "alternatives": [
+              "ရှေးအခါ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "သူသည် နေ့စဉ် နံနက်စောစော ထ၍ ကျွဲများကို မြက်ခင်းပြင်သို့ မောင်းနှင်သွားလေ့ရှိသည်။ တစ်နေ့တွင် သူသည် မြစ်ကမ်းနားတွင် ရွှေရောင်ငါးလေးတစ်ကောင်ကို တွေ့ရှိခဲ့သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.46,
+          "w": 0.84,
+          "h": 0.15
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ငါးလေးက “ကျွန်ုပ်ကို ကယ်ပါ” ဟု ပြောသဖြင့် လူငယ်သည် အံ့ဩသွားလေသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.69,
+          "w": 0.55,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Image text read as Unicode; some words (e.g. ကျွန်ုပ်, အံ့ဩ) have moderate reading confidence."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11801,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1687470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:31:49.968Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

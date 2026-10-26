@@ -1,0 +1,101 @@
+{
+  "page": "12-mixed-meeting",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "အစည်းအဝေး ဖိတ်ကြားလွှာ\nရက်စွဲ – Monday, 4 November 2026\nအချိန် – နံနက် ၁၀:၀၀ နာရီ\nနေရာ – Conference Room B၊ ၃ လွှာ\nအကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အစည်းအဝေး ဖိတ်ကြားလွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.18,
+          "w": 0.33,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "ရက်စွဲ – Monday, 4 November 2026",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.33,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "အချိန် – နံနက် ၁၀:၀၀ နာရီ",
+        "region": {
+          "x": 0.08,
+          "y": 0.47,
+          "w": 0.22,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "နေရာ – Conference Room B၊ ၃ လွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.6,
+          "w": 0.33,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "အကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+        "region": {
+          "x": 0.08,
+          "y": 0.74,
+          "w": 0.6,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12693,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1709810000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:22:11.015Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

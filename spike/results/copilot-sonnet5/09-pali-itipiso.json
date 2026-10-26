@@ -1,0 +1,100 @@
+{
+  "page": "09-pali-itipiso",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားဂုဏ်တော်\nကြွတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္မုဒ္ဓေါ ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။\nမနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားဂုဏ်တော်",
+        "region": {
+          "x": 0.06,
+          "y": 0.2,
+          "w": 0.3,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ကြွတိပိ သော ဘဂဝါ အရဟံ သမ္မာသမ္မုဒ္ဓေါ ဝိဇ္ဇာစရဏသမ္ပန္နော သုဂတော လောကဝိဒူ အနုတ္တရော ပုရိသဒမ္မသာရထိ သတ္ထာ ဒေဝမနုဿာနံ ဗုဒ္ဓေါ ဘဂဝါ။",
+        "region": {
+          "x": 0.06,
+          "y": 0.42,
+          "w": 0.9,
+          "h": 0.15
+        },
+        "uncertain": [
+          {
+            "start": 15,
+            "end": 24,
+            "alternatives": [
+              "သမ္မာသမ္မုဒ္ဓေါ",
+              "သမ္မာသမ္ဗုဒ္ဓေါ"
+            ]
+          },
+          {
+            "start": 65,
+            "end": 70,
+            "alternatives": [
+              "ဗုဒ္ဓေါ",
+              "ဗုဒ္ဓ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မနောပုဗ္ဗင်္ဂမာ ဓမ္မာ၊ မနောသေဋ္ဌာ မနောမယာ။",
+        "region": {
+          "x": 0.06,
+          "y": 0.75,
+          "w": 0.6,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 14,
+            "alternatives": [
+              "မနောပုဗ္ဗင်္ဂမာ",
+              "မနောပုဗ္ဗင်္ဂမ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Pali verse in Myanmar script (Buddhist recollection formula and Dhammapada opening line). Some conjunct/kinzi spellings marked uncertain due to small stacked consonant clusters."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 16048,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1860810000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:21:54.970Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

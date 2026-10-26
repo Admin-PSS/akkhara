@@ -1,0 +1,62 @@
+{
+  "page": "25-sign-nosmoking",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "sign",
+  "prep": "none",
+  "ok": true,
+  "text": "ဆေးလိပ် မသောက်ရ\nNo Smoking",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဆေးလိပ် မသောက်ရ",
+        "region": {
+          "x": 0.1,
+          "y": 0.3,
+          "w": 0.8,
+          "h": 0.25
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "caption",
+        "text": "No Smoking",
+        "region": {
+          "x": 0.3,
+          "y": 0.6,
+          "w": 0.4,
+          "h": 0.15
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Red rectangular sign with white border, white Myanmar and English text."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10703,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1258560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:23:43.251Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

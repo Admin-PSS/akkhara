@@ -1,0 +1,7 @@
+{
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "auto",
+  "prep": "none"
+}

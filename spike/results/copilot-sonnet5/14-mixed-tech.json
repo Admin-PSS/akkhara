@@ -1,0 +1,75 @@
+{
+  "page": "14-mixed-tech",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "နည်းပညာ သတင်း\nSmartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျှင်မြန်စွာ တိုးတက်လာခဲ့သည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နည်းပညာ သတင်း",
+        "region": {
+          "x": 0.07,
+          "y": 0.13,
+          "w": 0.3,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျှင်မြန်စွာ တိုးတက်လာခဲ့သည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။",
+        "region": {
+          "x": 0.07,
+          "y": 0.4,
+          "w": 0.75,
+          "h": 0.15
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+        "region": {
+          "x": 0.07,
+          "y": 0.65,
+          "w": 0.65,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12128,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1547560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:22:23.724Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

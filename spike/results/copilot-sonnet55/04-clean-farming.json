@@ -1,0 +1,100 @@
+{
+  "page": "04-clean-farming",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "စိုက်ပျိုးရေး\nမြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ဧရာဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နှမ်း နှင့် ကြီ တို့ကို စိုက်ပျိုးကြသည်။\nတောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ဈာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စိုက်ပျိုးရေး",
+        "region": {
+          "x": 0.08,
+          "y": 0.16,
+          "w": 0.15,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ဧရာဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နှမ်း နှင့် ကြီ တို့ကို စိုက်ပျိုးကြသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.84,
+          "h": 0.24
+        },
+        "uncertain": [
+          {
+            "start": 88,
+            "end": 90,
+            "alternatives": [
+              "ကြီ",
+              "ကြည်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "တောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ဈာလုံးကျွတ် ဝိုင်းဝန်း ကူညီကြလေ့ရှိသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.6,
+          "w": 0.84,
+          "h": 0.24
+        },
+        "uncertain": [
+          {
+            "start": 44,
+            "end": 46,
+            "alternatives": [
+              "ကွဲ",
+              "ကျွဲ"
+            ]
+          },
+          {
+            "start": 84,
+            "end": 92,
+            "alternatives": [
+              "ဈာလုံးကျွတ်",
+              "ရွာလုံးကျွတ်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed Unicode page; some words in the image are unusual and were transcribed as shown, with uncertain ones flagged."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12114,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1693720000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:31:50.001Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

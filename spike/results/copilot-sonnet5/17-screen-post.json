@@ -1,0 +1,122 @@
+{
+  "page": "17-screen-post",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "none",
+  "ok": true,
+  "text": "မြိုးတော် စာကြည့်တိုက်\n၂ နာရီ\nစာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်ပါသည်။ ကလေးများအတွက် ပုံပြင်အစုပ်များ၊ ကွန်ပျူတာခန်းနှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်။ အားလုံးကို ဖိတ်ကြားအပ်ပါသည်။\nLike\nComment\nShare",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မြိုးတော် စာကြည့်တိုက်",
+        "region": {
+          "x": 0.05,
+          "y": 0.08,
+          "w": 0.5,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "other",
+        "text": "၂ နာရီ",
+        "region": {
+          "x": 0.05,
+          "y": 0.17,
+          "w": 0.2,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "စာကြည့်တိုက်အသစ်ကို လာမည့် စနေနေ့တွင် ဖွင့်လှစ်မည် ဖြစ်ပါသည်။ ကလေးများအတွက် ပုံပြင်အစုပ်များ၊ ကွန်ပျူတာခန်းနှင့် စာဖတ်ဝိုင်းများ ပါဝင်ပါသည်။ အားလုံးကို ဖိတ်ကြားအပ်ပါသည်။",
+        "region": {
+          "x": 0.05,
+          "y": 0.25,
+          "w": 0.9,
+          "h": 0.35
+        },
+        "uncertain": [
+          {
+            "start": 56,
+            "end": 60,
+            "alternatives": [
+              "အစုပ်",
+              "အစုံ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "other",
+        "text": "Like",
+        "region": {
+          "x": 0.08,
+          "y": 0.78,
+          "w": 0.15,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "Comment",
+        "region": {
+          "x": 0.38,
+          "y": 0.78,
+          "w": 0.25,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "other",
+        "text": "Share",
+        "region": {
+          "x": 0.78,
+          "y": 0.78,
+          "w": 0.15,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Screenshot of a social media style post with Myanmar text (Unicode) and English UI buttons Like/Comment/Share."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 13770,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1657060000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:22:50.535Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

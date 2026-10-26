@@ -1,0 +1,74 @@
+{
+  "page": "04-clean-farming",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "စိုက်ပျိုးရေး\nမြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ရောဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နမ်း နှင့် ကြီ တို့ကို စိုက်ပျိုးကြသည်။\nတောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကျွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ရွာလုံးကျွတ် ပိုင်ဝန်း ကူညီကြလေ့ရှိသည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "စိုက်ပျိုးရေး",
+        "region": {
+          "x": 0.06,
+          "y": 0.08,
+          "w": 0.3,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "မြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ရောဝတီ မြစ်ဝကျွန်းပေါ်ဒေသတွင် စပါးကို အဓိက စိုက်ပျိုးကြပြီး အညာဒေသတွင် ပဲမျိုးစုံ၊ နမ်း နှင့် ကြီ တို့ကို စိုက်ပျိုးကြသည်။",
+        "region": {
+          "x": 0.06,
+          "y": 0.19,
+          "w": 0.86,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "တောင်သူလယ်သမားများသည် မိုးရာသီ အစတွင် ကျွဲ၊ နွားများဖြင့် လယ်ထွန်ကြသည်။ ရိတ်သိမ်းချိန်တွင် ရွာလုံးကျွတ် ပိုင်ဝန်း ကူညီကြလေ့ရှိသည်။",
+        "region": {
+          "x": 0.06,
+          "y": 0.34,
+          "w": 0.86,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 218682,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 41916470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:24:46.693Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

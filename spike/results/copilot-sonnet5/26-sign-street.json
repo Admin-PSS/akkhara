@@ -1,0 +1,62 @@
+{
+  "page": "26-sign-street",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "sign",
+  "prep": "none",
+  "ok": true,
+  "text": "ရွှေတိဂုံဘုရားလမ်း\nShwedagon Pagoda Road",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရွှေတိဂုံဘုရားလမ်း",
+        "region": {
+          "x": 0.13,
+          "y": 0.35,
+          "w": 0.75,
+          "h": 0.25
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "caption",
+        "text": "Shwedagon Pagoda Road",
+        "region": {
+          "x": 0.2,
+          "y": 0.63,
+          "w": 0.6,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Green road sign with white border and text, photographed against a gray background."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11562,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1256810000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:23:45.531Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

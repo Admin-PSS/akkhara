@@ -1,0 +1,178 @@
+{
+  "page": "20-form-prices",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ဈေးနှုန်းစာရင်း\nပစ္စည်း\nဈေးနှုန်း\nဆန် (၁ ပြည်)\n၃၅၀၀ ကျပ်\nဆီ (၁ ပိသာ)\n၈၂၀၀ ကျပ်\nကြက်ဥ (၁၀ လုံး)\n၄၅၀၀ ကျပ်\nသကြား (၁ ပိသာ)\n၅၀၀၀ ကျပ်",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဈေးနှုန်းစာရင်း",
+        "region": {
+          "x": 0.07,
+          "y": 0.15,
+          "w": 0.2,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "table_cell",
+        "text": "ပစ္စည်း",
+        "region": {
+          "x": 0.09,
+          "y": 0.3,
+          "w": 0.1,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "table_cell",
+        "text": "ဈေးနှုန်း",
+        "region": {
+          "x": 0.43,
+          "y": 0.3,
+          "w": 0.1,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "table_cell",
+        "text": "ဆန် (၁ ပြည်)",
+        "region": {
+          "x": 0.09,
+          "y": 0.38,
+          "w": 0.2,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "table_cell",
+        "text": "၃၅၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.38,
+          "w": 0.15,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "table_cell",
+        "text": "ဆီ (၁ ပိသာ)",
+        "region": {
+          "x": 0.09,
+          "y": 0.46,
+          "w": 0.2,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "table_cell",
+        "text": "၈၂၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.46,
+          "w": 0.15,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "table_cell",
+        "text": "ကြက်ဥ (၁၀ လုံး)",
+        "region": {
+          "x": 0.09,
+          "y": 0.54,
+          "w": 0.2,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b9",
+        "kind": "table_cell",
+        "text": "၄၅၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.54,
+          "w": 0.15,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b10",
+        "kind": "table_cell",
+        "text": "သကြား (၁ ပိသာ)",
+        "region": {
+          "x": 0.09,
+          "y": 0.62,
+          "w": 0.2,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b11",
+        "kind": "table_cell",
+        "text": "၅၀၀၀ ကျပ်",
+        "region": {
+          "x": 0.43,
+          "y": 0.62,
+          "w": 0.15,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Table with price list. Text colors vary (black, blue, green, orange) but transcription reflects text content only."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 16778,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 2322560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:23:04.336Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

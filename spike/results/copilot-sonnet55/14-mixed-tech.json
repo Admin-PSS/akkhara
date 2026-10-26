@@ -1,0 +1,83 @@
+{
+  "page": "14-mixed-tech",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "နည်းပညာ သတင်း\nSmartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျင်မြန်စွာ တိုးတက်လာခဲ့သည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။\nWi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "နည်းပညာ သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.2,
+          "w": 0.2,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "Smartphone အသုံးပြုသူ အရေအတွက်သည် မြန်မာနိုင်ငံတွင် လျင်မြန်စွာ တိုးတက်လာခဲ့သည်။ Facebook၊ Viber နှင့် Telegram တို့ကို လူကြိုက်များသည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.38,
+          "w": 0.74,
+          "h": 0.2
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "Smartphone"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "Wi-Fi ချိတ်ဆက်ရန် Settings > Network သို့ သွားပြီး password ကို ရိုက်ထည့်ပါ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.63,
+          "w": 0.65,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Printed Unicode page. Punctuation after Facebook is shown as ၊ (small mark) and the text was read as such."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10234,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1432470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:24.444Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

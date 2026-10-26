@@ -1,0 +1,179 @@
+{
+  "page": "28-real-handwriting-1",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "( ၁၁ )\n…\n< Platonic Love >\nပထမဆုံး ပထီးအချစ်ကား ခြွေးသားမဆုံ ကျား ၊ ၈ ဖော်ဝတို တစ်ကျွန်နေသို့ မေတ္တာပို့၍ ရာသက်ပန်တိုင် ချစ်မကြိုင်စွိတ် ဒန္တြာရှိသကလ မပေါင်းသင်းတာပါ သန့်စင်ဖြူစင်ဖြတ် ဖြိုလနှံးတာဝန်ကျေ ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "other",
+        "text": "( ၁၁ )",
+        "region": {
+          "x": 0.35,
+          "y": 0.03,
+          "w": 0.15,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "heading",
+        "text": "…",
+        "region": {
+          "x": 0.2,
+          "y": 0.1,
+          "w": 0.55,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": true
+      },
+      {
+        "id": "b3",
+        "kind": "heading",
+        "text": "< Platonic Love >",
+        "region": {
+          "x": 0.2,
+          "y": 0.18,
+          "w": 0.5,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပထမဆုံး ပထီးအချစ်ကား ခြွေးသားမဆုံ ကျား ၊ ၈ ဖော်ဝတို တစ်ကျွန်နေသို့ မေတ္တာပို့၍ ရာသက်ပန်တိုင် ချစ်မကြိုင်စွိတ် ဒန္တြာရှိသကလ မပေါင်းသင်းတာပါ သန့်စင်ဖြူစင်ဖြတ် ဖြိုလနှံးတာဝန်ကျေ ။",
+        "region": {
+          "x": 0.15,
+          "y": 0.26,
+          "w": 0.45,
+          "h": 0.6
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 9,
+            "alternatives": [
+              "ပလက်ဝတီခန်",
+              "ပထမဆုံး"
+            ]
+          },
+          {
+            "start": 10,
+            "end": 18,
+            "alternatives": [
+              "ပထီးအချစ်ကား",
+              "ပထမအချစ်ကား"
+            ]
+          },
+          {
+            "start": 19,
+            "end": 26,
+            "alternatives": [
+              "ခြွေးသားမဆုံ"
+            ]
+          },
+          {
+            "start": 27,
+            "end": 36,
+            "alternatives": [
+              "ကျား ၊ ၈ ဖော်ဝတို"
+            ]
+          },
+          {
+            "start": 37,
+            "end": 46,
+            "alternatives": [
+              "တကျွာနေသို",
+              "တစ်ကျွန်နေသို့"
+            ]
+          },
+          {
+            "start": 47,
+            "end": 53,
+            "alternatives": [
+              "မေတ္တာပို့၍"
+            ]
+          },
+          {
+            "start": 54,
+            "end": 62,
+            "alternatives": [
+              "ရာသက်ပန်တိုင်"
+            ]
+          },
+          {
+            "start": 63,
+            "end": 72,
+            "alternatives": [
+              "ချစ်မကြိုင်စွိတ်",
+              "ချစ်မကြုံစွိတ်"
+            ]
+          },
+          {
+            "start": 73,
+            "end": 82,
+            "alternatives": [
+              "ဒန္တြာရှိသကလ",
+              "ဒန္တြာရှိက်လ"
+            ]
+          },
+          {
+            "start": 83,
+            "end": 93,
+            "alternatives": [
+              "မပေါင်းသင်းတာပါ"
+            ]
+          },
+          {
+            "start": 94,
+            "end": 104,
+            "alternatives": [
+              "သန့်စင်ဖြူစင်ဖြတ်"
+            ]
+          },
+          {
+            "start": 105,
+            "end": 117,
+            "alternatives": [
+              "ဖြိုလနှံးတာဝန်ကျေ",
+              "ဖိုလနှံးတာဝန်ကျေ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Handwritten page with a very cursive illegible title (block b2) followed by its English equivalent 'Platonic Love'. The main body is a short verse/poem written in highly abbreviated handwriting; transcription of b4 is low-confidence throughout — nearly every word carries uncertainty due to merged medials and unclear letterforms. Line breaks in the poem were joined into one text per paragraph convention, but original line order preserved."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 38049,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 4146310000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:23:57.495Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

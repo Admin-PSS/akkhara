@@ -1,0 +1,74 @@
+{
+  "page": "02-clean-weather",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ရာသီဥတု သတင်း\nရန်ကန်မြို့တွင် ယနေ့ နံနက်ပိုင်း၌ မိုးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယ်ပိုင်းတွင် ရာသီဥတု သာယာခဲ့သည်။\nမိုးလေဝသနှင့် ဇလဗေဒ ညွှန်ကြားမှုဦးစီးဌာန၏ ခန့်မှန်းချက်အရ လာမည့် သုံးရက်အတွင်း ကမ်းရိုးတန်း ဒေသများတွင် မိုးသည်းထန်စွာ ရွာနိုင်သည်။ ရေကြောင်းသွားလာမှုကို သတိပြုရန် လိုအပ်သည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရာသီဥတု သတင်း",
+        "region": {
+          "x": 0.04,
+          "y": 0.22,
+          "w": 0.3,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရန်ကန်မြို့တွင် ယနေ့ နံနက်ပိုင်း၌ မိုးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယ်ပိုင်းတွင် ရာသီဥတု သာယာခဲ့သည်။",
+        "region": {
+          "x": 0.04,
+          "y": 0.44,
+          "w": 0.92,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မိုးလေဝသနှင့် ဇလဗေဒ ညွှန်ကြားမှုဦးစီးဌာန၏ ခန့်မှန်းချက်အရ လာမည့် သုံးရက်အတွင်း ကမ်းရိုးတန်း ဒေသများတွင် မိုးသည်းထန်စွာ ရွာနိုင်သည်။ ရေကြောင်းသွားလာမှုကို သတိပြုရန် လိုအပ်သည်။",
+        "region": {
+          "x": 0.04,
+          "y": 0.6,
+          "w": 0.92,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 19308,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1659560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:21:11.082Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

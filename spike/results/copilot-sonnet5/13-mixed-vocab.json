@@ -1,0 +1,140 @@
+{
+  "page": "13-mixed-vocab",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "English – Myanmar Vocabulary\napple – ပန်းသီး\nbook – စာအုပ်\ncomputer – ကွန်ပျူတာ\nschool – ကျောင်း\nship – သဘော်\nteacher – ဆရာ\nwater – ရေ",
+  "parsed": {
+    "page_language": [
+      "en",
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "English – Myanmar Vocabulary",
+        "region": {
+          "x": 0.08,
+          "y": 0.11,
+          "w": 0.4,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "apple – ပန်းသီး",
+        "region": {
+          "x": 0.08,
+          "y": 0.24,
+          "w": 0.16,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "book – စာအုပ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "computer – ကွန်ပျူတာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.42,
+          "w": 0.22,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "school – ကျောင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.51,
+          "w": 0.17,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "ship – သဘော်",
+        "region": {
+          "x": 0.08,
+          "y": 0.6,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "teacher – ဆရာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.69,
+          "w": 0.16,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "list_item",
+        "text": "water – ရေ",
+        "region": {
+          "x": 0.08,
+          "y": 0.79,
+          "w": 0.13,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": ""
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14433,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1988560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:22:23.191Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

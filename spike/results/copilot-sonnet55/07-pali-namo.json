@@ -1,0 +1,135 @@
+{
+  "page": "07-pali-namo",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားရှိခိုး\nနမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။\nဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nဓမ္မံ သရဏံ ဂစ္ဆာမိ။\nသံဃံ သရဏံ ဂစ္ဆာမိ။\nဒုတိယမ္പိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nတတိယမ္പိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "pi"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားရှိခိုး",
+        "region": {
+          "x": 0.43,
+          "y": 0.14,
+          "w": 0.14,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "နမော တဿ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓဿ။",
+        "region": {
+          "x": 0.23,
+          "y": 0.26,
+          "w": 0.52,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 9,
+            "end": 10,
+            "alternatives": [
+              "ဿ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.4,
+          "y": 0.39,
+          "w": 0.19,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဓမ္မံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.41,
+          "y": 0.5,
+          "w": 0.18,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "သံဃံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.4,
+          "y": 0.61,
+          "w": 0.19,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဒုတိယမ္പိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.36,
+          "y": 0.72,
+          "w": 0.27,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "တတိယမ္പိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.36,
+          "y": 0.83,
+          "w": 0.27,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Lines b6 and b7 contain a stray Malayalam character (പ) by mistake; the intended reading is ပ (ဒုတိယម្പិ → ဒုတိယမ္ပိ / တတိယမ္ပိ)."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 12652,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1892470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:01.789Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

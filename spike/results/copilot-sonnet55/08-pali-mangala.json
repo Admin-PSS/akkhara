@@ -1,0 +1,106 @@
+{
+  "page": "08-pali-mangala",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္ဂလသုတ်\nဧဝံ မေ သုတံ – ကော် သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။\nအသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။\nပူဇာ စ ပူဇနေယျာနံ၊ တဒ် မင်္ဂလမုတ္တမံ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "pi"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မင်္ဂလသုတ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.14,
+          "w": 0.13,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ဧဝံ မေ သုတံ – ကော် သမယံ ဘဂဝါ သာဝတ္ထိယံ ဝိဟရတိ ဇေတဝနေ အနာထပိဏ္ဍိကဿ အာရာမေ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.31,
+          "w": 0.8,
+          "h": 0.2
+        },
+        "uncertain": [
+          {
+            "start": 11,
+            "end": 14,
+            "alternatives": [
+              "ကေ",
+              "ကော"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အသေဝနာ စ ဗာလာနံ၊ ပဏ္ဍိတာနဉ္စ သေဝနာ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.57,
+          "w": 0.4,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပူဇာ စ ပူဇနေယျာနံ၊ တဒ် မင်္ဂလမုတ္တမံ။",
+        "region": {
+          "x": 0.08,
+          "y": 0.69,
+          "w": 0.38,
+          "h": 0.09
+        },
+        "uncertain": [
+          {
+            "start": 24,
+            "end": 27,
+            "alternatives": [
+              "တေ",
+              "တံ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "The glyphs are small and some conjuncts are hard to read. The words after 'ကော်' and 'တဒ်' in blocks 2 and 4 are best guesses."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11879,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1599470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:01.764Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "page": "29-real-handwriting-2",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "ချူးမယ်မှာန\nရဲ့ရဲ့ဆုံးကိုင်\nမှာနမျှတ်တိုင်\nခိုင်မြဲစေမယ်\nခိုင်မြဲနေမယ် ... ။\nတွန့်ခိုက်ဝိုးတွေ့\nကျွန်ဖြေတလမ်းအတွက်\nခရီးဆက်တဲ့အဒီ\nတွယ်တာတဲ့သူ၊ ဖယ်ရှိတဲ့လူ\nစာနာစွဲသူ၊ မာယာနဲ့လူ\nလူ...\nသူများစွာနဲ့\nတွဲဖက်တာနှီးခင်\nခိုးတွက်တာနှီးမယ်\nဝမက်တာနှီးမယ်\nကဲ့အက်တာနှီးမယ် ... ။\nဒီပေမယ့်\nရင်ထဲက ဗျာထဝပုဒ်နဲ့\nအဝကိုခွ်ဟ်မောင်းယင်း\nအတင်းအမျင်း\nစောင်းဖြောင်းကဲ့ ဂုံခြင်းတွေကို\nဒူးပေက္ခာနဲ့ ... တွက်\nခံယူချက်ကို အသက်မွှင်း\nယုံကြည်ခြင်းကို ဒွေးဖက်သဲ ... ။\nရဲ့ရဲ့ဆုပ်ကိုင်\nမှာနဖြတ်တိုင်\nမယိုင်ငဲ့\nဒီဖွာနေရဲ့တယ်\nဒီဖွာစွေရဲ့တယ်\nဒီဖွာကြွေရဲ့တယ် ... ။\nသူဝတ်ကျော်\nX . ။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ချူးမယ်မှာန",
+        "region": {
+          "x": 0.25,
+          "y": 0.09,
+          "w": 0.45,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 3,
+            "alternatives": [
+              "ချူး",
+              "ချူ",
+              "ချိုး"
+            ]
+          },
+          {
+            "start": 3,
+            "end": 11,
+            "alternatives": [
+              "မယ်မှာန",
+              "မယ်မှာနာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "ရဲ့ရဲ့ဆုံးကိုင်\nမှာနမျှတ်တိုင်\nခိုင်မြဲစေမယ်\nခိုင်မြဲနေမယ် ... ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.17,
+          "w": 0.5,
+          "h": 0.07
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 6,
+            "alternatives": [
+              "ရဲ့ရဲ့ဆုံးကိုင်",
+              "ရဲ့ရဲ့ဆုပ်ကိုင်"
+            ]
+          },
+          {
+            "start": 7,
+            "end": 13,
+            "alternatives": [
+              "မှာနမျှတ်တိုင်",
+              "မှာနဖြတ်တိုင်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "တွန့်ခိုက်ဝိုးတွေ့\nကျွန်ဖြေတလမ်းအတွက်\nခရီးဆက်တဲ့အဒီ\nတွယ်တာတဲ့သူ၊ ဖယ်ရှိတဲ့လူ\nစာနာစွဲသူ၊ မာယာနဲ့လူ",
+        "region": {
+          "x": 0.18,
+          "y": 0.24,
+          "w": 0.55,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 9,
+            "alternatives": [
+              "တွန့်ခိုက်ဝိုးတွေ့",
+              "တွန်ခိုက်ဝိုးဝေ့"
+            ]
+          },
+          {
+            "start": 10,
+            "end": 28,
+            "alternatives": [
+              "ကျွန်ဖြေတလမ်းအတွက်",
+              "ကျွန်ဖြေတလမ်းအတွက"
+            ]
+          },
+          {
+            "start": 29,
+            "end": 42,
+            "alternatives": [
+              "ခရီးဆက်တဲ့အဒီ",
+              "ခရီးဆက်တွဲ့အဒီ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "လူ...",
+        "region": {
+          "x": 0.2,
+          "y": 0.33,
+          "w": 0.2,
+          "h": 0.02
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "သူများစွာနဲ့\nတွဲဖက်တာနှီးခင်\nခိုးတွက်တာနှီးမယ်\nဝမက်တာနှီးမယ်\nကဲ့အက်တာနှီးမယ် ... ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.35,
+          "w": 0.5,
+          "h": 0.09
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 7,
+            "alternatives": [
+              "သူများစွာနဲ့"
+            ]
+          },
+          {
+            "start": 8,
+            "end": 22,
+            "alternatives": [
+              "တွဲဖက်တာနှီးခင်",
+              "တွဲဖက်တာနှီးခင်း"
+            ]
+          },
+          {
+            "start": 23,
+            "end": 38,
+            "alternatives": [
+              "ခိုးတွက်တာနှီးမယ်",
+              "ချွေတွက်တာနှီးမယ်"
+            ]
+          },
+          {
+            "start": 39,
+            "end": 52,
+            "alternatives": [
+              "ဝမက်တာနှီးမယ်",
+              "စွမက်တာနှီးမယ်"
+            ]
+          },
+          {
+            "start": 53,
+            "end": 68,
+            "alternatives": [
+              "ကဲ့အက်တာနှီးမယ်",
+              "ကဲ့ကျက်တာနှီးမယ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "ဒီပေမယ့်\nရင်ထဲက ဗျာထဝပုဒ်နဲ့\nအဝကိုခွ်ဟ်မောင်းယင်း\nအတင်းအမျင်း\nစောင်းဖြောင်းကဲ့ ဂုံခြင်းတွေကို\nဒူးပေက္ခာနဲ့ ... တွက်\nခံယူချက်ကို အသက်မွှင်း\nယုံကြည်ခြင်းကို ဒွေးဖက်သဲ ... ။",
+        "region": {
+          "x": 0.18,
+          "y": 0.44,
+          "w": 0.6,
+          "h": 0.15
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 8,
+            "alternatives": [
+              "ဒီပေမယ့်"
+            ]
+          },
+          {
+            "start": 9,
+            "end": 27,
+            "alternatives": [
+              "ရင်ထဲက ဗျာထဝပုဒ်နဲ့",
+              "ရင်ထဲက ဗျာတဝပုဒ်နဲ့"
+            ]
+          },
+          {
+            "start": 28,
+            "end": 48,
+            "alternatives": [
+              "အဝကိုခွ်ဟ်မောင်းယင်း",
+              "အဝကိုခွဲမောင်းယင်း"
+            ]
+          },
+          {
+            "start": 49,
+            "end": 61,
+            "alternatives": [
+              "အတင်းအမျင်း"
+            ]
+          },
+          {
+            "start": 62,
+            "end": 90,
+            "alternatives": [
+              "စောင်းဖြောင်းကဲ့ ဂုံခြင်းတွေကို",
+              "စောင်းဖြောင်းကဲ့ ဂုံခြင်းတွေ့ကို"
+            ]
+          },
+          {
+            "start": 91,
+            "end": 107,
+            "alternatives": [
+              "ဒူးပေက္ခာနဲ့ ... တွက်",
+              "ဒူးပေက္ခာနဲ့ ... တွယ်"
+            ]
+          },
+          {
+            "start": 108,
+            "end": 131,
+            "alternatives": [
+              "ခံယူချက်ကို အသက်မွှင်း",
+              "ခံယူချက်ကို အသက်မွှေးင်း"
+            ]
+          },
+          {
+            "start": 132,
+            "end": 160,
+            "alternatives": [
+              "ယုံကြည်ခြင်းကို ဒွေးဖက်သဲ",
+              "ယုံကြည်ခြင်းကို ပွေးဖက်သဲ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "ရဲ့ရဲ့ဆုပ်ကိုင်\nမှာနဖြတ်တိုင်\nမယိုင်ငဲ့\nဒီဖွာနေရဲ့တယ်\nဒီဖွာစွေရဲ့တယ်\nဒီဖွာကြွေရဲ့တယ် ... ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.63,
+          "w": 0.5,
+          "h": 0.1
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 6,
+            "alternatives": [
+              "ရဲ့ရဲ့ဆုပ်ကိုင်"
+            ]
+          },
+          {
+            "start": 7,
+            "end": 13,
+            "alternatives": [
+              "မှာနဖြတ်တိုင်"
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "alternatives": [
+              "မယိုင်ငဲ့",
+              "မယိုင်ငဲ"
+            ]
+          },
+          {
+            "start": 21,
+            "end": 33,
+            "alternatives": [
+              "ဒီဖွာနေရဲ့တယ်",
+              "ဒီဖွာနေရင့်တယ်"
+            ]
+          },
+          {
+            "start": 34,
+            "end": 46,
+            "alternatives": [
+              "ဒီဖွာစွေရဲ့တယ်",
+              "ဒီဖွာစေရဲ့တယ်"
+            ]
+          },
+          {
+            "start": 47,
+            "end": 61,
+            "alternatives": [
+              "ဒီဖွာကြွေရဲ့တယ်",
+              "ဒီဖွာကြေရဲ့တယ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "other",
+        "text": "သူဝတ်ကျော်\nX . ။",
+        "region": {
+          "x": 0.5,
+          "y": 0.78,
+          "w": 0.3,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 10,
+            "alternatives": [
+              "သူဝတ်ကျော်",
+              "သူဝတ်ကျော"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Handwritten page with several blurred/overwritten strokes (ink stains visible on left and right margins). Many medials and vowel signs are ambiguous due to cursive handwriting; uncertain spans marked accordingly. Some words in block b6 (lines 3-6) are especially difficult to read with confidence."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 44955,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 5839310000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:24:08.505Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

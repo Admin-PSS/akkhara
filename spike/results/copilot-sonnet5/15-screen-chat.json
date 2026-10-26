@@ -1,0 +1,139 @@
+{
+  "page": "15-screen-chat",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "screenshot",
+  "prep": "none",
+  "ok": true,
+  "text": "မင်္လာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ\n5:12 PM\nညနေ ၅ နာရီခွဲ အဆင်ပြေလား\n5:14 PM\nရပါတယ်॥ ကော်ဖီဆိုင်မှာ စောင့်နေမယ် နော်\n5:15 PM\nဟုတ်ကဲ့ ခဏနေ တွေ့မယ်\n5:15 PM",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "other",
+        "text": "မင်္လာပါ ဒီနေ့ ဘယ်အချိန် တွေ့မလဲ",
+        "region": {
+          "x": 0.05,
+          "y": 0.08,
+          "w": 0.75,
+          "h": 0.13
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "caption",
+        "text": "5:12 PM",
+        "region": {
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "other",
+        "text": "ညနေ ၅ နာရီခွဲ အဆင်ပြေလား",
+        "region": {
+          "x": 0.35,
+          "y": 0.3,
+          "w": 0.6,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "caption",
+        "text": "5:14 PM",
+        "region": {
+          "x": 0.78,
+          "y": 0.39,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "other",
+        "text": "ရပါတယ်॥ ကော်ဖီဆိုင်မှာ စောင့်နေမယ် နော်",
+        "region": {
+          "x": 0.05,
+          "y": 0.5,
+          "w": 0.75,
+          "h": 0.13
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "caption",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.05,
+          "y": 0.63,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "other",
+        "text": "ဟုတ်ကဲ့ ခဏနေ တွေ့မယ်",
+        "region": {
+          "x": 0.42,
+          "y": 0.72,
+          "w": 0.53,
+          "h": 0.1
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "caption",
+        "text": "5:15 PM",
+        "region": {
+          "x": 0.78,
+          "y": 0.81,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Chat screenshot with alternating message bubbles and timestamps; icons not described."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 14634,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1697560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:22:36.303Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

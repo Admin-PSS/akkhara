@@ -1,0 +1,127 @@
+{
+  "page": "07-pali-namo",
+  "provider": "copilot",
+  "model": "claude-sonnet-5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ဘုရားရှိခိုး\nနမော တသ္သ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓသ္သ။\nဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nဓမ္မံ သရဏံ ဂစ္ဆာမိ။\nသံဃံ သရဏံ ဂစ္ဆာမိ။\nဒုတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။\nတတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "pi"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ဘုရားရှိခိုး",
+        "region": {
+          "x": 0.43,
+          "y": 0.13,
+          "w": 0.15,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "နမော တသ္သ ဘဂဝတော အရဟတော သမ္မာသမ္ဗုဒ္ဓသ္သ။",
+        "region": {
+          "x": 0.25,
+          "y": 0.27,
+          "w": 0.5,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.42,
+          "y": 0.37,
+          "w": 0.17,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ဓမ္မံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.42,
+          "y": 0.48,
+          "w": 0.17,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "သံဃံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.42,
+          "y": 0.59,
+          "w": 0.17,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဒုတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.37,
+          "y": 0.69,
+          "w": 0.26,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "တတိယမ္ပိ ဗုဒ္ဓံ သရဏံ ဂစ္ဆာမိ။",
+        "region": {
+          "x": 0.37,
+          "y": 0.8,
+          "w": 0.26,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Pali chanting text (Buddhist refuge formula) in Myanmar script; stacked consonants and asat preserved as written."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 16201,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 2108560000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5",
+        "cacheExpiresAt": "2026-10-26T10:21:38.912Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

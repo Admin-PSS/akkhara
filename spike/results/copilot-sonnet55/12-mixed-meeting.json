@@ -1,0 +1,110 @@
+{
+  "page": "12-mixed-meeting",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "အစည်းအဝေး ဖိတ်ကြားလွှာ\nရက်စွဲ – Monday, 4 November 2026\nအချိန် – နံနက် ၁၀:၀၀ နာရီ\nနေရာ – Conference Room B၊ ၃ လွှာ\nအကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "အစည်းအဝေး ဖိတ်ကြားလွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.19,
+          "w": 0.3,
+          "h": 0.08
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရက်စွဲ – Monday, 4 November 2026",
+        "region": {
+          "x": 0.08,
+          "y": 0.35,
+          "w": 0.32,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "အချိန် – နံနက် ၁၀:၀၀ နာရီ",
+        "region": {
+          "x": 0.08,
+          "y": 0.49,
+          "w": 0.22,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "နေရာ – Conference Room B၊ ၃ လွှာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.62,
+          "w": 0.3,
+          "h": 0.06
+        },
+        "uncertain": [
+          {
+            "start": 28,
+            "end": 29,
+            "alternatives": [
+              "၃",
+              "ဉ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "အကြောင်းအရာ – Project budget review နှင့် လာမည့်နှစ် အစီအစဉ်များ",
+        "region": {
+          "x": 0.08,
+          "y": 0.76,
+          "w": 0.59,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The comma-like mark after 'Room B' was read as ။/၊ ; chosen ၊. The digit before လွှာ looks like ၃ (could be ၃ vs ဥ-like glyph)."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 10872,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1582970000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:14.509Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

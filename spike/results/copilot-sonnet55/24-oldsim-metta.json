@@ -1,0 +1,77 @@
+{
+  "page": "24-oldsim-metta",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "old_print",
+  "prep": "none",
+  "ok": true,
+  "text": "မေတ္တာပို့\nသဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီယာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "pi"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "မေတ္တာပို့",
+        "region": {
+          "x": 0.08,
+          "y": 0.31,
+          "w": 0.11,
+          "h": 0.12
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "သဗ္ဗေ သတ္တာ အဝေရာ ဟောန္တု၊ အဗျာပဇ္ဇာ ဟောန္တု၊ အနီယာ ဟောန္တု၊ သုခီ အတ္တာနံ ပရိဟရန္တု။",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.82,
+          "h": 0.12
+        },
+        "uncertain": [
+          {
+            "start": 6,
+            "end": 9,
+            "alternatives": [
+              "သတ္တာ"
+            ]
+          },
+          {
+            "start": 26,
+            "end": 32,
+            "alternatives": [
+              "အဗျာပဇ္ဇာ"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Pali metta verse in Myanmar script; image is clean but small, a few conjuncts are doubtful."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11261,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1309470000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:33:01.225Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "page": "13-mixed-vocab",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "English – Myanmar Vocabulary\napple – ပန်းသီး\nbook – စာအုပ်\ncomputer – ကွန်ပျူတာ\nschool – ကျောင်း\nship – သင်္ဘော\nteacher – ဆရာ\nwater – ရေ",
+  "parsed": {
+    "page_language": [
+      "en",
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "English – Myanmar Vocabulary",
+        "region": {
+          "x": 0.08,
+          "y": 0.11,
+          "w": 0.4,
+          "h": 0.07
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "list_item",
+        "text": "apple – ပန်းသီး",
+        "region": {
+          "x": 0.08,
+          "y": 0.23,
+          "w": 0.14,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "list_item",
+        "text": "book – စာအုပ်",
+        "region": {
+          "x": 0.08,
+          "y": 0.33,
+          "w": 0.13,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "list_item",
+        "text": "computer – ကွန်ပျူတာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.43,
+          "w": 0.21,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 11,
+            "end": 18,
+            "alternatives": [
+              "ကွန်ပျူတာ",
+              "ကွန်ပြူတာ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "list_item",
+        "text": "school – ကျောင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.52,
+          "w": 0.15,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "list_item",
+        "text": "ship – သင်္ဘော",
+        "region": {
+          "x": 0.08,
+          "y": 0.62,
+          "w": 0.13,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "list_item",
+        "text": "teacher – ဆရာ",
+        "region": {
+          "x": 0.08,
+          "y": 0.72,
+          "w": 0.14,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "list_item",
+        "text": "water – ရေ",
+        "region": {
+          "x": 0.08,
+          "y": 0.81,
+          "w": 0.1,
+          "h": 0.05
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "The image shows 'ship' with ဘ and a kinzi-like mark; read as သင်္ဘော."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 11505,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1774720000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:32:24.422Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

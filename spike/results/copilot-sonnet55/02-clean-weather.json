@@ -1,0 +1,74 @@
+{
+  "page": "02-clean-weather",
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "mode": "print",
+  "prep": "none",
+  "ok": true,
+  "text": "ရာသီဥတု သတင်း\nရန်ကုန်မြို့တွင် ယနေ့ နံနက်ပိုင်း၌ မိုးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယ်ပိုင်းတွင် ရာသီဥတု သာယာခဲ့သည်။\nမိုးလေဝသနှင့် ဇလဗေဒ ညွှန်ကြားမှုဦးစီးဌာန၏ ခန့်မှန်းချက်အရ လာမည့် သုံးရက်အတွင်း ကမ်းရိုးတန်း ဒေသများတွင် မိုးသည်းထန်စွာ ရွာနိုင်သည်။ ရေကြောင်းသွားလာမှုကို သတိပြုရန် လိုအပ်သည်။",
+  "parsed": {
+    "page_language": [
+      "my"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "heading",
+        "text": "ရာသီဥတု သတင်း",
+        "region": {
+          "x": 0.08,
+          "y": 0.22,
+          "w": 0.2,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "paragraph",
+        "text": "ရန်ကုန်မြို့တွင် ယနေ့ နံနက်ပိုင်း၌ မိုးအနည်းငယ် ရွာသွန်းခဲ့ပြီး နေ့လယ်ပိုင်းတွင် ရာသီဥတု သာယာခဲ့သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.42,
+          "w": 0.83,
+          "h": 0.09
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "paragraph",
+        "text": "မိုးလေဝသနှင့် ဇလဗေဒ ညွှန်ကြားမှုဦးစီးဌာန၏ ခန့်မှန်းချက်အရ လာမည့် သုံးရက်အတွင်း ကမ်းရိုးတန်း ဒေသများတွင် မိုးသည်းထန်စွာ ရွာနိုင်သည်။ ရေကြောင်းသွားလာမှုကို သတိပြုရန် လိုအပ်သည်။",
+        "region": {
+          "x": 0.08,
+          "y": 0.58,
+          "w": 0.83,
+          "h": 0.25
+        },
+        "uncertain": [],
+        "illegible": false
+      }
+    ],
+    "notes": "Clean printed Unicode page."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 15039,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 1963300000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-sonnet-5.5",
+        "cacheExpiresAt": "2026-10-26T10:31:35.282Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}

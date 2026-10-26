@@ -1,0 +1,355 @@
+{
+  "page": "28-real-handwriting-1",
+  "provider": "copilot",
+  "model": "claude-opus-5.5",
+  "effort": null,
+  "mode": "handwriting",
+  "prep": "none",
+  "ok": true,
+  "text": "< ၁၃ >\nပလေတိုးနစ်အချစ်\n< Ptalonic Love >\nပလက်တိုနစ်\nပို့အချစ်ကား\nဝေ့နှုံးသားမရတော်\nကျွား ၊ မ ဖော်တိုး\nတကျာကောင်း\nမေတ္တာမိုး၍\nရာသက်ပန်တိုင်\nချစ်မကုန်နိုင်လိုက်\nခန္ဓာရှိကလေ\nမပေါင်းသင်းကပဲ\nသန့်စင်မှန်မြတ်\nစွဲလန်းတဝဝ်ဖေါ် ။",
+  "parsed": {
+    "page_language": [
+      "my",
+      "en"
+    ],
+    "script_encoding_seen": "unicode",
+    "blocks": [
+      {
+        "id": "b1",
+        "kind": "other",
+        "text": "< ၁၃ >",
+        "region": {
+          "x": 0.35,
+          "y": 0.03,
+          "w": 0.13,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 4,
+            "alternatives": [
+              "၇",
+              "၈"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b2",
+        "kind": "heading",
+        "text": "ပလေတိုးနစ်အချစ်",
+        "region": {
+          "x": 0.21,
+          "y": 0.09,
+          "w": 0.5,
+          "h": 0.08
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 6,
+            "alternatives": [
+              "ပလေတိုနစ်",
+              "ပလက်တိုနစ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b3",
+        "kind": "heading",
+        "text": "< Ptalonic Love >",
+        "region": {
+          "x": 0.21,
+          "y": 0.18,
+          "w": 0.52,
+          "h": 0.06
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b4",
+        "kind": "paragraph",
+        "text": "ပလက်တိုနစ်",
+        "region": {
+          "x": 0.2,
+          "y": 0.29,
+          "w": 0.23,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 6,
+            "alternatives": [
+              "တွန်းသိ",
+              "ဝ္ဓိနစ်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b5",
+        "kind": "paragraph",
+        "text": "ပို့အချစ်ကား",
+        "region": {
+          "x": 0.2,
+          "y": 0.35,
+          "w": 0.24,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 2,
+            "alternatives": [
+              "ပိုအာ",
+              "ပို့ဒါ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b6",
+        "kind": "paragraph",
+        "text": "ဝေ့နှုံးသားမရတော်",
+        "region": {
+          "x": 0.2,
+          "y": 0.4,
+          "w": 0.31,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 4,
+            "alternatives": [
+              "ဝေးသွား",
+              "ဝေ့နှံးသား"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b7",
+        "kind": "paragraph",
+        "text": "ကျွား ၊ မ ဖော်တိုး",
+        "region": {
+          "x": 0.2,
+          "y": 0.46,
+          "w": 0.3,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "ကျား"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b8",
+        "kind": "paragraph",
+        "text": "တကျာကောင်း",
+        "region": {
+          "x": 0.2,
+          "y": 0.51,
+          "w": 0.22,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 1,
+            "end": 4,
+            "alternatives": [
+              "ကျော့ကိုး",
+              "ကျော့ကိုင်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b9",
+        "kind": "paragraph",
+        "text": "မေတ္တာမိုး၍",
+        "region": {
+          "x": 0.2,
+          "y": 0.57,
+          "w": 0.21,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 4,
+            "end": 5,
+            "alternatives": [
+              "မှီ",
+              "မို့"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b10",
+        "kind": "paragraph",
+        "text": "ရာသက်ပန်တိုင်",
+        "region": {
+          "x": 0.2,
+          "y": 0.62,
+          "w": 0.26,
+          "h": 0.04
+        },
+        "uncertain": [],
+        "illegible": false
+      },
+      {
+        "id": "b11",
+        "kind": "paragraph",
+        "text": "ချစ်မကုန်နိုင်လိုက်",
+        "region": {
+          "x": 0.2,
+          "y": 0.67,
+          "w": 0.27,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 9,
+            "alternatives": [
+              "မကျွန်နိုင်ကိုက်",
+              "မကျန်နိုင်စိုက်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b12",
+        "kind": "paragraph",
+        "text": "ခန္ဓာရှိကလေ",
+        "region": {
+          "x": 0.2,
+          "y": 0.73,
+          "w": 0.22,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 3,
+            "end": 6,
+            "alternatives": [
+              "ရှိကလဲ့",
+              "ရှိကလဲ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b13",
+        "kind": "paragraph",
+        "text": "မပေါင်းသင်းကပဲ",
+        "region": {
+          "x": 0.2,
+          "y": 0.78,
+          "w": 0.27,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 4,
+            "end": 8,
+            "alternatives": [
+              "တိုက်ပဲ",
+              "သိုက်ပဲ"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b14",
+        "kind": "paragraph",
+        "text": "သန့်စင်မှန်မြတ်",
+        "region": {
+          "x": 0.2,
+          "y": 0.83,
+          "w": 0.28,
+          "h": 0.04
+        },
+        "uncertain": [
+          {
+            "start": 4,
+            "end": 6,
+            "alternatives": [
+              "မှုနှင့်",
+              "မှန့်"
+            ]
+          }
+        ],
+        "illegible": false
+      },
+      {
+        "id": "b15",
+        "kind": "paragraph",
+        "text": "စွဲလန်းတဝဝ်ဖေါ် ။",
+        "region": {
+          "x": 0.2,
+          "y": 0.88,
+          "w": 0.32,
+          "h": 0.05
+        },
+        "uncertain": [
+          {
+            "start": 0,
+            "end": 1,
+            "alternatives": [
+              "ချ",
+              "ဓ"
+            ]
+          },
+          {
+            "start": 4,
+            "end": 7,
+            "alternatives": [
+              "တဝင်ဖေါ်",
+              "တဝဝ်ပေါ်"
+            ]
+          }
+        ],
+        "illegible": false
+      }
+    ],
+    "notes": "Handwritten poem page; many letterforms ambiguous, readings are best guesses. The English title is transcribed as written ('Ptalonic'). Final mark resembling a double quote is read as ။."
+  },
+  "needsReview": false,
+  "error": null,
+  "elapsedMs": 55317,
+  "promptVersion": "transcribe/v1",
+  "toolCalls": [],
+  "usage": {
+    "totalNanoAiu": 11072100000,
+    "totalPremiumRequests": 1,
+    "modelCacheState": [
+      {
+        "modelId": "claude-opus-5.5",
+        "cacheExpiresAt": "2026-10-26T10:33:44.943Z",
+        "cacheTtlSeconds": 300
+      }
+    ]
+  }
+}
