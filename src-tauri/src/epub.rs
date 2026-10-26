@@ -12,7 +12,7 @@ use image::GenericImageView;
 use crate::docx::esc;
 use crate::error::{msg, Result};
 use crate::searchable::{jpeg, PageInput};
-use crate::transcript::BlockKind;
+use crate::transcript::{Block, BlockKind};
 
 fn page_name(i: usize) -> String {
     format!("page-{:04}", i + 1)
@@ -48,12 +48,12 @@ div.t { position: absolute; color: transparent; line-height: 1.15;
 ::selection { background: rgba(30, 110, 230, 0.35); color: transparent; }
 ";
 
-fn page_xhtml(title: &str, lang: &str, img: &str, w: u32, h: u32, input: &PageInput) -> String {
+fn page_xhtml(title: &str, lang: &str, img: &str, w: u32, h: u32, blocks: &[Block]) -> String {
     let (wf, hf) = (w as f64, h as f64);
     let mut body = String::new();
     // Blocks without a region go one under another from the top.
     let mut cursor = hf * 0.04;
-    for b in input.blocks.iter().filter(|b| !b.text.trim().is_empty()) {
+    for b in blocks.iter().filter(|b| !b.text.trim().is_empty()) {
         let lines: Vec<&str> = b.text.lines().filter(|l| !l.trim().is_empty()).collect();
         let (x, y, bw, size) = match &b.region {
             Some(r) => {
@@ -101,7 +101,7 @@ fn page_xhtml(title: &str, lang: &str, img: &str, w: u32, h: u32, input: &PageIn
 
 /// One contents entry per heading; a page without headings gets none, and a
 /// book without any headings lists every page.
-fn nav_xhtml(title: &str, lang: &str, pages: &[PageInput]) -> String {
+fn nav_xhtml(title: &str, lang: &str, pages: &[Kept]) -> String {
     let number = |n: usize| {
         if lang == "my" {
             my_digits(n)
@@ -232,37 +232,26 @@ fn lang_tag(seen: &[String]) -> Option<String> {
     ok.then_some(t)
 }
 
-/// `modified` is the EPUB's dcterms:modified, e.g. 2026-10-26T09:00:00Z.
-/// `langs` holds each page's detected languages; the book's language is the
-/// most common page language (the first seen on a tie), Burmese when nothing
-/// was detected.
+/// What is kept of a page once its image is written: everything but pixels.
+struct Kept {
+    w: u32,
+    h: u32,
+    lang: Option<String>,
+    blocks: Vec<Block>,
+}
+
+/// Build the book one page at a time: each image is encoded, written and
+/// dropped before the next is loaded, so memory stays flat for long books.
+/// `pages` yields each page with its detected languages; `progress(n)` runs
+/// after page n is written. `modified` is the EPUB's dcterms:modified, e.g.
+/// 2026-10-26T09:00:00Z. The book's language is the most common page
+/// language (the first seen on a tie), Burmese when nothing was detected.
 pub fn build(
     title: &str,
     modified: &str,
-    pages: &[PageInput],
-    langs: &[Vec<String>],
+    pages: impl IntoIterator<Item = Result<(PageInput, Vec<String>)>>,
+    mut progress: impl FnMut(usize),
 ) -> Result<Vec<u8>> {
-    if pages.is_empty() {
-        return Err(msg("This project has no pages."));
-    }
-    let page_langs: Vec<Option<String>> = (0..pages.len())
-        .map(|i| langs.get(i).and_then(|l| lang_tag(l)))
-        .collect();
-    let mut counts: Vec<(&str, usize)> = Vec::new();
-    for l in page_langs.iter().flatten() {
-        match counts.iter_mut().find(|(k, _)| k == l) {
-            Some(c) => c.1 += 1,
-            None => counts.push((l, 1)),
-        }
-    }
-    let mut book_lang = "my";
-    let mut best = 0;
-    for (k, n) in counts {
-        if n > best {
-            (book_lang, best) = (k, n);
-        }
-    }
-    let book_lang = book_lang.to_string();
     let z = |e: zip::result::ZipError| msg(e.to_string());
     let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
     let deflated =
@@ -280,20 +269,51 @@ pub fn build(
     put("META-INF/container.xml", CONTAINER.as_bytes(), deflated)?;
     put("OEBPS/style.css", CSS.as_bytes(), deflated)?;
 
-    let mut sizes = Vec::new();
-    for (i, p) in pages.iter().enumerate() {
-        let (w, h) = p.image.dimensions();
-        let n = page_name(i);
+    let mut kept = Vec::new();
+    for (i, page) in pages.into_iter().enumerate() {
+        let (input, langs) = page?;
+        let (w, h) = input.image.dimensions();
         // JPEG is already compressed; deflating it again only costs time.
-        put(&format!("OEBPS/images/{n}.jpg"), &jpeg(&p.image)?, stored)?;
-        let lang = page_langs[i].as_deref().unwrap_or(&book_lang);
-        let xhtml = page_xhtml(title, lang, &format!("images/{n}.jpg"), w, h, p);
-        put(&format!("OEBPS/{n}.xhtml"), xhtml.as_bytes(), deflated)?;
-        sizes.push((w, h));
+        let img = format!("OEBPS/images/{}.jpg", page_name(i));
+        put(&img, &jpeg(&input.image)?, stored)?;
+        kept.push(Kept {
+            w,
+            h,
+            lang: lang_tag(&langs),
+            blocks: input.blocks,
+        });
+        progress(i + 1);
     }
+    if kept.is_empty() {
+        return Err(msg("This project has no pages."));
+    }
+
+    let mut counts: Vec<(&str, usize)> = Vec::new();
+    for l in kept.iter().filter_map(|k| k.lang.as_deref()) {
+        match counts.iter_mut().find(|(k, _)| *k == l) {
+            Some(c) => c.1 += 1,
+            None => counts.push((l, 1)),
+        }
+    }
+    let mut book_lang = "my";
+    let mut best = 0;
+    for (k, n) in counts {
+        if n > best {
+            (book_lang, best) = (k, n);
+        }
+    }
+    let book_lang = book_lang.to_string();
+
+    for (i, k) in kept.iter().enumerate() {
+        let n = page_name(i);
+        let lang = k.lang.as_deref().unwrap_or(&book_lang);
+        let xhtml = page_xhtml(title, lang, &format!("images/{n}.jpg"), k.w, k.h, &k.blocks);
+        put(&format!("OEBPS/{n}.xhtml"), xhtml.as_bytes(), deflated)?;
+    }
+    let sizes: Vec<(u32, u32)> = kept.iter().map(|k| (k.w, k.h)).collect();
     put(
         "OEBPS/nav.xhtml",
-        nav_xhtml(title, &book_lang, pages).as_bytes(),
+        nav_xhtml(title, &book_lang, &kept).as_bytes(),
         deflated,
     )?;
     put(
@@ -307,7 +327,7 @@ pub fn build(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::transcript::{Block, Region};
+    use crate::transcript::Region;
     use image::{DynamicImage, Rgb, RgbImage};
     use std::io::Read;
 
@@ -316,6 +336,15 @@ mod tests {
             image: DynamicImage::ImageRgb8(RgbImage::from_pixel(w, h, Rgb([255, 255, 255]))),
             blocks,
         }
+    }
+
+    /// Pages paired with languages; missing languages count as none seen.
+    fn make(pages: Vec<PageInput>, langs: &[Vec<String>]) -> Result<Vec<u8>> {
+        let items = pages
+            .into_iter()
+            .enumerate()
+            .map(|(i, p)| Ok((p, langs.get(i).cloned().unwrap_or_default())));
+        build("x", "2026-10-26T09:00:00Z", items, |_| {})
     }
 
     fn entry(bytes: &[u8], name: &str) -> String {
@@ -336,13 +365,10 @@ mod tests {
         });
         let body = Block::text_only("b1", "သဒ္ဓါ ကျွန်ုပ် မြှင့် အင်္ဂလိပ် ၁၂၃\nx < y & z");
         // A portrait page and a wide two-page scan stay as they are.
-        build(
-            "စမ်းသပ် <စာအုပ်>",
-            "2026-10-26T09:00:00Z",
-            &[page(600, 800, vec![heading, body]), page(1600, 800, vec![])],
-            &[vec!["my".into(), "en".into()], vec![]],
-        )
-        .unwrap()
+        let langs = [vec!["my".to_string(), "en".to_string()], vec![]];
+        let pages = [page(600, 800, vec![heading, body]), page(1600, 800, vec![])];
+        let items = pages.into_iter().zip(langs).map(Ok);
+        build("စမ်းသပ် <စာအုပ်>", "2026-10-26T09:00:00Z", items, |_| {}).unwrap()
     }
 
     #[test]
@@ -379,22 +405,30 @@ mod tests {
     fn contents_list_headings_or_else_every_page() {
         let nav = entry(&book(), "OEBPS/nav.xhtml");
         assert!(nav.contains("<a href=\"page-0001.xhtml\">ဗုဒ္ဓ ဓမ္မ သံဃ</a>"));
-        let plain = build("x", "2026-10-26T09:00:00Z", &[page(10, 10, vec![])], &[]).unwrap();
+        let plain = make(vec![page(10, 10, vec![])], &[]).unwrap();
         assert!(entry(&plain, "OEBPS/nav.xhtml").contains("စာမျက်နှာ ၁"));
     }
 
     #[test]
     fn empty_project_is_an_error() {
-        assert!(build("x", "2026-10-26T09:00:00Z", &[], &[]).is_err());
+        assert!(make(vec![], &[]).is_err());
+    }
+
+    #[test]
+    fn progress_counts_every_page_and_a_failed_page_stops_the_export() {
+        let mut seen = Vec::new();
+        let items = (0..3).map(|_| Ok((page(10, 10, vec![]), vec![])));
+        build("x", "2026-10-26T09:00:00Z", items, |n| seen.push(n)).unwrap();
+        assert_eq!(seen, vec![1, 2, 3]);
+        let items = [Ok((page(10, 10, vec![]), vec![])), Err(msg("unreadable"))];
+        assert!(build("x", "2026-10-26T09:00:00Z", items, |_| {}).is_err());
     }
 
     #[test]
     fn english_book_is_tagged_english_page_by_page() {
         let en = || vec!["en".to_string()];
-        let bytes = build(
-            "Notes",
-            "2026-10-26T09:00:00Z",
-            &[
+        let bytes = make(
+            vec![
                 page(10, 10, vec![]),
                 page(10, 10, vec![]),
                 page(10, 10, vec![]),

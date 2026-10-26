@@ -232,6 +232,7 @@ export type AppEvent =
 			done: number;
 			total: number;
 	  }
+	| { kind: "export_progress"; project_id: number; done: number; total: number }
 	| { kind: "eval_progress"; done: number; total: number; page: PageScore }
 	| { kind: "eval_done"; report: EvalReport; path: string };
 

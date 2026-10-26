@@ -152,6 +152,7 @@ export const en = {
 	"export.copyZawgyi": "Copy all as Zawgyi",
 	"export.save": "Save…",
 	"export.saving": "Exporting…",
+	"export.progress": "Page {done} of {total}…",
 	"prep.tiles": "Strips",
 	"prep.tilesOff": "Off",
 	"prep.tilesAuto": "Auto (tall pages)",

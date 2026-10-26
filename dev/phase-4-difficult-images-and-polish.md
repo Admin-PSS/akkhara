@@ -202,5 +202,8 @@ pages, before changing defaults.
   invisible, selectable text.
 - Language: each page is tagged with the language the transcription saw
   (`page_language`), the book with the most common one; Burmese by default.
+- Export progress: PDF and EPUB load, write and drop one page at a time
+  (memory stays flat) and emit `export_progress`; the dialog shows
+  "Page N of M". Output is unchanged.
 - Open: `epubcheck` not run (no Java on this machine); not yet tried on a real
   project export or in calibre's viewer by hand.

@@ -152,6 +152,7 @@ export const my: Record<Key, string> = {
 	"export.copyZawgyi": "အားလုံးကို ဇော်ဂျီဖြင့် ကူးမည်",
 	"export.save": "သိမ်းမည်…",
 	"export.saving": "ထုတ်နေသည်…",
+	"export.progress": "စာမျက်နှာ {done} / {total}…",
 	"prep.tiles": "အပိုင်းခွဲ",
 	"prep.tilesOff": "မခွဲပါ",
 	"prep.tilesAuto": "အလိုအလျောက် (ရှည်သော စာမျက်နှာ)",

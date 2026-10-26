@@ -34,6 +34,12 @@ pub enum Event {
         done: usize,
         total: usize,
     },
+    /// PDF or EPUB export: `done` pages of `total` written.
+    ExportProgress {
+        project_id: i64,
+        done: usize,
+        total: usize,
+    },
     /// Test-set evaluation progress (dev tools).
     EvalProgress {
         done: usize,

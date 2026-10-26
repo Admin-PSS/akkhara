@@ -160,70 +160,76 @@ pub fn project_text(
     Ok(parts.join(if page_breaks { "\n\u{000C}\n" } else { "\n\n" }))
 }
 
+/// One page for the PDF and EPUB exports: its image as imported (rotation
+/// and crop applied, no enhancement), the current transcript, and the
+/// languages the transcription saw.
+fn export_page(
+    db: &Db,
+    storage: &crate::storage::Storage,
+    p: &crate::db::Page,
+) -> Result<(crate::searchable::PageInput, Vec<String>)> {
+    let geometry = crate::prep::PrepSettings {
+        rotate: p.prep.rotate,
+        crop: p.prep.crop,
+        ..crate::prep::PrepSettings::none()
+    };
+    let image = crate::prep::apply(
+        crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
+        &geometry,
+    );
+    let (blocks, seen) = db
+        .current_version(p.id)?
+        .map(|v| (v.blocks, v.meta.page_language))
+        .unwrap_or_default();
+    Ok((crate::searchable::PageInput { image, blocks }, seen))
+}
+
 /// Searchable PDF of the whole project: each page image (rotation and crop
 /// applied, no enhancement) with the current transcript as invisible text.
+/// Pages are loaded one at a time; `progress(done, total)` after each.
 pub fn export_pdf(
     db: &Db,
     storage: &crate::storage::Storage,
     pdfium: &pdfium_render::prelude::Pdfium,
     project_id: i64,
     path: &Path,
+    progress: &dyn Fn(usize, usize),
 ) -> Result<()> {
     guard_target(db, path)?;
-    let mut pages = Vec::new();
-    for p in db.list_pages(project_id)? {
-        let geometry = crate::prep::PrepSettings {
-            rotate: p.prep.rotate,
-            crop: p.prep.crop,
-            ..crate::prep::PrepSettings::none()
-        };
-        let image = crate::prep::apply(
-            crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
-            &geometry,
-        );
-        let blocks = db
-            .current_version(p.id)?
-            .map(|v| v.blocks)
-            .unwrap_or_default();
-        pages.push(crate::searchable::PageInput { image, blocks });
-    }
+    let pages = db.list_pages(project_id)?;
     if pages.is_empty() {
         return Err(msg("This project has no pages."));
     }
-    std::fs::write(path, crate::searchable::build(pdfium, &pages)?)?;
+    let total = pages.len();
+    let inputs = pages
+        .iter()
+        .map(|p| export_page(db, storage, p).map(|(input, _)| input));
+    let bytes = crate::searchable::build(pdfium, inputs, |n| progress(n, total))?;
+    std::fs::write(path, bytes)?;
     Ok(())
 }
 
 /// Fixed-layout EPUB of the whole project: each page image as it was
 /// imported (rotation and crop applied, no enhancement), at its own size,
-/// with the current transcript as transparent, selectable text.
+/// with the current transcript as transparent, selectable text. Pages are
+/// loaded one at a time; `progress(done, total)` after each.
 pub fn export_epub(
     db: &Db,
     storage: &crate::storage::Storage,
     project_id: i64,
     path: &Path,
+    progress: &dyn Fn(usize, usize),
 ) -> Result<()> {
     guard_target(db, path)?;
-    let (mut pages, mut langs) = (Vec::new(), Vec::new());
-    for p in db.list_pages(project_id)? {
-        let geometry = crate::prep::PrepSettings {
-            rotate: p.prep.rotate,
-            crop: p.prep.crop,
-            ..crate::prep::PrepSettings::none()
-        };
-        let image = crate::prep::apply(
-            crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
-            &geometry,
-        );
-        let (blocks, seen) = db
-            .current_version(p.id)?
-            .map(|v| (v.blocks, v.meta.page_language))
-            .unwrap_or_default();
-        pages.push(crate::searchable::PageInput { image, blocks });
-        langs.push(seen);
-    }
+    let pages = db.list_pages(project_id)?;
+    let total = pages.len();
     let modified = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
-    let bytes = crate::epub::build(&db.project_name(project_id)?, &modified, &pages, &langs)?;
+    let bytes = crate::epub::build(
+        &db.project_name(project_id)?,
+        &modified,
+        pages.iter().map(|p| export_page(db, storage, p)),
+        |n| progress(n, total),
+    )?;
     std::fs::write(path, bytes)?;
     Ok(())
 }

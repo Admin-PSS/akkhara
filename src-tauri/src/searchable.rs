@@ -33,13 +33,20 @@ pub(crate) fn jpeg(img: &DynamicImage) -> Result<Vec<u8>> {
     Ok(out.into_inner())
 }
 
-pub fn build(pdfium: &Pdfium, title_pages: &[PageInput]) -> Result<Vec<u8>> {
+/// Build the PDF one page at a time: each image is dropped once its page is
+/// written. `progress(n)` runs after page n.
+pub fn build(
+    pdfium: &Pdfium,
+    pages: impl IntoIterator<Item = Result<PageInput>>,
+    mut progress: impl FnMut(usize),
+) -> Result<Vec<u8>> {
     let mut doc = pdfium.create_new_pdf().map_err(pdf_err)?;
     let font = doc
         .fonts_mut()
         .load_true_type_from_bytes(FONT, true)
         .map_err(pdf_err)?;
-    for input in title_pages {
+    for (i, input) in pages.into_iter().enumerate() {
+        let input = input?;
         let (px_w, px_h) = input.image.dimensions();
         let (w, h) = (px_w as f32 * 72.0 / DPI, px_h as f32 * 72.0 / DPI);
         let mut page = doc
@@ -99,6 +106,7 @@ pub fn build(pdfium: &Pdfium, title_pages: &[PageInput]) -> Result<Vec<u8>> {
                 page.objects_mut().add_text_object(t).map_err(pdf_err)?;
             }
         }
+        progress(i + 1);
     }
     doc.save_to_bytes().map_err(pdf_err)
 }
@@ -134,7 +142,7 @@ mod tests {
             image: DynamicImage::ImageRgb8(RgbImage::from_pixel(400, 300, Rgb([255, 255, 255]))),
             blocks: vec![with_region, without],
         };
-        let bytes = build(p, &[page]).unwrap();
+        let bytes = build(p, [Ok(page)], |_| {}).unwrap();
         let doc = p.load_pdf_from_byte_slice(&bytes, None).unwrap();
         let text = doc.pages().get(0).unwrap().text().unwrap().all();
         assert_eq!(
@@ -159,7 +167,10 @@ mod tests {
             image: DynamicImage::ImageRgb8(RgbImage::from_pixel(600, 800, Rgb([250, 250, 240]))),
             blocks,
         };
-        let bytes = build(p, &[page(vec![b1.clone(), b2.clone()]), page(vec![])]).unwrap();
+        let mut seen = Vec::new();
+        let pages = [page(vec![b1.clone(), b2.clone()]), page(vec![])];
+        let bytes = build(p, pages.into_iter().map(Ok), |n| seen.push(n)).unwrap();
+        assert_eq!(seen, vec![1, 2]);
         assert!(bytes.starts_with(b"%PDF"));
 
         let doc = p.load_pdf_from_byte_slice(&bytes, None).unwrap();

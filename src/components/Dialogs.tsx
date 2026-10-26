@@ -9,6 +9,7 @@ import {
 	type GlossaryEntry,
 	api,
 	errorText,
+	onAppEvent,
 } from "../lib/api";
 import { useT } from "../lib/i18n";
 
@@ -122,6 +123,21 @@ export function ExportDialog({
 	);
 	const direction = (settings["translate.direction"] as Direction) || "my-en";
 	const [busy, setBusy] = useState(false);
+	const [pagesDone, setPagesDone] = useState<{
+		done: number;
+		total: number;
+	} | null>(null);
+
+	useEffect(() => {
+		if (!busy) return;
+		const un = onAppEvent((e) => {
+			if (e.kind === "export_progress" && e.project_id === projectId)
+				setPagesDone({ done: e.done, total: e.total });
+		});
+		return () => {
+			un.then((f) => f());
+		};
+	}, [busy, projectId]);
 
 	const run = async () => {
 		const ext =
@@ -143,6 +159,7 @@ export function ExportDialog({
 			],
 		});
 		if (!path) return;
+		setPagesDone(null);
 		setBusy(true);
 		try {
 			setSetting("export.content", content);
@@ -250,7 +267,12 @@ export function ExportDialog({
 						{busy ? (
 							<>
 								<span className="spinner" aria-hidden="true" />
-								{t("export.saving")}
+								{pagesDone
+									? t("export.progress", {
+											done: pagesDone.done,
+											total: pagesDone.total,
+										})
+									: t("export.saving")}
 							</>
 						) : (
 							t("export.save")

@@ -702,14 +702,16 @@ pub async fn export_docx(
 /// Searchable PDF: page images with the transcript as an invisible text layer.
 #[tauri::command]
 pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: String) -> Result<()> {
-    let (db, st, dirs) = (
+    let (db, st, dirs, emit) = (
         state.db.clone(),
         state.storage.clone(),
         state.pdfium_dirs.clone(),
+        state.emit.clone(),
     );
     blocking(move || {
         let pdfium = crate::pdf::load(&dirs)?;
-        service::export_pdf(&db, &st, pdfium, project_id, Path::new(&path))
+        let progress = export_progress(emit, project_id);
+        service::export_pdf(&db, &st, pdfium, project_id, Path::new(&path), &progress)
     })
     .await
 }
@@ -717,8 +719,23 @@ pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: Strin
 /// Fixed-layout EPUB: original page images with selectable transparent text.
 #[tauri::command]
 pub async fn export_epub(state: State<'_, AppState>, project_id: i64, path: String) -> Result<()> {
-    let (db, st) = (state.db.clone(), state.storage.clone());
-    blocking(move || service::export_epub(&db, &st, project_id, Path::new(&path))).await
+    let (db, st, emit) = (state.db.clone(), state.storage.clone(), state.emit.clone());
+    blocking(move || {
+        let progress = export_progress(emit, project_id);
+        service::export_epub(&db, &st, project_id, Path::new(&path), &progress)
+    })
+    .await
+}
+
+/// Page counter for the export dialog.
+fn export_progress(emit: crate::jobs::Emit, project_id: i64) -> impl Fn(usize, usize) {
+    move |done, total| {
+        emit(crate::jobs::Event::ExportProgress {
+            project_id,
+            done,
+            total,
+        })
+    }
 }
 
 // ---- test-set evaluation (dev tools, SPEC §11)
