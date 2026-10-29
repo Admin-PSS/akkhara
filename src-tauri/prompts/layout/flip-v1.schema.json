@@ -1,0 +1,20 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["pages"],
+	"properties": {
+		"pages": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["image", "rotation", "confident"],
+				"properties": {
+					"image": { "type": "integer", "minimum": 1 },
+					"rotation": { "type": "integer", "enum": [0, 180] },
+					"confident": { "type": "boolean" }
+				}
+			}
+		}
+	}
+}

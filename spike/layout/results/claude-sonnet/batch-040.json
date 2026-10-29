@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p066.jpg",
+  "b1-p148.jpg",
+  "b1-p163.jpg",
+  "b1-p137.jpg",
+  "b1-p016.jpg",
+  "b1-p085.jpg",
+  "b1-p094.jpg",
+  "b1-p080.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page mostly blank"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page mostly blank"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Right page mostly blank"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.025414899999999997,
+  "duration_ms": 5407
+ },
+ "elapsed_ms": 7794,
+ "prompt_version": "layout/v1"
+}

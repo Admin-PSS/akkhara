@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p170.jpg",
+  "b2-p031.jpg",
+  "b1-p167.jpg",
+  "b1-p095.jpg",
+  "b1-p013-R-r180.jpg",
+  "b1-p100.jpg",
+  "b2-p011-r180.jpg",
+  "b1-p139.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Purple stamps near page tops"
+  },
+  {
+   "image": 5,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "Purple stamps above text"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "PDF watermark on right page"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Inverted watermark"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15311,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 261,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 13116,
+ "prompt_version": "layout/v1"
+}

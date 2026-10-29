@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p075.jpg",
+  "b1-p155.jpg",
+  "b2-p034.jpg",
+  "b2-p055-L-r180.jpg",
+  "b1-p114.jpg",
+  "b1-p116-r180.jpg",
+  "b2-p049.jpg",
+  "b1-p062.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark www.burmeseclassic.com; dark spine shadow"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Upside down; watermark text at bottom"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Garbled font, purple stamp top left"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark www.burmeseclassic.com across page"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2256220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:39:13.122Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 15834,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p183.jpg",
+  "b1-p006.jpg",
+  "b1-p177.jpg",
+  "b1-p152.jpg",
+  "b1-p182.jpg",
+  "b1-p136.jpg",
+  "b1-p071.jpg",
+  "b1-p032-r180.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2216970000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:37:07.936Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Image 8 appears upside down (page numbers and headers sit at the bottom, text is inverted), so it needs a 180° rotation. After rotating, the spine stays near the middle, at about 0.5.\n\n{\"pages\":[{\"image\":1,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":2,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"PDF creator watermark across text; purple stamp\"},{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":4,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":6,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":7,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"PDF creator watermark across page\"},{\"image\":8,\"kind\":\"spread\",\"rotation\":180,\"spine_x\":0.5,\"confident\":true,\"note\":\"Upside down\"}]}",
+ "stderr": "",
+ "elapsed_ms": 15916,
+ "prompt_version": "layout/v1"
+}

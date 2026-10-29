@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p051.jpg",
+  "b2-p069.jpg",
+  "b1-p050.jpg",
+  "b1-p079.jpg",
+  "b1-p171.jpg",
+  "b1-p134.jpg",
+  "b2-p070.jpg",
+  "b1-p020-L-r270.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark text across page"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark text across page"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page mostly blank, text at bottom"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "PDF creator email text on left page"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark text across page"
+  },
+  {
+   "image": 8,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways page; rotation judged from header position"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.027884899999999997,
+  "duration_ms": 7468
+ },
+ "elapsed_ms": 9689,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p105.jpg",
+  "b1-p103.jpg",
+  "b2-p053-r180.jpg",
+  "b2-p048-R-r90.jpg",
+  "b2-p056.jpg",
+  "b1-p090-L-r90.jpg",
+  "b1-p186-r270.jpg",
+  "b1-p077.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermark across bottom; upside down"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways, dark shadow edge, watermark, unusual layout"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark diagonal and at top"
+  },
+  {
+   "image": 6,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": false,
+   "note": "Appears upside down; faint rotation judgment"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Sideways spread with burn holes at spine"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0556369,
+  "duration_ms": 32696
+ },
+ "elapsed_ms": 35009,
+ "prompt_version": "layout/v1"
+}

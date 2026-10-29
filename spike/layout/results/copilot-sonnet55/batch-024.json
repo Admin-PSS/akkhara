@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p097-R-r180.jpg",
+  "b1-p126.jpg",
+  "b2-p067-r90.jpg",
+  "b1-p146-L-r270.jpg",
+  "b1-p089.jpg",
+  "b1-p027.jpg",
+  "b1-p046-r90.jpg",
+  "b1-p110.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Watermark www.burmeseclassic.com across page; sideways, dark spine band"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": false,
+   "note": "Page rotated; header at the right edge"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page mostly blank with chapter number"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Purple stamp on page; sideways spread"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2273970000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:38:48.390Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 16772,
+ "prompt_version": "layout/v1"
+}

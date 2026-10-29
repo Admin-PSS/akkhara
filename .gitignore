@@ -6,3 +6,11 @@ dist/
 src-tauri/target/
 src-tauri/gen/
 src-tauri/resources/pdfium/
+
+# Layout-check sample book scans (large, possibly copyrighted) - not committed
+spike/layout/samples/
+spike/layout/pages/
+spike/layout/review/
+spike/layout/ai-input/
+spike/layout/ai-input-flip/
+spike/layout/ai-input-pair/

@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p041-L-r270.jpg",
+  "b2-p027-L-r90.jpg",
+  "b2-p041.jpg",
+  "b1-p055-R-r180.jpg",
+  "b1-p138.jpg",
+  "b2-p038.jpg",
+  "b2-p034-R-r180.jpg",
+  "b1-p055.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways page, spine shadow edge, watermark across edge"
+  },
+  {
+   "image": 2,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways page with dark spine shadow, watermark"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermark across top and diagonal"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "Stained page with punched holes"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Punched holes along spine"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermark at top and diagonal"
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": false,
+   "note": "Upside down, cropped at right, watermark"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Punched holes and stains at spine"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0175578,
+  "duration_ms": 15086
+ },
+ "elapsed_ms": 17474,
+ "prompt_version": "layout/v1"
+}

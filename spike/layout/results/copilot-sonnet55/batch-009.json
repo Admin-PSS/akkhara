@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p107.jpg",
+  "b1-p067.jpg",
+  "b1-p145.jpg",
+  "b1-p185.jpg",
+  "b2-p063.jpg",
+  "b2-p024.jpg",
+  "b1-p112.jpg",
+  "b1-p176.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark burmeseclassic.com across page"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark burmeseclassic.com; dark shadow near spine"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Show-through of text from reverse side"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2247470000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:36:35.431Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 16351,
+ "prompt_version": "layout/v1"
+}

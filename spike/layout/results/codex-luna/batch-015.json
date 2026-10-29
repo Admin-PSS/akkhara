@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b2-p051.jpg",
+  "b2-p069.jpg",
+  "b1-p050.jpg",
+  "b1-p079.jpg",
+  "b1-p171.jpg",
+  "b1-p134.jpg",
+  "b2-p070.jpg",
+  "b1-p020-L-r270.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn and stained paper; left page mostly blank."
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Stained paper."
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Stained paper."
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Stained paper."
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": "Sideways page with stains along edge."
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15369,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 584,
+  "reasoning_output_tokens": 311
+ },
+ "elapsed_ms": 14060,
+ "prompt_version": "layout/v1"
+}

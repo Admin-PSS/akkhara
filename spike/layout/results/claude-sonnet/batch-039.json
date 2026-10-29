@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p157.jpg",
+  "b1-p130.jpg",
+  "b2-p003.jpg",
+  "b2-p022.jpg",
+  "b2-p036.jpg",
+  "b2-p005.jpg",
+  "b1-p151-r90.jpg",
+  "b1-p004-r90.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding holes along the spine"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding holes along the spine"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page blank; watermark across the contents page"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark; poems; spine shadow"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark; poems; spine shadow"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark over contents tables"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Sideways spread; staple holes; one page mostly empty"
+  },
+  {
+   "image": 8,
+   "kind": "wrap_cover",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways unfolded cover with stamp and staple holes"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0374289,
+  "duration_ms": 13238
+ },
+ "elapsed_ms": 15579,
+ "prompt_version": "layout/v1"
+}

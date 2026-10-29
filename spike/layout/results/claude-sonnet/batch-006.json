@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p111-R-r90.jpg",
+  "b1-p051.jpg",
+  "b2-p039.jpg",
+  "b2-p018.jpg",
+  "b1-p083-R-r270.jpg",
+  "b2-p013.jpg",
+  "b1-p082.jpg",
+  "b1-p070.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Sideways page, header at left"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Website watermark across text"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Website watermark across text"
+  },
+  {
+   "image": 5,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Sideways page, dialogue text"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Website watermark across text"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Purple stamp at top right"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0391889,
+  "duration_ms": 16809
+ },
+ "elapsed_ms": 19148,
+ "prompt_version": "layout/v1"
+}

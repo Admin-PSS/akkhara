@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b2-p041-L-r270.jpg",
+  "b2-p027-L-r90.jpg",
+  "b2-p041.jpg",
+  "b1-p055-R-r180.jpg",
+  "b1-p138.jpg",
+  "b2-p038.jpg",
+  "b2-p034-R-r180.jpg",
+  "b1-p055.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Sideways spread; watermark along edge; spine estimate rough"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Sideways spread; watermark along edge; spine estimate rough"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark across top and logo near spine"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "Binder holes and stains at right edge"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Punch holes along the spine"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "Watermark across top"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Cropped; only one page visible with spine at edge"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Punch holes along the spine"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2693800000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:34:53.499Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 37163,
+ "prompt_version": "layout/v1"
+}

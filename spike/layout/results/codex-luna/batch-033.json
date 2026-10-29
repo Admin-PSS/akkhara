@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p081-r270.jpg",
+  "b2-p065.jpg",
+  "b1-p039-r270.jpg",
+  "b1-p098.jpg",
+  "b2-p082.jpg",
+  "b2-p004.jpg",
+  "b1-p058.jpg",
+  "b1-p033.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Website watermark across text"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Website watermark across text"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Website watermark and central logo"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15308,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 257,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 11830,
+ "prompt_version": "layout/v1"
+}

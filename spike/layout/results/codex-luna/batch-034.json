@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b2-p043.jpg",
+  "b1-p013.jpg",
+  "b1-p093.jpg",
+  "b2-p008.jpg",
+  "b1-p015.jpg",
+  "b1-p180.jpg",
+  "b1-p147.jpg",
+  "b2-p075.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding stains; handwritten stamp"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding stains"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks across page"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding stains"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding stains"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Binding stains"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermarks across text"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15310,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 264,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 11342,
+ "prompt_version": "layout/v1"
+}

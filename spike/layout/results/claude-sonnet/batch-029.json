@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p011-r180.jpg",
+  "b1-p010.jpg",
+  "b1-p090.jpg",
+  "b2-p083.jpg",
+  "b1-p049.jpg",
+  "b1-p025-r90.jpg",
+  "b2-p046-r90.jpg",
+  "b2-p015.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "burn holes along spine"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "right page mostly blank"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "watermark across text"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "sideways; pages stacked"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.47,
+   "confident": false,
+   "note": "sideways, noisy scan, watermark, dark spine band"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "watermark; poems"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.044982900000000006,
+  "duration_ms": 22510
+ },
+ "elapsed_ms": 24769,
+ "prompt_version": "layout/v1"
+}

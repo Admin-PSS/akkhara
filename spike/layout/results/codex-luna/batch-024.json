@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p097-R-r180.jpg",
+  "b1-p126.jpg",
+  "b2-p067-r90.jpg",
+  "b1-p146-L-r270.jpg",
+  "b1-p089.jpg",
+  "b1-p027.jpg",
+  "b1-p046-r90.jpg",
+  "b1-p110.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Purple stamps; one page mostly blank"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15222,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 246,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 13518,
+ "prompt_version": "layout/v1"
+}

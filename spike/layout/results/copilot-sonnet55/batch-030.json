@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p037.jpg",
+  "b2-p078.jpg",
+  "b1-p132.jpg",
+  "b1-p121.jpg",
+  "b2-p017.jpg",
+  "b1-p165.jpg",
+  "b2-p060-r270.jpg",
+  "b1-p141.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.54,
+   "confident": true,
+   "note": "watermark www.burmeseclassic.com across page"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "watermark www.burmeseclassic.com across page"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "sideways, watermark, high contrast text"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2278720000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:39:37.909Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 17148,
+ "prompt_version": "layout/v1"
+}

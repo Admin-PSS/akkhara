@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p157.jpg",
+  "b1-p130.jpg",
+  "b2-p003.jpg",
+  "b2-p022.jpg",
+  "b2-p036.jpg",
+  "b2-p005.jpg",
+  "b1-p151-r90.jpg",
+  "b1-p004-r90.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2733220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:40:52.850Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Judged from the attached images only; the rotation and spine positions below are visual estimates.\n\n- **Images 1–2:** Upright spreads (rotation 0), spines near 0.50.\n- **Images 3–6:** Upright spreads with a \"burmeseclassic.com\" watermark across the page. The spines are at about 0.50 for image 3, 0.51 for image 4, 0.51 for image 5 and 0.50 for image 6. Image 3's left page is blank.\n- **Image 7:** A sideways spread. The text is upside down relative to a clockwise turn of 90, and the page-number marks are at the right edge of the image. After a 90° turn the spine sits at about 0.5 of the width, but I'm not confident of the direction.\n- **Image 8:** A sideways spread with a stamp and a crease at the spine. The stack is top/bottom, so the spine is at about 0.5 after rotation. The direction is uncertain.\n\nFor images 7 and 8, the text lines run top to bottom, and the glyph tops point toward the right edge of the image. That means the image needs a clockwise 90° turn to read upright.\n\n```json\n{\"pages\":[\n{\"image\":1,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.50,\"confident\":true,\"note\":\"\"},\n{\"image\":2,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.50,\"confident\":true,\"note\":\"\"},\n{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.50,\"confident\":true,\"note\":\"Watermark; left page blank\"},\n{\"image\":4,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.51,\"confident\":true,\"note\":\"Watermark across text\"},\n{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.51,\"confident\":true,\"note\":\"Watermark across text\"},\n{\"image\":6,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.50,\"confident\":true,\"note\":\"Watermark across text\"},\n{\"image\":7,\"kind\":\"spread\",\"rotation\":90,\"spine_x\":0.50,\"confident\":false,\"note\":\"Sideways spread; one page mostly blank\"},\n{\"image\":8,\"kind\":\"spread\",\"rotation\":90,\"spine_x\":0.50,\"confident\":false,\"note\":\"Sideways; stamp and logo, crease at spine\"}\n]}\n```",
+ "stderr": "",
+ "elapsed_ms": 17565,
+ "prompt_version": "layout/v1"
+}

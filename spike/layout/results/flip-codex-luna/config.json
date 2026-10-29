@@ -1,0 +1,7 @@
+{
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "effort": null,
+  "batch": 8,
+  "prompt": "layout/flip-v1"
+}

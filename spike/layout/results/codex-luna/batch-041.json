@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p172-r90.jpg",
+  "b2-p018-r270.jpg",
+  "b1-p086.jpg",
+  "b2-p020-R-r270.jpg",
+  "b1-p106.jpg",
+  "b2-p013-L-r180.jpg",
+  "b2-p032-r180.jpg",
+  "b1-p111.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Watermarks along page edges."
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Diagonal watermark across page."
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark along lower edge."
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark crosses page edges."
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15135,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1168,
+  "reasoning_output_tokens": 904
+ },
+ "elapsed_ms": 22831,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b2-p020.jpg",
+  "b1-p074-r180.jpg",
+  "b2-p079.jpg",
+  "b2-p019.jpg",
+  "b2-p048.jpg",
+  "b2-p006-R-r90.jpg",
+  "b1-p083.jpg",
+  "b1-p153-R-r90.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Watermarks across page tops and lower corner"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "Watermarks across page top and lower corner"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermark across page top"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "Watermark across page top and lower corner"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark along edge"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15090,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 273,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 10706,
+ "prompt_version": "layout/v1"
+}

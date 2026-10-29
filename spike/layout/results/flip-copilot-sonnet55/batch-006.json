@@ -1,0 +1,30 @@
+{
+ "items": [
+  "flip-034-b1-p123-R-r0.jpg",
+  "flip-077-b2-p083-L-r180.jpg",
+  "flip-013-b1-p048-L-r180.jpg",
+  "flip-011-b1-p041-R-r180.jpg",
+  "flip-062-b2-p032-R-r0.jpg",
+  "flip-031-b1-p111-R-r180.jpg",
+  "flip-046-b1-p165-R-r0.jpg",
+  "flip-039-b1-p139-R-r180.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 1709220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:43:22.348Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Judging from the images as described: image 1 is readable and upright. Image 2 looks like glyphs that are rotated, so likely 180. Images 3, 4, 6 and 8 show garbled glyphs that look like rotated Burmese, so 180. Image 5 is upright. Image 7 is upright, with the page number and text readable.\n\n{\"pages\":[{\"image\":1,\"rotation\":0,\"confident\":true},{\"image\":2,\"rotation\":180,\"confident\":true},{\"image\":3,\"rotation\":180,\"confident\":true},{\"image\":4,\"rotation\":180,\"confident\":true},{\"image\":5,\"rotation\":0,\"confident\":true},{\"image\":6,\"rotation\":180,\"confident\":true},{\"image\":7,\"rotation\":0,\"confident\":true},{\"image\":8,\"rotation\":180,\"confident\":true}]}",
+ "stderr": "",
+ "elapsed_ms": 15839,
+ "prompt_version": "layout/flip-v1"
+}

@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p170.jpg",
+  "b2-p031.jpg",
+  "b1-p167.jpg",
+  "b1-p095.jpg",
+  "b1-p013-R-r180.jpg",
+  "b1-p100.jpg",
+  "b2-p011-r180.jpg",
+  "b1-p139.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.55,
+   "confident": true,
+   "note": "burmeseclassic watermark across the top and diagonal"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "purple stamp at top"
+  },
+  {
+   "image": 5,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": false,
+   "note": "purple stamp; script looks unusual or mirrored"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "PDF creator watermark on right page; left page mostly blank"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "upside down; watermark; dark spine shadow"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2311720000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:36:52.658Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 16808,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p132-L-r90.jpg",
+  "b2-p054.jpg",
+  "b1-p099.jpg",
+  "b1-p174-L-r90.jpg",
+  "b2-p064.jpg",
+  "b1-p034.jpg",
+  "b1-p188.jpg",
+  "b1-p096.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2514220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:37:02.916Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Image 1 is sideways. The header \"၂၆၀ ငြိမ်းချမ်း\" sits at the bottom-left and the text lines run vertically. If the top of the page were at the left, a 270° clockwise turn would put the header at the top-left. The header at the bottom-left of the image means the page top is at the left side. Turning the image 90° clockwise moves the left side to the top, so the rotation is 90.\n\nImage 4 looks the same as image 1: the header is at the bottom-left, so the rotation is 90.\n\nBoth are single pages.\n\nImage 7 is a spread with the spine near 0.51. The left page holds a little text and stamps.\n\n\n{\"pages\":[{\"image\":1,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":true,\"note\":\"\"},{\"image\":2,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.52,\"confident\":true,\"note\":\"website watermark across top and diagonal\"},{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":4,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":true,\"note\":\"text faint, show-through\"},{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.49,\"confident\":true,\"note\":\"website watermark across top and diagonal\"},{\"image\":6,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"PDF creator email watermark on left page\"},{\"image\":7,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.51,\"confident\":true,\"note\":\"mostly blank pages with purple stamps\"},{\"image\":8,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"purple stamp top-left\"}]}",
+ "stderr": "",
+ "elapsed_ms": 17570,
+ "prompt_version": "layout/v1"
+}

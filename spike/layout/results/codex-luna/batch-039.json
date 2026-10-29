@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p157.jpg",
+  "b1-p130.jpg",
+  "b2-p003.jpg",
+  "b2-p022.jpg",
+  "b2-p036.jpg",
+  "b2-p005.jpg",
+  "b1-p151-r90.jpg",
+  "b1-p004-r90.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Website watermark across top and diagonal"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Website watermark across top and diagonal"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Website watermark across top and diagonal"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Website watermark across top and diagonal"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Pages shown sideways"
+  },
+  {
+   "image": 8,
+   "kind": "wrap_cover",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": "Stamped and worn cover with visible spine strip"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15116,
+  "cached_input_tokens": 7808,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 275,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 12434,
+ "prompt_version": "layout/v1"
+}

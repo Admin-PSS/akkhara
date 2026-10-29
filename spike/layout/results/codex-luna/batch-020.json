@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p179-r180.jpg",
+  "b1-p031.jpg",
+  "b1-p068.jpg",
+  "b1-p039.jpg",
+  "b2-p025-r90.jpg",
+  "b2-p050.jpg",
+  "b2-p053.jpg",
+  "b1-p003.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark across text"
+  },
+  {
+   "image": 8,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "Torn near spine; stamp"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15306,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 260,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 11834,
+ "prompt_version": "layout/v1"
+}

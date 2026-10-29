@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p184.jpg",
+  "b1-p175.jpg",
+  "b1-p078.jpg",
+  "b1-p019.jpg",
+  "b1-p088-r90.jpg",
+  "b2-p073.jpg",
+  "b1-p076-L-r180.jpg",
+  "b1-p048.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Website watermark across top and diagonal corner."
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Blue creator watermark across page."
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15141,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 257,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 10257,
+ "prompt_version": "layout/v1"
+}

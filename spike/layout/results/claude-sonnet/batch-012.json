@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p132-L-r90.jpg",
+  "b2-p054.jpg",
+  "b1-p099.jpg",
+  "b1-p174-L-r90.jpg",
+  "b2-p064.jpg",
+  "b1-p034.jpg",
+  "b1-p188.jpg",
+  "b1-p096.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "website watermark across text"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "faint text"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "website watermark"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "creator watermark text on left page"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "mostly blank; short text and stamps"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "stamp at top left"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0322749,
+  "duration_ms": 10868
+ },
+ "elapsed_ms": 13203,
+ "prompt_version": "layout/v1"
+}

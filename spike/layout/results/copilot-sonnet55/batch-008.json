@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p144-r270.jpg",
+  "b1-p125-R-r270.jpg",
+  "b1-p188-L-r270.jpg",
+  "b1-p108.jpg",
+  "b1-p045.jpg",
+  "b2-p012.jpg",
+  "b2-p076-R-r180.jpg",
+  "b2-p072.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Purple stamp; mostly blank page with short text"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn edge on left page"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Website watermark across the text"
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark across text; upside down"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.55,
+   "confident": true,
+   "note": "Website watermark"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2288220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:36:18.420Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 26842,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,69 @@
+{
+ "items": [
+  "pair-033.jpg",
+  "pair-058.jpg",
+  "pair-061.jpg",
+  "pair-007.jpg",
+  "pair-072.jpg",
+  "pair-014.jpg",
+  "pair-076.jpg",
+  "pair-051.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 2,
+   "upright": "B",
+   "confident": true
+  },
+  {
+   "image": 3,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 4,
+   "upright": "B",
+   "confident": true
+  },
+  {
+   "image": 5,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 6,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 7,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 8,
+   "upright": "A",
+   "confident": true
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2384720000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:46:14.394Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 15944,
+ "prompt_version": "layout/pair-v1"
+}

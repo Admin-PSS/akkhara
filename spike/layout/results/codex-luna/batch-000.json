@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b2-p041-L-r270.jpg",
+  "b2-p027-L-r90.jpg",
+  "b2-p041.jpg",
+  "b1-p055-R-r180.jpg",
+  "b1-p138.jpg",
+  "b2-p038.jpg",
+  "b2-p034-R-r180.jpg",
+  "b1-p055.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark along edge."
+  },
+  {
+   "image": 2,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark along edge."
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermark across top."
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Stains near gutter."
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Watermark across top."
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark across page."
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Stains near gutter."
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15194,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 897,
+  "reasoning_output_tokens": 628
+ },
+ "elapsed_ms": 23855,
+ "prompt_version": "layout/v1"
+}

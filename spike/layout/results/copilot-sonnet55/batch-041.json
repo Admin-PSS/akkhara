@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p172-r90.jpg",
+  "b2-p018-r270.jpg",
+  "b1-p086.jpg",
+  "b2-p020-R-r270.jpg",
+  "b1-p106.jpg",
+  "b2-p013-L-r180.jpg",
+  "b2-p032-r180.jpg",
+  "b1-p111.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2750970000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:41:10.568Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Rotations are judged from the visible orientation of the Burmese text in each image. Images 2, 4, 6 and 7 are the least certain.\n\n- **Image 1:** A sideways spread with the pages stacked, and the text running top to bottom. The page number \"22\" sits at the left of the lower page, and the header \"၂၅၀\" at the lower left. The text appears rotated 90° counterclockwise, so it needs 90° clockwise to read upright. I'm unsure of the direction, but the headers sit at the right end of the image. After a 90° clockwise turn the right end becomes the bottom, so the headers would be at the bottom. Reading from the page-number positions, I judge 270 more likely than 90, because after a 270 turn the top of the stack goes to the left. The spine is at about 0.50.\n- **Image 2:** A sideways spread with a watermark running down the right edge. The watermark reads top to bottom, which implies the text needs 90° clockwise. The spine is at the middle, about 0.50, and I give it moderate confidence.\n- **Image 3:** An upright spread with the spine at about 0.50.\n- **Image 4:** A sideways, single-looking page with a watermark reading downward, so 90 clockwise. I treat it as a single page.\n- **Image 5:** An upright spread with the spine at about 0.50.\n- **Image 6:** An upside-down single page, so 180.\n- **Image 7:** An upside-down spread, so 180. The spine is at about 0.50 and stays near 0.50 after rotation.\n- **Image 8:** An upright spread with the spine at about 0.50.\n\n{\"pages\":[{\"image\":1,\"kind\":\"spread\",\"rotation\":270,\"spine_x\":0.5,\"confident\":false,\"note\":\"sideways spread, pages stacked\"},{\"image\":2,\"kind\":\"spread\",\"rotation\":90,\"spine_x\":0.5,\"confident\":false,\"note\":\"watermark across the page\"},{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":4,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":false,\"note\":\"watermark, faint text\"},{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":6,\"kind\":\"single\",\"rotation\":180,\"spine_x\":null,\"confident\":false,\"note\":\"upside down, watermark\"},{\"image\":7,\"kind\":\"spread\",\"rotation\":180,\"spine_x\":0.5,\"confident\":false,\"note\":\"upside down, watermarks\"},{\"image\":8,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"}]}",
+ "stderr": "",
+ "elapsed_ms": 18702,
+ "prompt_version": "layout/v1"
+}

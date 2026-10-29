@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p105.jpg",
+  "b1-p103.jpg",
+  "b2-p053-r180.jpg",
+  "b2-p048-R-r90.jpg",
+  "b2-p056.jpg",
+  "b1-p090-L-r90.jpg",
+  "b1-p186-r270.jpg",
+  "b1-p077.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark; facing page mostly blank"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks"
+  },
+  {
+   "image": 6,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn and stained at spine"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15223,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 258,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 11449,
+ "prompt_version": "layout/v1"
+}

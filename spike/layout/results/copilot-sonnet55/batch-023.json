@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p160.jpg",
+  "b1-p165-r270.jpg",
+  "b2-p060.jpg",
+  "b2-p058.jpg",
+  "b1-p115.jpg",
+  "b1-p035.jpg",
+  "b1-p117.jpg",
+  "b1-p104-L-r270.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2488470000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:38:37.354Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Notes on the rotations: image 2 is a sideways spread; the header \"၃၆ ငြိမ်းကျော်\"-style text sits at the top-left of the rotated view, so the image needs 90° clockwise. For image 8, the header sits at the left edge and the text runs bottom to top, so it needs 90° clockwise too. For image 8 the spine is not visible, so I treated it as a single page.\n\nFor image 2, after a 90° clockwise turn the stacked pages become side by side. The spine in the original is at y≈0.5 from the top. A clockwise 90° rotation maps the top of the original to the right, so the first page ends up on the right. The spine stays at x≈0.5. The spine line is at about y=382 of 768, which gives 0.50.\n\n{\"pages\":[{\"image\":1,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"PDF creator watermark across left page\"},{\"image\":2,\"kind\":\"spread\",\"rotation\":90,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"website watermark\"},{\"image\":4,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.52,\"confident\":true,\"note\":\"website watermark\"},{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":6,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":7,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":8,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":false,\"note\":\"sideways page, header at left edge\"}]}",
+ "stderr": "",
+ "elapsed_ms": 18001,
+ "prompt_version": "layout/v1"
+}

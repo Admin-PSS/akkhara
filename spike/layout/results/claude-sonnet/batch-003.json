@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p045.jpg",
+  "b2-p084.jpg",
+  "b1-p166.jpg",
+  "b1-p001.jpg",
+  "b1-p189.jpg",
+  "b1-p073.jpg",
+  "b1-p123.jpg",
+  "b2-p077.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "watermark burmeseclassic across page"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "watermark; contents/glossary page"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "punch holes in middle"
+  },
+  {
+   "image": 4,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "PDF creator text on spine and cover"
+  },
+  {
+   "image": 5,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "PDF creator text on spine and cover"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "punch holes near spine"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "left page mostly blank; punch holes"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "watermark across text"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0277209,
+  "duration_ms": 5825
+ },
+ "elapsed_ms": 8445,
+ "prompt_version": "layout/v1"
+}

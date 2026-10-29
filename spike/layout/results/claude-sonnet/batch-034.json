@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p043.jpg",
+  "b1-p013.jpg",
+  "b1-p093.jpg",
+  "b2-p008.jpg",
+  "b1-p015.jpg",
+  "b1-p180.jpg",
+  "b1-p147.jpg",
+  "b2-p075.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "burmeseclassic watermark across top and logo at center"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "stamp at lower right, burn holes along spine"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "watermark; right page is chapter title page, noisy scan"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "left page has show-through or garbled text at bottom"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "right page mostly blank below text"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "watermark across top and bottom right; glossary page"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.027878899999999998,
+  "duration_ms": 5491
+ },
+ "elapsed_ms": 8225,
+ "prompt_version": "layout/v1"
+}

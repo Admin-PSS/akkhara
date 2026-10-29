@@ -1,0 +1,23 @@
+{
+ "items": [
+  "b1-p060.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Overlaid PDF creator watermark text on left page; punch holes."
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0081369,
+  "duration_ms": 2326
+ },
+ "elapsed_ms": 4687,
+ "prompt_version": "layout/v1"
+}

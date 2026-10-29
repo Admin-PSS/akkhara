@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b2-p085.jpg",
+  "b1-p118.jpg",
+  "b1-p129.jpg",
+  "b2-p083-L-r270.jpg",
+  "b1-p062-L-r270.jpg",
+  "b1-p054.jpg",
+  "b1-p009.jpg",
+  "b1-p025.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "Watermarks across text"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn and stained near spine"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn and stained near spine"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark across text"
+  },
+  {
+   "image": 5,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn and stained near spine"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn and stained near spine"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 14743,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 269,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 9731,
+ "prompt_version": "layout/v1"
+}

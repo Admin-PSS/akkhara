@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p001.jpg",
+  "b1-p160-L-r180.jpg",
+  "b1-p041-R-r270.jpg",
+  "b1-p181.jpg",
+  "b2-p026.jpg",
+  "b1-p053-r180.jpg",
+  "b1-p154.jpg",
+  "b1-p026.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "single",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "Front cover only, watermark text"
+  },
+  {
+   "image": 2,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Upside down; PDF creator watermark across page"
+  },
+  {
+   "image": 3,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways page, binding holes along edge"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Burn holes along spine"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "Watermark; dark shadow at spine; right page chapter title"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Upside down; holes along spine"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Holes along spine"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Holes along spine; right page mostly empty"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0341409,
+  "duration_ms": 10760
+ },
+ "elapsed_ms": 13107,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p081-r270.jpg",
+  "b2-p065.jpg",
+  "b1-p039-r270.jpg",
+  "b1-p098.jpg",
+  "b2-p082.jpg",
+  "b2-p004.jpg",
+  "b1-p058.jpg",
+  "b1-p033.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2675470000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:40:01.281Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Image 1: the page header \"၁၃၀ ဇိမ်ကျော်\" is at the left edge, and the text runs vertically. The spread is sideways with the pages stacked, so the top of the text points left. That means a 270° clockwise turn is needed. The spine is at roughly y=385 of 768 in the original image. After rotation, the width axis corresponds to the original height, so spine_x is about 0.50. At 270° clockwise (90° counterclockwise), the original top ends up on the left, and the original y maps to x = y/H. This gives 385/768 ≈ 0.50.\n\nImage 3: the same layout, with the header on the left, so the rotation is 270°. The spine is at y≈385 of 768, so about 0.50.\n\nImage 2: upright spread, spine at about x=0.5 (385/768).\n\nImage 4: upright spread, spine at about 0.50.\n\nImage 5: upright spread, spine at about 0.50, with a watermark.\n\nImage 6: upright spread, spine at about 0.50, with a watermark.\n\nImage 7: upright spread, spine at about 0.50.\n\nImage 8: upright spread, spine at about 0.50.\n\n{\"pages\":[{\"image\":1,\"kind\":\"spread\",\"rotation\":270,\"spine_x\":0.5,\"confident\":true,\"note\":\"Sideways spread with ink stains near spine\"},{\"image\":2,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Watermark text across top and corner\"},{\"image\":3,\"kind\":\"spread\",\"rotation\":270,\"spine_x\":0.5,\"confident\":true,\"note\":\"Sideways spread with stains near spine\"},{\"image\":4,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Watermark across top and corner\"},{\"image\":6,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Watermark and logo at spine\"},{\"image\":7,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},{\"image\":8,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"}]}",
+ "stderr": "",
+ "elapsed_ms": 20274,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b1-p111-R-r90.jpg",
+  "b1-p051.jpg",
+  "b2-p039.jpg",
+  "b2-p018.jpg",
+  "b1-p083-R-r270.jpg",
+  "b2-p013.jpg",
+  "b1-p082.jpg",
+  "b1-p070.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2616720000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:36:00.443Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Image 1 is sideways. The page number and header \"၉၀ ... ဦးဖိုးကျော်\" sit at the bottom-left, which is consistent with a 90° clockwise turn. I judged this from the stacked layout rather than reading the Burmese script closely, so I marked it not confident.\n\nImage 5 has the same layout, with the header at the bottom-left, so it also needs a 90° clockwise turn.\n\nFor the sideways pages, the header sits at the bottom-left. Turning 90° clockwise moves the left edge to the top and the bottom edge to the left, so the header lands at the top-left. The text would then read upright.\n\nImages 2, 3, 4, 6, 7 and 8 are upright spreads.\n\n<br>\n\n```json\n{\"pages\":[\n{\"image\":1,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":false,\"note\":\"Sideways page; rotation judged from header position\"},\n{\"image\":2,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},\n{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Website watermark across the page\"},\n{\"image\":4,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Website watermark across the page\"},\n{\"image\":5,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":false,\"note\":\"Sideways page; rotation judged from header position\"},\n{\"image\":6,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Website watermark across the page\"},\n{\"image\":7,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"\"},\n{\"image\":8,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"Purple stamp at top right\"}\n]}\n```",
+ "stderr": "",
+ "elapsed_ms": 36223,
+ "prompt_version": "layout/v1"
+}

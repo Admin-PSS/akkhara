@@ -140,7 +140,7 @@ interface ExecResult {
 	killedFor: "timeout" | "cancel" | "output_cap" | null;
 }
 
-async function exec(
+export async function exec(
 	cmd: string[],
 	opts: {
 		cwd: string;
@@ -196,7 +196,7 @@ async function exec(
 	return { code, stdout, stderr, killedFor };
 }
 
-function removeDir(dir: string) {
+export function removeDir(dir: string) {
 	// Windows can hold a handle briefly after a killed process exits.
 	for (let i = 0; i < 10; i++) {
 		try {

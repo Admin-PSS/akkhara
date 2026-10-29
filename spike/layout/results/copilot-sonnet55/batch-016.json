@@ -1,0 +1,30 @@
+{
+ "items": [
+  "b2-p020.jpg",
+  "b1-p074-r180.jpg",
+  "b2-p079.jpg",
+  "b2-p019.jpg",
+  "b2-p048.jpg",
+  "b2-p006-R-r90.jpg",
+  "b1-p083.jpg",
+  "b1-p153-R-r90.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2752220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:37:37.280Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Image 6 is a sideways spread. The watermark and \"eclassic.com\" text sit on the left side, reading bottom to top, so the image is rotated counterclockwise. Fixing that needs 90° clockwise. The two pages are stacked top and bottom. The split looks to be at about y=0.5 of the height, and after a 90° clockwise rotation that becomes x≈0.5.\n\nImage 8 is a single page with text running top to bottom and the header at the left. For a header on the left to end up at the top, the image needs 90° clockwise. The page number \"၄၀၅\" sits at the bottom-left of the image. After a 90° clockwise rotation, the left edge becomes the top, so the page number and header end up at the top. That is the right orientation, so the rotation is 90.\n\nFor image 6, the \"www.burmeseclassic.com\" text at the top right reads rotated and the \"eclassic.com\" text is at the left edge in large letters. Reading bottom to top there means a rotated-clockwise fix of 90 would turn the left edge into the top. The big text reads upward, which means the top of the letters points left, so a 90° clockwise turn is needed. That matches.\n\n```json\n{\"pages\":[\n{\"image\":1,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.52,\"confident\":true,\"note\":\"watermark across top and corner\"},\n{\"image\":2,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"binding holes along the spine\"},\n{\"image\":3,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"watermark across top and corner\"},\n{\"image\":4,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"watermark across top and corner\"},\n{\"image\":5,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.57,\"confident\":false,\"note\":\"pasted note overlaps lower right page\"},\n{\"image\":6,\"kind\":\"spread\",\"rotation\":90,\"spine_x\":0.5,\"confident\":false,\"note\":\"sideways table spread with watermark\"},\n{\"image\":7,\"kind\":\"spread\",\"rotation\":0,\"spine_x\":0.5,\"confident\":true,\"note\":\"binding holes along the spine\"},\n{\"image\":8,\"kind\":\"single\",\"rotation\":90,\"spine_x\":null,\"confident\":true,\"note\":\"sideways page\"}\n]}\n```",
+ "stderr": "",
+ "elapsed_ms": 19984,
+ "prompt_version": "layout/v1"
+}

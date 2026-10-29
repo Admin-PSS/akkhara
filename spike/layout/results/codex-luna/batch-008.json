@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p144-r270.jpg",
+  "b1-p125-R-r270.jpg",
+  "b1-p188-L-r270.jpg",
+  "b1-p108.jpg",
+  "b1-p045.jpg",
+  "b2-p012.jpg",
+  "b2-p076-R-r180.jpg",
+  "b2-p072.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": "Mostly blank page with stamp"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn edge"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermark across top"
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Watermark across text"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.53,
+   "confident": true,
+   "note": "Watermark across top and corner"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15338,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 896,
+  "reasoning_output_tokens": 636
+ },
+ "elapsed_ms": 19951,
+ "prompt_version": "layout/v1"
+}

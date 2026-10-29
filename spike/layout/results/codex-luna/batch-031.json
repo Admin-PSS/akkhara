@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b1-p153.jpg",
+  "b1-p032.jpg",
+  "b2-p062.jpg",
+  "b2-p081.jpg",
+  "b1-p084.jpg",
+  "b1-p004.jpg",
+  "b1-p069-R-r90.jpg",
+  "b1-p087.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "Website watermark crosses top and lower right text"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Website watermark across top and lower right"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": "Torn spine strip and printed cover markings"
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15251,
+  "cached_input_tokens": 9856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 264,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 10369,
+ "prompt_version": "layout/v1"
+}

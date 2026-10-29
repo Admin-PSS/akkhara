@@ -1,0 +1,30 @@
+{
+ "items": [
+  "flip-033-b1-p118-L-r180.jpg",
+  "flip-058-b2-p018-R-r0.jpg",
+  "flip-061-b2-p027-L-r180.jpg",
+  "flip-007-b1-p027-R-r180.jpg",
+  "flip-072-b2-p067-R-r0.jpg",
+  "flip-014-b1-p053-R-r0.jpg",
+  "flip-076-b2-p081-R-r0.jpg",
+  "flip-051-b1-p181-R-r180.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 1774970000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:43:11.407Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Judging from the images as described in the prompt:\n\n- Image 1: the glyphs look mirrored and flipped, with the page number in the lower right reading \"ပါ\" upside down, so it is rotated.\n- Image 2: the text reads normally, so it is upright.\n- Image 3: the glyphs are inverted, so it is rotated.\n- Image 4: the glyphs are inverted, so it is rotated.\n- Image 5: the text reads normally, so it is upright.\n- Image 6: the text reads normally, so it is upright.\n- Image 7: the text reads normally, so it is upright.\n- Image 8: the glyphs are inverted, so it is rotated.\n\n{\"pages\":[{\"image\":1,\"rotation\":180,\"confident\":true},{\"image\":2,\"rotation\":0,\"confident\":true},{\"image\":3,\"rotation\":180,\"confident\":true},{\"image\":4,\"rotation\":180,\"confident\":true},{\"image\":5,\"rotation\":0,\"confident\":true},{\"image\":6,\"rotation\":0,\"confident\":true},{\"image\":7,\"rotation\":0,\"confident\":true},{\"image\":8,\"rotation\":180,\"confident\":true}]}",
+ "stderr": "",
+ "elapsed_ms": 17091,
+ "prompt_version": "layout/flip-v1"
+}

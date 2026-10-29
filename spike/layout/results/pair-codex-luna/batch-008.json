@@ -1,0 +1,65 @@
+{
+ "items": [
+  "pair-018.jpg",
+  "pair-036.jpg",
+  "pair-024.jpg",
+  "pair-071.jpg",
+  "pair-045.jpg",
+  "pair-055.jpg",
+  "pair-004.jpg",
+  "pair-019.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "upright": "A",
+   "confident": false
+  },
+  {
+   "image": 2,
+   "upright": "A",
+   "confident": false
+  },
+  {
+   "image": 3,
+   "upright": "B",
+   "confident": true
+  },
+  {
+   "image": 4,
+   "upright": "A",
+   "confident": false
+  },
+  {
+   "image": 5,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 6,
+   "upright": "B",
+   "confident": false
+  },
+  {
+   "image": 7,
+   "upright": "A",
+   "confident": true
+  },
+  {
+   "image": 8,
+   "upright": "A",
+   "confident": false
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 17077,
+  "cached_input_tokens": 7680,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 981,
+  "reasoning_output_tokens": 852
+ },
+ "elapsed_ms": 23737,
+ "prompt_version": "layout/pair-v1"
+}

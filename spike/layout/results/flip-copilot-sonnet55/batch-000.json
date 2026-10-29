@@ -1,0 +1,30 @@
+{
+ "items": [
+  "flip-070-b2-p060-R-r0.jpg",
+  "flip-069-b2-p055-L-r180.jpg",
+  "flip-074-b2-p074-R-r0.jpg",
+  "flip-000-b1-p004-R-r0.jpg",
+  "flip-001-b1-p006-L-r180.jpg",
+  "flip-047-b1-p167-R-r180.jpg",
+  "flip-050-b1-p179-R-r0.jpg",
+  "flip-064-b2-p039-R-r0.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 1801220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:42:38.762Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Judging from the layout and the readable Burmese in each image, my rotation calls are below.\n\n- Image 1: upright. The text is readable and the page number sits at the bottom right.\n- Image 2: upside down. The text appears mirrored and inverted, and its signs are in the wrong places.\n- Image 3: upright. The headings are readable.\n- Image 4: upright. The text at the bottom is readable.\n- Image 5: upside down. The text is inverted, and the quote marks and ။ appear at the start of lines.\n- Image 6: upside down. The text is inverted, and the page-number and asterisk layout looks flipped.\n- Image 7: upright. The text at the bottom is readable.\n- Image 8: upright. The text is readable.\n\n{\"pages\":[{\"image\":1,\"rotation\":0,\"confident\":true},{\"image\":2,\"rotation\":180,\"confident\":true},{\"image\":3,\"rotation\":0,\"confident\":true},{\"image\":4,\"rotation\":0,\"confident\":true},{\"image\":5,\"rotation\":180,\"confident\":true},{\"image\":6,\"rotation\":180,\"confident\":true},{\"image\":7,\"rotation\":0,\"confident\":true},{\"image\":8,\"rotation\":0,\"confident\":true}]}",
+ "stderr": "",
+ "elapsed_ms": 18833,
+ "prompt_version": "layout/flip-v1"
+}

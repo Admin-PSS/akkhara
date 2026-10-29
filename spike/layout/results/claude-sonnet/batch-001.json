@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p006.jpg",
+  "b1-p186.jpg",
+  "b1-p059.jpg",
+  "b1-p130-r90.jpg",
+  "b2-p057.jpg",
+  "b2-p010.jpg",
+  "b1-p131.jpg",
+  "b1-p074.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark across top and diagonal; contents list"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page blank with burn marks"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Right page mostly blank"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Sideways spread; rotation direction estimated"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Poetry; watermark text"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Poetry; noisy scan with watermark"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.038430900000000004,
+  "duration_ms": 14605
+ },
+ "elapsed_ms": 16945,
+ "prompt_version": "layout/v1"
+}

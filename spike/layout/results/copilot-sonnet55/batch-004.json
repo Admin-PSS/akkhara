@@ -1,0 +1,93 @@
+{
+ "items": [
+  "b1-p162.jpg",
+  "b1-p143.jpg",
+  "b1-p076.jpg",
+  "b1-p002.jpg",
+  "b1-p124.jpg",
+  "b2-p002.jpg",
+  "b1-p072.jpg",
+  "b1-p168.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "PDF watermark text across the pages"
+  },
+  {
+   "image": 4,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": false,
+   "note": "Cover with stamps; back and front visible, stitched spine"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.49,
+   "confident": false,
+   "note": "Noisy scan with website watermarks"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Purple underline marks on right page"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 2218720000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:35:41.987Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 17560,
+ "prompt_version": "layout/v1"
+}

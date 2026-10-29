@@ -1,0 +1,7 @@
+{
+  "provider": "copilot",
+  "model": "claude-sonnet-5.5",
+  "effort": null,
+  "batch": 8,
+  "prompt": "layout/flip-v1"
+}

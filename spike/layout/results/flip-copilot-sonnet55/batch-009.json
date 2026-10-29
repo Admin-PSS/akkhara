@@ -1,0 +1,28 @@
+{
+ "items": [
+  "flip-066-b2-p046-R-r0.jpg",
+  "flip-065-b2-p041-L-r180.jpg",
+  "flip-017-b1-p062-L-r180.jpg",
+  "flip-043-b1-p153-R-r180.jpg",
+  "flip-021-b1-p076-L-r180.jpg",
+  "flip-075-b2-p076-R-r180.jpg"
+ ],
+ "answers": null,
+ "error": "unparsed",
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 1623970000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:43:42.011Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "raw": "Judging orientation from the images alone, here are my readings:\n\n- Image 1: text is readable, and the visible punctuation \"။\" sits at line ends on the right. Upright.\n- Image 2: the text looks like mirrored or flipped glyphs, but the heading appears at the top and reads left to right. Upright.\n- Image 3: upright. Lines start with \"။\" and the text flows normally.\n- Image 4: the quotation marks \"„\" appear at line ends, which suggests upside down. The closing marks are normally \"”\" at the end, and here they sit low as \"„\". Upside down text would put the opening marks high and the closing marks low. The lines are right-aligned or centred with \"„\" at the bottom right, so this is probably upright, with low closing quotes.\n- Image 5: a watermark at the top is upside down, but the main text is upright with \"။\" at the start of lines. Upright.\n- Image 6: the text looks upright, with the heading in the upper right.\n\n```json\n{\"pages\":[{\"image\":1,\"rotation\":0,\"confident\":true},{\"image\":2,\"rotation\":0,\"confident\":false},{\"image\":3,\"rotation\":0,\"confident\":true},{\"image\":4,\"rotation\":0,\"confident\":true},{\"image\":5,\"rotation\":0,\"confident\":true},{\"image\":6,\"rotation\":0,\"confident\":false}]}\n```",
+ "stderr": "",
+ "elapsed_ms": 17855,
+ "prompt_version": "layout/flip-v1"
+}

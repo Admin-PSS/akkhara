@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p075.jpg",
+  "b1-p155.jpg",
+  "b2-p034.jpg",
+  "b2-p055-L-r180.jpg",
+  "b1-p114.jpg",
+  "b1-p116-r180.jpg",
+  "b2-p049.jpg",
+  "b1-p062.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark across text; dark shadow at spine"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Upside down; watermark"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Font appears garbled; purple stamp top left"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.35,
+   "confident": true,
+   "note": "Watermark across text"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.026710900000000003,
+  "duration_ms": 5476
+ },
+ "elapsed_ms": 7990,
+ "prompt_version": "layout/v1"
+}

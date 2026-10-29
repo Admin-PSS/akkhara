@@ -1,0 +1,89 @@
+{
+ "items": [
+  "b2-p045.jpg",
+  "b2-p084.jpg",
+  "b1-p166.jpg",
+  "b1-p001.jpg",
+  "b1-p189.jpg",
+  "b1-p073.jpg",
+  "b1-p123.jpg",
+  "b2-p077.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.52,
+   "confident": true,
+   "note": "watermarks across text"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "watermarks across text"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "stains along gutter"
+  },
+  {
+   "image": 4,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": null,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "stains along gutter"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "stains along gutter"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "watermarks across text"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 15280,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 263,
+  "reasoning_output_tokens": 0
+ },
+ "elapsed_ms": 28110,
+ "prompt_version": "layout/v1"
+}

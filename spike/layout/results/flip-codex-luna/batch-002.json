@@ -1,0 +1,65 @@
+{
+ "items": [
+  "flip-042-b1-p151-R-r0.jpg",
+  "flip-006-b1-p025-R-r0.jpg",
+  "flip-040-b1-p144-R-r0.jpg",
+  "flip-027-b1-p097-R-r180.jpg",
+  "flip-009-b1-p034-L-r180.jpg",
+  "flip-059-b2-p020-R-r180.jpg",
+  "flip-029-b1-p104-L-r180.jpg",
+  "flip-063-b2-p034-R-r180.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 2,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 3,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 4,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 5,
+   "rotation": 180,
+   "confident": true
+  },
+  {
+   "image": 6,
+   "rotation": 180,
+   "confident": false
+  },
+  {
+   "image": 7,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 8,
+   "rotation": 0,
+   "confident": false
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "input_tokens": 13789,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 717,
+  "reasoning_output_tokens": 596
+ },
+ "elapsed_ms": 16906,
+ "prompt_version": "layout/flip-v1"
+}

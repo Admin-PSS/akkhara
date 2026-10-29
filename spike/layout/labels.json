@@ -1,0 +1,1925 @@
+{
+ "about": "Hand labels for the layout spike (2026-10-29). kind: set by looking at every page. For spreads: detector_cut is the detector's output (not an independent truth); detector is the visual verdict: on_fold (b1 crease), in_gutter (b2: inside the gutter shadow, no text touched), or off_fold_in_gutter (on a second crease about 1.2% from the fold, no text touched). checked: 'zoomed' = inspected at the 44-56% crop with a centre line; 'sheet' = only on the 12x3 review sheets, where a 1% error is not visible. centre_cut_clips_text: a plain 50% cut visibly cuts line ends (only judged on zoomed pages). No page in these two books is rotated.",
+ "books": {
+  "b1": "ငြိမ်းကျော် – အစဉ်သဖြင့် (189 pages)",
+  "b2": "အလယ်တန်းကဗျာ (86 pages)"
+ },
+ "pages": {
+  "b1/p001": {
+   "kind": "wrap_cover",
+   "note": "Back cover, spine strip and front cover in one scan"
+  },
+  "b1/p002": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p003": {
+   "kind": "spread",
+   "detector_cut": 0.5208,
+   "checked": "zoomed",
+   "detector": "off_fold_in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b1/p004": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p005": {
+   "kind": "spread",
+   "detector_cut": 0.49,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p006": {
+   "kind": "spread",
+   "detector_cut": 0.4925,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p007": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p008": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p009": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p010": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p011": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p012": {
+   "kind": "spread",
+   "detector_cut": 0.485,
+   "checked": "zoomed",
+   "detector": "off_fold_in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b1/p013": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p014": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p015": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p016": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p017": {
+   "kind": "spread",
+   "detector_cut": 0.505,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p018": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p019": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p020": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "zoomed",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p021": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p022": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p023": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p024": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p025": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p026": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p027": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p028": {
+   "kind": "spread",
+   "detector_cut": 0.5042,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p029": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p030": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p031": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p032": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p033": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p034": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p035": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p036": {
+   "kind": "spread",
+   "detector_cut": 0.4933,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p037": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p038": {
+   "kind": "spread",
+   "detector_cut": 0.49,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p039": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p040": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p041": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p042": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p043": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p044": {
+   "kind": "spread",
+   "detector_cut": 0.4875,
+   "checked": "zoomed",
+   "detector": "off_fold_in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b1/p045": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p046": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p047": {
+   "kind": "spread",
+   "detector_cut": 0.48,
+   "checked": "zoomed",
+   "detector": "off_fold_in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b1/p048": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p049": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p050": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p051": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p052": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p053": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p054": {
+   "kind": "spread",
+   "detector_cut": 0.4925,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p055": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p056": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p057": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p058": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p059": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p060": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p061": {
+   "kind": "spread",
+   "detector_cut": 0.4908,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p062": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p063": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p064": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p065": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p066": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p067": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p068": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p069": {
+   "kind": "spread",
+   "detector_cut": 0.4925,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p070": {
+   "kind": "spread",
+   "detector_cut": 0.4925,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p071": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p072": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p073": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p074": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p075": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p076": {
+   "kind": "spread",
+   "detector_cut": 0.4925,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p077": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p078": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p079": {
+   "kind": "spread",
+   "detector_cut": 0.48,
+   "checked": "zoomed",
+   "detector": "off_fold_in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b1/p080": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p081": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p082": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p083": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p084": {
+   "kind": "spread",
+   "detector_cut": 0.5042,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p085": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p086": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p087": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p088": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p089": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p090": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p091": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p092": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p093": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p094": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p095": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p096": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p097": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p098": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p099": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p100": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "zoomed",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p101": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p102": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p103": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p104": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p105": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p106": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p107": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p108": {
+   "kind": "spread",
+   "detector_cut": 0.4917,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p109": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p110": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p111": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p112": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p113": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p114": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p115": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p116": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p117": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p118": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p119": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p120": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p121": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p122": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p123": {
+   "kind": "spread",
+   "detector_cut": 0.505,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p124": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p125": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p126": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p127": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p128": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p129": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p130": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p131": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p132": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p133": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p134": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p135": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p136": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p137": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p138": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p139": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p140": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p141": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p142": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p143": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p144": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p145": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p146": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p147": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p148": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p149": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p150": {
+   "kind": "spread",
+   "detector_cut": 0.4883,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p151": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p152": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p153": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p154": {
+   "kind": "spread",
+   "detector_cut": 0.4992,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p155": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p156": {
+   "kind": "spread",
+   "detector_cut": 0.5042,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p157": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p158": {
+   "kind": "spread",
+   "detector_cut": 0.4933,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p159": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p160": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p161": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p162": {
+   "kind": "spread",
+   "detector_cut": 0.5067,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p163": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p164": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p165": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p166": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p167": {
+   "kind": "spread",
+   "detector_cut": 0.4933,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p168": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p169": {
+   "kind": "spread",
+   "detector_cut": 0.4958,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p170": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p171": {
+   "kind": "spread",
+   "detector_cut": 0.4967,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p172": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p173": {
+   "kind": "spread",
+   "detector_cut": 0.4975,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p174": {
+   "kind": "spread",
+   "detector_cut": 0.4983,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p175": {
+   "kind": "spread",
+   "detector_cut": 0.4925,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p176": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p177": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p178": {
+   "kind": "spread",
+   "detector_cut": 0.5042,
+   "checked": "zoomed",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p179": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p180": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p181": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p182": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p183": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p184": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p185": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p186": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p187": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p188": {
+   "kind": "spread",
+   "detector_cut": 0.5125,
+   "checked": "zoomed",
+   "detector": "on_fold",
+   "centre_cut_clips_text": false
+  },
+  "b1/p189": {
+   "kind": "wrap_cover",
+   "note": "Back cover, spine strip and front cover in one scan"
+  },
+  "b2/p001": {
+   "kind": "single",
+   "note": "Front cover, one page"
+  },
+  "b2/p002": {
+   "kind": "spread",
+   "detector_cut": 0.4867,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p003": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p004": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p005": {
+   "kind": "spread",
+   "detector_cut": 0.5008,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p006": {
+   "kind": "spread",
+   "detector_cut": 0.505,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p007": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p008": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p009": {
+   "kind": "spread",
+   "detector_cut": 0.5042,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p010": {
+   "kind": "spread",
+   "detector_cut": 0.5033,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p011": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p012": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p013": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p014": {
+   "kind": "spread",
+   "detector_cut": 0.5067,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p015": {
+   "kind": "spread",
+   "detector_cut": 0.5067,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p016": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p017": {
+   "kind": "spread",
+   "detector_cut": 0.5242,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p018": {
+   "kind": "spread",
+   "detector_cut": 0.51,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p019": {
+   "kind": "spread",
+   "detector_cut": 0.505,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p020": {
+   "kind": "spread",
+   "detector_cut": 0.5125,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p021": {
+   "kind": "spread",
+   "detector_cut": 0.5142,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p022": {
+   "kind": "spread",
+   "detector_cut": 0.5167,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p023": {
+   "kind": "spread",
+   "detector_cut": 0.5142,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p024": {
+   "kind": "spread",
+   "detector_cut": 0.5367,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": true
+  },
+  "b2/p025": {
+   "kind": "spread",
+   "detector_cut": 0.52,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p026": {
+   "kind": "spread",
+   "detector_cut": 0.5233,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p027": {
+   "kind": "spread",
+   "detector_cut": 0.5217,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p028": {
+   "kind": "spread",
+   "detector_cut": 0.5183,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p029": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p030": {
+   "kind": "spread",
+   "detector_cut": 0.5183,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p031": {
+   "kind": "spread",
+   "detector_cut": 0.5192,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p032": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p033": {
+   "kind": "spread",
+   "detector_cut": 0.5133,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p034": {
+   "kind": "spread",
+   "detector_cut": 0.5117,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p035": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p036": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p037": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p038": {
+   "kind": "spread",
+   "detector_cut": 0.5283,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p039": {
+   "kind": "spread",
+   "detector_cut": 0.5083,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p040": {
+   "kind": "spread",
+   "detector_cut": 0.5108,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p041": {
+   "kind": "spread",
+   "detector_cut": 0.505,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p042": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p043": {
+   "kind": "spread",
+   "detector_cut": 0.5075,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p044": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p045": {
+   "kind": "spread",
+   "detector_cut": 0.5208,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p046": {
+   "kind": "spread",
+   "detector_cut": 0.5117,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p047": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p048": {
+   "kind": "spread",
+   "detector_cut": 0.515,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p049": {
+   "kind": "spread",
+   "detector_cut": 0.5183,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p050": {
+   "kind": "spread",
+   "detector_cut": 0.5042,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p051": {
+   "kind": "spread",
+   "detector_cut": 0.52,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p052": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p053": {
+   "kind": "spread",
+   "detector_cut": 0.5025,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p054": {
+   "kind": "spread",
+   "detector_cut": 0.5125,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p055": {
+   "kind": "spread",
+   "detector_cut": 0.5075,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p056": {
+   "kind": "spread",
+   "detector_cut": 0.5125,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p057": {
+   "kind": "spread",
+   "detector_cut": 0.5083,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p058": {
+   "kind": "spread",
+   "detector_cut": 0.5083,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p059": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p060": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p061": {
+   "kind": "spread",
+   "detector_cut": 0.5233,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p062": {
+   "kind": "spread",
+   "detector_cut": 0.5217,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p063": {
+   "kind": "spread",
+   "detector_cut": 0.5175,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p064": {
+   "kind": "spread",
+   "detector_cut": 0.5067,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p065": {
+   "kind": "spread",
+   "detector_cut": 0.5233,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p066": {
+   "kind": "spread",
+   "detector_cut": 0.5133,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p067": {
+   "kind": "spread",
+   "detector_cut": 0.5208,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p068": {
+   "kind": "spread",
+   "detector_cut": 0.5233,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p069": {
+   "kind": "spread",
+   "detector_cut": 0.5058,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p070": {
+   "kind": "spread",
+   "detector_cut": 0.495,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p071": {
+   "kind": "spread",
+   "detector_cut": 0.4942,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p072": {
+   "kind": "spread",
+   "detector_cut": 0.5242,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p073": {
+   "kind": "spread",
+   "detector_cut": 0.5158,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": true
+  },
+  "b2/p074": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p075": {
+   "kind": "spread",
+   "detector_cut": 0.5,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p076": {
+   "kind": "spread",
+   "detector_cut": 0.5208,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p077": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p078": {
+   "kind": "spread",
+   "detector_cut": 0.5275,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p079": {
+   "kind": "spread",
+   "detector_cut": 0.5267,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p080": {
+   "kind": "spread",
+   "detector_cut": 0.5292,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p081": {
+   "kind": "spread",
+   "detector_cut": 0.5017,
+   "checked": "sheet",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p082": {
+   "kind": "spread",
+   "detector_cut": 0.535,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": true
+  },
+  "b2/p083": {
+   "kind": "spread",
+   "detector_cut": 0.5375,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": true
+  },
+  "b2/p084": {
+   "kind": "spread",
+   "detector_cut": 0.5158,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": false
+  },
+  "b2/p085": {
+   "kind": "spread",
+   "detector_cut": 0.5325,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": true
+  },
+  "b2/p086": {
+   "kind": "spread",
+   "detector_cut": 0.5317,
+   "checked": "zoomed",
+   "detector": "in_gutter",
+   "centre_cut_clips_text": true
+  }
+ }
+}

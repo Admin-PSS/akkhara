@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p074-r180.jpg",
+  "b1-p109.jpg",
+  "b1-p060-r270.jpg",
+  "b1-p041.jpg",
+  "b1-p027-R-r90.jpg",
+  "b1-p140.jpg",
+  "b1-p061.jpg",
+  "b2-p067.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 180,
+   "spine_x": 0.47,
+   "confident": true,
+   "note": "Upside down; watermark text across page"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "PDF creator watermark over text"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 90,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Sideways; pages stacked; watermark"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways single page; text hard to judge"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Right page mostly blank with text at bottom"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.54,
+   "confident": true,
+   "note": "Watermark across top and corner"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.027448900000000002,
+  "duration_ms": 7759
+ },
+ "elapsed_ms": 10056,
+ "prompt_version": "layout/v1"
+}

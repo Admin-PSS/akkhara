@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p144-r270.jpg",
+  "b1-p125-R-r270.jpg",
+  "b1-p188-L-r270.jpg",
+  "b1-p108.jpg",
+  "b1-p045.jpg",
+  "b2-p012.jpg",
+  "b2-p076-R-r180.jpg",
+  "b2-p072.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Sideways spread, pages stacked; direction uncertain, stains and holes"
+  },
+  {
+   "image": 2,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": "Sideways page, stains along the top"
+  },
+  {
+   "image": 3,
+   "kind": "single",
+   "rotation": 270,
+   "spine_x": null,
+   "confident": true,
+   "note": "Mostly blank page with purple stamp, short text"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Staple holes and stains at the spine"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Torn edge on left page; stains"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark across text, verse pages"
+  },
+  {
+   "image": 7,
+   "kind": "single",
+   "rotation": 180,
+   "spine_x": null,
+   "confident": true,
+   "note": "Upside down, watermark across text"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.55,
+   "confident": true,
+   "note": "Watermark across page"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.043746900000000005,
+  "duration_ms": 24289
+ },
+ "elapsed_ms": 26638,
+ "prompt_version": "layout/v1"
+}

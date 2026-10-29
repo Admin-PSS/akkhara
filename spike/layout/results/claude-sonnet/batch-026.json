@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b2-p081-r270.jpg",
+  "b1-p012.jpg",
+  "b1-p172.jpg",
+  "b1-p167-R-r270.jpg",
+  "b2-p009.jpg",
+  "b1-p173.jpg",
+  "b2-p007.jpg",
+  "b2-p025.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.48,
+   "confident": true,
+   "note": "Sideways; watermark across page; noisy scan"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Burn holes along spine"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Right page has show-through text; holes at spine"
+  },
+  {
+   "image": 4,
+   "kind": "single",
+   "rotation": 90,
+   "spine_x": null,
+   "confident": false,
+   "note": "Sideways single page with show-through"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Left page blank; watermark"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Burn holes along spine"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermarks; contents table left page"
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Watermarks across text; poems"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0397309,
+  "duration_ms": 15313
+ },
+ "elapsed_ms": 17599,
+ "prompt_version": "layout/v1"
+}

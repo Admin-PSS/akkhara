@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p081-r270.jpg",
+  "b2-p065.jpg",
+  "b1-p039-r270.jpg",
+  "b1-p098.jpg",
+  "b2-p082.jpg",
+  "b2-p004.jpg",
+  "b1-p058.jpg",
+  "b1-p033.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Sideways spread; pinholes along spine"
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark across top and corner"
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 270,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Sideways spread; pinholes along spine"
+  },
+  {
+   "image": 4,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Watermark; dark noisy scan"
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": "Contents table; watermark and logo at spine"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": true,
+   "note": ""
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0342969,
+  "duration_ms": 11053
+ },
+ "elapsed_ms": 13336,
+ "prompt_version": "layout/v1"
+}

@@ -1,0 +1,86 @@
+{
+ "items": [
+  "b1-p162.jpg",
+  "b1-p143.jpg",
+  "b1-p076.jpg",
+  "b1-p002.jpg",
+  "b1-p124.jpg",
+  "b2-p002.jpg",
+  "b1-p072.jpg",
+  "b1-p168.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 2,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 3,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "PDF creator watermark text across right page"
+  },
+  {
+   "image": 4,
+   "kind": "wrap_cover",
+   "rotation": 0,
+   "spine_x": 0.5,
+   "confident": false,
+   "note": "Inside cover with stamps; spine stitching visible"
+  },
+  {
+   "image": 5,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 6,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.49,
+   "confident": true,
+   "note": "Title page; burmeseclassic watermark, noisy scan"
+  },
+  {
+   "image": 7,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": ""
+  },
+  {
+   "image": 8,
+   "kind": "spread",
+   "rotation": 0,
+   "spine_x": 0.51,
+   "confident": true,
+   "note": "Purple underline pen marks on right page"
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "cost_usd": 0.0264989,
+  "duration_ms": 4567
+ },
+ "elapsed_ms": 7363,
+ "prompt_version": "layout/v1"
+}

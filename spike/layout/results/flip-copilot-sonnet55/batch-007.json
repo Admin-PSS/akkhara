@@ -1,0 +1,69 @@
+{
+ "items": [
+  "flip-003-b1-p013-R-r180.jpg",
+  "flip-068-b2-p053-R-r0.jpg",
+  "flip-010-b1-p039-R-r0.jpg",
+  "flip-030-b1-p109-R-r0.jpg",
+  "flip-049-b1-p174-L-r180.jpg",
+  "flip-073-b2-p069-L-r180.jpg",
+  "flip-041-b1-p146-L-r180.jpg",
+  "flip-015-b1-p055-R-r180.jpg"
+ ],
+ "answers": [
+  {
+   "image": 1,
+   "rotation": 180,
+   "confident": true
+  },
+  {
+   "image": 2,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 3,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 4,
+   "rotation": 0,
+   "confident": true
+  },
+  {
+   "image": 5,
+   "rotation": 180,
+   "confident": true
+  },
+  {
+   "image": 6,
+   "rotation": 180,
+   "confident": true
+  },
+  {
+   "image": 7,
+   "rotation": 180,
+   "confident": true
+  },
+  {
+   "image": 8,
+   "rotation": 180,
+   "confident": true
+  }
+ ],
+ "error": null,
+ "tools": [],
+ "usage": {
+  "totalNanoAiu": 1601220000,
+  "totalPremiumRequests": 1,
+  "modelCacheState": [
+   {
+    "modelId": "claude-sonnet-5.5",
+    "cacheExpiresAt": "2026-10-29T11:43:27.776Z",
+    "cacheTtlSeconds": 300
+   }
+  ]
+ },
+ "elapsed_ms": 14829,
+ "prompt_version": "layout/flip-v1"
+}

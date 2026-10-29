@@ -1,0 +1,7 @@
+{
+  "provider": "claude",
+  "model": "sonnet",
+  "effort": null,
+  "batch": 8,
+  "prompt": "layout/v1"
+}
