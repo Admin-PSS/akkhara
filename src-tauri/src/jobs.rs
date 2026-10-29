@@ -40,6 +40,12 @@ pub enum Event {
         done: usize,
         total: usize,
     },
+    /// Straighten pages: `done` pages of `total` checked for a tilt.
+    StraightenProgress {
+        project_id: i64,
+        done: usize,
+        total: usize,
+    },
     /// AI layout check: `done` pages of `total` checked.
     LayoutAiProgress {
         project_id: i64,
@@ -471,27 +477,11 @@ fn crosscheck_run(
                 || run.prep.upscale
                 || run.prep.sharpen =>
         {
-            PrepSettings {
-                rotate: run.prep.rotate,
-                crop: run.prep.crop,
-                ..PrepSettings::none()
-            }
+            run.prep.geometry()
         }
-        "other" => PrepSettings {
-            rotate: run.prep.rotate,
-            crop: run.prep.crop,
-            ..PrepSettings::enhance()
-        },
-        "none" => PrepSettings {
-            rotate: run.prep.rotate,
-            crop: run.prep.crop,
-            ..PrepSettings::none()
-        },
-        "enhance" => PrepSettings {
-            rotate: run.prep.rotate,
-            crop: run.prep.crop,
-            ..PrepSettings::enhance()
-        },
+        "other" => PrepSettings::enhance().with_geometry_of(&run.prep),
+        "none" => run.prep.geometry(),
+        "enhance" => PrepSettings::enhance().with_geometry_of(&run.prep),
         _ => run.prep.clone(),
     };
     let image_b = match db

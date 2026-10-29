@@ -402,6 +402,32 @@ pub async fn layout_ai_cancel(state: State<'_, AppState>) -> Result<()> {
     Ok(())
 }
 
+/// Straighten every page that has no straightening turn yet.
+#[tauri::command]
+pub async fn straighten_pages(
+    state: State<'_, AppState>,
+    project_id: i64,
+) -> Result<crate::service::StraightenReport> {
+    let (db, st, emit) = (state.db.clone(), state.storage.clone(), state.emit.clone());
+    blocking(move || {
+        crate::service::straighten(&db, &st, project_id, &|done, total| {
+            emit(crate::jobs::Event::StraightenProgress {
+                project_id,
+                done,
+                total,
+            })
+        })
+    })
+    .await
+}
+
+/// The turn that would straighten one page (null: no lines of text found).
+#[tauri::command]
+pub async fn detect_deskew(state: State<'_, AppState>, page_id: i64) -> Result<Option<f32>> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || crate::service::detect_deskew(&st, &db.page(page_id)?)).await
+}
+
 /// Undo a split: the pages cut from one scan become the scan again.
 #[tauri::command]
 pub async fn unsplit_page(state: State<'_, AppState>, page_id: i64) -> Result<i64> {
@@ -414,7 +440,8 @@ pub async fn unsplit_page(state: State<'_, AppState>, page_id: i64) -> Result<i6
     .await
 }
 
-/// Image bytes for display: "original", "prepared" or "thumb".
+/// Image bytes for display: "original", "prepared", "rotated", "clean" or
+/// "thumb".
 #[tauri::command]
 pub async fn page_image(
     state: State<'_, AppState>,
@@ -427,14 +454,17 @@ pub async fn page_image(
         let path = match kind.as_str() {
             "original" => st.prepared(&page.image_file, &PrepSettings::none())?,
             "prepared" => st.prepared(&page.image_file, &page.prep)?,
-            // Crop boxes are drawn on this: rotation applied, nothing else.
+            // Crop boxes are drawn on this: rotation and straightening
+            // applied, nothing else.
             "rotated" => st.prepared(
                 &page.image_file,
                 &PrepSettings {
-                    rotate: page.prep.rotate,
-                    ..PrepSettings::none()
+                    crop: None,
+                    ..page.prep.geometry()
                 },
             )?,
+            // What a book export with cleaned pages uses.
+            "clean" => st.cleaned(&page.image_file, &page.prep)?,
             "thumb" => st.thumbnail(&page.image_file, 240)?,
             _ => return Err(msg("bad image kind")),
         };
@@ -451,6 +481,12 @@ pub async fn set_prep(
 ) -> Result<()> {
     if ![0, 90, 180, 270].contains(&prep.rotate) {
         return Err(msg("Rotation must be 0, 90, 180 or 270."));
+    }
+    if !prep.deskew.is_finite() || prep.deskew.abs() > crate::deskew::MAX_ANGLE {
+        return Err(msg(format!(
+            "Straightening must be between -{0}° and {0}°.",
+            crate::deskew::MAX_ANGLE
+        )));
     }
     let db = state.db.clone();
     blocking(move || {
@@ -853,8 +889,14 @@ pub async fn export_docx(
 }
 
 /// Searchable PDF: page images with the transcript as an invisible text layer.
+/// `clean`: cleaned page images instead of the pages as scanned.
 #[tauri::command]
-pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: String) -> Result<()> {
+pub async fn export_pdf(
+    state: State<'_, AppState>,
+    project_id: i64,
+    path: String,
+    clean: bool,
+) -> Result<()> {
     let (db, st, dirs, emit) = (
         state.db.clone(),
         state.storage.clone(),
@@ -864,18 +906,32 @@ pub async fn export_pdf(state: State<'_, AppState>, project_id: i64, path: Strin
     blocking(move || {
         let pdfium = crate::pdf::load(&dirs)?;
         let progress = export_progress(emit, project_id);
-        service::export_pdf(&db, &st, pdfium, project_id, Path::new(&path), &progress)
+        service::export_pdf(
+            &db,
+            &st,
+            pdfium,
+            project_id,
+            Path::new(&path),
+            clean,
+            &progress,
+        )
     })
     .await
 }
 
-/// Fixed-layout EPUB: original page images with selectable transparent text.
+/// Fixed-layout EPUB: page images with selectable transparent text.
+/// `clean`: cleaned page images instead of the pages as scanned.
 #[tauri::command]
-pub async fn export_epub(state: State<'_, AppState>, project_id: i64, path: String) -> Result<()> {
+pub async fn export_epub(
+    state: State<'_, AppState>,
+    project_id: i64,
+    path: String,
+    clean: bool,
+) -> Result<()> {
     let (db, st, emit) = (state.db.clone(), state.storage.clone(), state.emit.clone());
     blocking(move || {
         let progress = export_progress(emit, project_id);
-        service::export_epub(&db, &st, project_id, Path::new(&path), &progress)
+        service::export_epub(&db, &st, project_id, Path::new(&path), clean, &progress)
     })
     .await
 }

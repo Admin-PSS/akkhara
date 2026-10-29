@@ -55,6 +55,8 @@ export interface Crop {
 
 export interface PrepSettings {
 	rotate: number;
+	/** Clockwise turn in degrees that straightens a tilted scan (0 or absent = none). */
+	deskew?: number;
 	crop: Crop | null;
 	grayscale: boolean;
 	auto_levels: boolean;
@@ -84,7 +86,17 @@ export const PREP_ENHANCE: PrepSettings = {
 	sharpen: true,
 };
 
-export type ImageKind = "original" | "prepared" | "rotated" | "thumb";
+/** "clean": the page as an export with cleaned pages uses it. */
+export type ImageKind = "original" | "prepared" | "rotated" | "clean" | "thumb";
+
+export interface StraightenReport {
+	checked: number;
+	turned: number;
+	kept: number;
+	no_lines: number;
+	largest: number;
+	errors: string[];
+}
 
 export type PageStatus =
 	| "none"
@@ -292,6 +304,12 @@ export type AppEvent =
 	| { kind: "export_progress"; project_id: number; done: number; total: number }
 	| { kind: "layout_progress"; project_id: number; done: number; total: number }
 	| {
+			kind: "straighten_progress";
+			project_id: number;
+			done: number;
+			total: number;
+	  }
+	| {
 			kind: "layout_ai_progress";
 			project_id: number;
 			done: number;
@@ -482,6 +500,10 @@ export const api = {
 		invoke<void>("layout_ai_start", { projectId, pageIds, providerId, model }),
 	layoutAiCancel: () => invoke<void>("layout_ai_cancel"),
 	unsplitPage: (pageId: number) => invoke<number>("unsplit_page", { pageId }),
+	straightenPages: (projectId: number) =>
+		invoke<StraightenReport>("straighten_pages", { projectId }),
+	detectDeskew: (pageId: number) =>
+		invoke<number | null>("detect_deskew", { pageId }),
 	pageImage: (pageId: number, kind: ImageKind) =>
 		invoke<ArrayBuffer>("page_image", { pageId, kind }),
 	setPrep: (pageIds: number[], prep: PrepSettings) =>
@@ -655,10 +677,10 @@ export const api = {
 		}),
 	chat: (projectId: number) => invoke<Chat>("chat", { projectId }),
 	newChat: (projectId: number) => invoke<number>("new_chat", { projectId }),
-	exportPdf: (projectId: number, path: string) =>
-		invoke<void>("export_pdf", { projectId, path }),
-	exportEpub: (projectId: number, path: string) =>
-		invoke<void>("export_epub", { projectId, path }),
+	exportPdf: (projectId: number, path: string, clean: boolean) =>
+		invoke<void>("export_pdf", { projectId, path, clean }),
+	exportEpub: (projectId: number, path: string, clean: boolean) =>
+		invoke<void>("export_epub", { projectId, path, clean }),
 	evalStart: (
 		folder: string,
 		providerId: ProviderId,

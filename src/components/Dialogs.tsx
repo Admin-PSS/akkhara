@@ -129,6 +129,7 @@ export function ExportDialog({
 	const [content, setContent] = useState<Content>(
 		(settings["export.content"] as Content) || "transcript",
 	);
+	const [clean, setClean] = useState(settings["export.clean"] === "1");
 	const direction = (settings["translate.direction"] as Direction) || "my-en";
 	const [busy, setBusy] = useState(false);
 	const [pagesDone, setPagesDone] = useState<{
@@ -171,10 +172,13 @@ export function ExportDialog({
 		setBusy(true);
 		try {
 			setSetting("export.content", content);
-			if (format === "pdf") {
-				await api.exportPdf(projectId, path);
-			} else if (format === "epub") {
-				await api.exportEpub(projectId, path);
+			if (format === "pdf" || format === "epub") {
+				setSetting("export.clean", clean ? "1" : "0");
+				await (format === "pdf" ? api.exportPdf : api.exportEpub)(
+					projectId,
+					path,
+					clean,
+				);
 			} else if (format === "docx") {
 				setSetting("export.font", font);
 				await api.exportDocx(
@@ -247,6 +251,21 @@ export function ExportDialog({
 				)}
 				{format === "epub" && (
 					<p className="small muted">{t("export.epubHint")}</p>
+				)}
+				{(format === "pdf" || format === "epub") && (
+					<div style={{ marginTop: 8 }}>
+						<label className="row">
+							{t("export.images")}
+							<select
+								value={clean ? "clean" : "scanned"}
+								onChange={(e) => setClean(e.target.value === "clean")}
+							>
+								<option value="scanned">{t("export.asScanned")}</option>
+								<option value="clean">{t("export.cleaned")}</option>
+							</select>
+						</label>
+						{clean && <p className="small muted">{t("export.cleanHint")}</p>}
+					</div>
 				)}
 				{format === "docx" && (
 					<div style={{ marginTop: 8 }}>

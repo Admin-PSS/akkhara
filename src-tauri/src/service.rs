@@ -162,23 +162,23 @@ pub fn project_text(
     Ok(parts.join(if page_breaks { "\n\u{000C}\n" } else { "\n\n" }))
 }
 
-/// One page for the PDF and EPUB exports: its image as imported (rotation
-/// and crop applied, no enhancement), the current transcript, and the
-/// languages the transcription saw.
+/// One page for the PDF and EPUB exports: its image (rotation,
+/// straightening and crop applied, no enhancement; cleaned when `clean`),
+/// the current transcript, and the languages the transcription saw.
 fn export_page(
     db: &Db,
     storage: &crate::storage::Storage,
     p: &crate::db::Page,
+    clean: bool,
 ) -> Result<(crate::searchable::PageInput, Vec<String>)> {
-    let geometry = crate::prep::PrepSettings {
-        rotate: p.prep.rotate,
-        crop: p.prep.crop,
-        ..crate::prep::PrepSettings::none()
+    let image = if clean {
+        image::open(storage.cleaned(&p.image_file, &p.prep)?)?
+    } else {
+        crate::prep::apply(
+            crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
+            &p.prep.geometry(),
+        )
     };
-    let image = crate::prep::apply(
-        crate::prep::load_oriented(&storage.image_path(&p.image_file))?,
-        &geometry,
-    );
     let (blocks, seen) = db
         .current_version(p.id)?
         .map(|v| (v.blocks, v.meta.page_language))
@@ -186,15 +186,16 @@ fn export_page(
     Ok((crate::searchable::PageInput { image, blocks }, seen))
 }
 
-/// Searchable PDF of the whole project: each page image (rotation and crop
-/// applied, no enhancement) with the current transcript as invisible text.
-/// Pages are loaded one at a time; `progress(done, total)` after each.
+/// Searchable PDF of the whole project: each page image (as in
+/// `export_page`) with the current transcript as invisible text. Pages are
+/// loaded one at a time; `progress(done, total)` after each.
 pub fn export_pdf(
     db: &Db,
     storage: &crate::storage::Storage,
     pdfium: &pdfium_render::prelude::Pdfium,
     project_id: i64,
     path: &Path,
+    clean: bool,
     progress: &dyn Fn(usize, usize),
 ) -> Result<()> {
     guard_target(db, path)?;
@@ -205,21 +206,22 @@ pub fn export_pdf(
     let total = pages.len();
     let inputs = pages
         .iter()
-        .map(|p| export_page(db, storage, p).map(|(input, _)| input));
+        .map(|p| export_page(db, storage, p, clean).map(|(input, _)| input));
     let bytes = crate::searchable::build(pdfium, inputs, |n| progress(n, total))?;
     std::fs::write(path, bytes)?;
     Ok(())
 }
 
-/// Fixed-layout EPUB of the whole project: each page image as it was
-/// imported (rotation and crop applied, no enhancement), at its own size,
-/// with the current transcript as transparent, selectable text. Pages are
-/// loaded one at a time; `progress(done, total)` after each.
+/// Fixed-layout EPUB of the whole project: each page image (as in
+/// `export_page`), at its own size, with the current transcript as
+/// transparent, selectable text. Pages are loaded one at a time;
+/// `progress(done, total)` after each.
 pub fn export_epub(
     db: &Db,
     storage: &crate::storage::Storage,
     project_id: i64,
     path: &Path,
+    clean: bool,
     progress: &dyn Fn(usize, usize),
 ) -> Result<()> {
     guard_target(db, path)?;
@@ -229,7 +231,7 @@ pub fn export_epub(
     let bytes = crate::epub::build(
         &db.project_name(project_id)?,
         &modified,
-        pages.iter().map(|p| export_page(db, storage, p)),
+        pages.iter().map(|p| export_page(db, storage, p, clean)),
         |n| progress(n, total),
     )?;
     std::fs::write(path, bytes)?;
@@ -380,17 +382,17 @@ pub fn layout_guess(
 
 /// Every page with its proposed rotation and cut, computed on all cores.
 /// `progress(done, total)` is called as pages finish.
-pub fn layout_rows(
-    db: &Db,
-    st: &Storage,
-    project_id: i64,
+/// `f` for every page, on a few threads, in page order;
+/// `progress(done, total)` after each page.
+fn per_page<T: Send>(
+    pages: &[crate::db::Page],
+    f: &(dyn Fn(&crate::db::Page) -> Result<T> + Sync),
     progress: &(dyn Fn(usize, usize) + Sync),
-) -> Result<Vec<LayoutRow>> {
-    let pages = db.list_pages(project_id)?;
+) -> Vec<Result<T>> {
     let total = pages.len();
     let done = std::sync::atomic::AtomicUsize::new(0);
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let rows: Vec<std::sync::Mutex<Option<Result<LayoutRow>>>> =
+    let out: Vec<std::sync::Mutex<Option<Result<T>>>> =
         pages.iter().map(|_| std::sync::Mutex::new(None)).collect();
     let threads = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(1, 8));
     std::thread::scope(|s| {
@@ -398,34 +400,117 @@ pub fn layout_rows(
             s.spawn(|| loop {
                 let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let Some(p) = pages.get(i) else { break };
-                let row = (|| {
-                    let ai = db.layout_ai(&p.image_file)?;
-                    let proposed = ai.as_ref().map_or(p.prep.rotate, |a| a.rotate);
-                    let g = layout_guess(db, st, &p.image_file, proposed)?;
-                    Ok(LayoutRow {
-                        page_id: p.id,
-                        rotate: p.prep.rotate,
-                        proposed_rotate: proposed,
-                        kind: g.kind,
-                        cut: g.cut,
-                        ai,
-                        has_work: db.page_has_work(p.id)?,
-                        origin_part: p.origin_part.clone(),
-                    })
-                })();
-                *rows[i].lock().unwrap_or_else(|e| e.into_inner()) = Some(row);
+                *out[i].lock().unwrap_or_else(|e| e.into_inner()) = Some(f(p));
                 let n = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
                 progress(n, total);
             });
         }
     });
-    rows.into_iter()
+    out.into_iter()
         .map(|r| {
             r.into_inner()
                 .unwrap_or_else(|e| e.into_inner())
                 .unwrap_or_else(|| Err(msg("not checked")))
         })
         .collect()
+}
+
+pub fn layout_rows(
+    db: &Db,
+    st: &Storage,
+    project_id: i64,
+    progress: &(dyn Fn(usize, usize) + Sync),
+) -> Result<Vec<LayoutRow>> {
+    let pages = db.list_pages(project_id)?;
+    let row = |p: &crate::db::Page| {
+        let ai = db.layout_ai(&p.image_file)?;
+        let proposed = ai.as_ref().map_or(p.prep.rotate, |a| a.rotate);
+        let g = layout_guess(db, st, &p.image_file, proposed)?;
+        Ok(LayoutRow {
+            page_id: p.id,
+            rotate: p.prep.rotate,
+            proposed_rotate: proposed,
+            kind: g.kind,
+            cut: g.cut,
+            ai,
+            has_work: db.page_has_work(p.id)?,
+            origin_part: p.origin_part.clone(),
+        })
+    };
+    per_page(&pages, &row, progress).into_iter().collect()
+}
+
+/// The turn that straightens a page as it is now rotated (`None`: no lines
+/// of text found). Its current straightening and crop are not used.
+pub fn detect_deskew(st: &Storage, p: &crate::db::Page) -> Result<Option<f32>> {
+    let img = crate::prep::apply(
+        crate::prep::load_oriented(&st.image_path(&p.image_file))?,
+        &crate::prep::PrepSettings {
+            rotate: p.prep.rotate,
+            ..crate::prep::PrepSettings::none()
+        },
+    );
+    Ok(crate::deskew::detect(&img))
+}
+
+#[derive(Debug, Clone, Serialize, Default, PartialEq)]
+pub struct StraightenReport {
+    pub checked: usize,
+    /// Pages given a new straightening turn.
+    pub turned: usize,
+    /// Pages that already had a turn (set by hand or before): left alone.
+    pub kept: usize,
+    /// Pages without lines of text to go by (pictures, blank pages).
+    pub no_lines: usize,
+    /// The largest turn given, in degrees.
+    pub largest: f32,
+    pub errors: Vec<String>,
+}
+
+/// Straighten every page of the project that has no straightening turn yet.
+/// Only the Prepare settings change: the stored images are not touched, and
+/// a turn can be changed or reset on the page.
+pub fn straighten(
+    db: &Db,
+    st: &Storage,
+    project_id: i64,
+    progress: &(dyn Fn(usize, usize) + Sync),
+) -> Result<StraightenReport> {
+    let pages = db.list_pages(project_id)?;
+    let found = per_page(
+        &pages,
+        &|p| {
+            if p.prep.deskew != 0.0 {
+                return Ok(None);
+            }
+            detect_deskew(st, p).map(Some)
+        },
+        progress,
+    );
+    let mut r = StraightenReport {
+        checked: pages.len(),
+        ..Default::default()
+    };
+    for (p, f) in pages.iter().zip(found) {
+        match f {
+            Ok(None) => r.kept += 1,
+            Ok(Some(None)) => r.no_lines += 1,
+            Ok(Some(Some(turn))) if turn != 0.0 => {
+                db.set_page_prep(
+                    p.id,
+                    &crate::prep::PrepSettings {
+                        deskew: turn,
+                        ..p.prep.clone()
+                    },
+                )?;
+                r.turned += 1;
+                r.largest = r.largest.max(turn.abs());
+            }
+            Ok(Some(Some(_))) => {}
+            Err(e) => r.errors.push(format!("{}: {e}", p.source_name)),
+        }
+    }
+    Ok(r)
 }
 
 /// What to do with one page: turn it to `rotate`, and cut it unless
@@ -998,6 +1083,72 @@ mod tests {
         .unwrap();
         assert_eq!((r.rotated, r.errors.len()), (0, 1));
         assert_eq!(db.page(half).unwrap().prep.rotate, 0);
+    }
+
+    #[test]
+    fn straighten_sets_a_turn_on_tilted_pages_only_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let st = Storage::new(dir.path()).unwrap();
+        let db = Db::open_in_memory().unwrap();
+        let project = db.create_project("ဗုဒ္ဓ").unwrap();
+        let png = |img: image::DynamicImage| {
+            let mut out = std::io::Cursor::new(Vec::new());
+            img.write_to(&mut out, image::ImageFormat::Png).unwrap();
+            out.into_inner()
+        };
+        let tilted = crate::deskew::rotate(crate::deskew::lined_page(600, 800), 2.0);
+        let pages = [
+            (png(tilted.clone()), 0),
+            // Stored sideways, turned upright in Prepare.
+            (png(tilted.rotate90()), 270),
+            (
+                png(image::DynamicImage::ImageLuma8(
+                    image::GrayImage::from_pixel(600, 800, image::Luma([240])),
+                )),
+                0,
+            ),
+        ];
+        let mut ids = Vec::new();
+        for (i, (bytes, rotate)) in pages.iter().enumerate() {
+            let img = st.import_bytes(bytes).unwrap();
+            let prep = PrepSettings {
+                rotate: *rotate,
+                ..PrepSettings::enhance()
+            };
+            ids.push(
+                db.add_page(project, &img, None, &format!("ဓမ္မ {i}"), &prep)
+                    .unwrap(),
+            );
+        }
+        let r = straighten(&db, &st, project, &|_, _| {}).unwrap();
+        assert_eq!((r.checked, r.turned, r.no_lines, r.kept), (3, 2, 1, 0));
+        for id in &ids[..2] {
+            let p = db.page(*id).unwrap();
+            assert!((p.prep.deskew + 2.0).abs() < 0.15, "{}", p.prep.deskew);
+            assert!(p.prep.grayscale, "other prep settings are kept");
+        }
+        assert_eq!(db.page(ids[2]).unwrap().prep.deskew, 0.0);
+        // A turn set by hand (or before) is kept.
+        let p = db.page(ids[0]).unwrap();
+        db.set_page_prep(
+            p.id,
+            &PrepSettings {
+                deskew: -1.0,
+                ..p.prep
+            },
+        )
+        .unwrap();
+        let r = straighten(&db, &st, project, &|_, _| {}).unwrap();
+        assert_eq!((r.turned, r.kept, r.no_lines), (0, 2, 1));
+        assert_eq!(db.page(ids[0]).unwrap().prep.deskew, -1.0);
+        // The exported page is straightened, and cleaned to grayscale.
+        let (page, _) = export_page(&db, &st, &db.page(ids[1]).unwrap(), true).unwrap();
+        assert!(page.image.as_luma8().is_some());
+        assert_eq!(
+            crate::deskew::detect(&page.image),
+            Some(0.0),
+            "straight once exported"
+        );
     }
 
     #[test]

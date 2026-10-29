@@ -11,7 +11,8 @@
 			"spike/results",
 			"spike/testset/pages",
 			"spike/layout/results",
-			"spike/layout/labels.json"
+			"spike/layout/labels.json",
+			"spike/deskew"
 		]
 	},
 	"formatter": {

@@ -469,6 +469,11 @@ button:focus-visible {
 	align-items: center;
 	gap: 5px;
 }
+.prep-deg {
+	min-width: 4.5em;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
 
 .tabs {
 	display: flex;

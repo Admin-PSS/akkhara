@@ -99,6 +99,10 @@ export function Workspace({
 	const [showGlossary, setShowGlossary] = useState(false);
 	const [showAnalysis, setShowAnalysis] = useState(false);
 	const [showSplit, setShowSplit] = useState(false);
+	const [straightening, setStraightening] = useState<{
+		done: number;
+		total: number;
+	} | null>(null);
 	const [jump, setJump] = useState<{ blockId: string; n: number } | null>(null);
 	const onJump = (c: Citation) => {
 		setActiveId(c.page_id);
@@ -288,10 +292,45 @@ export function Workspace({
 		if (!active) return;
 		const ids = toSelected && selected.size > 0 ? [...selected] : [active.id];
 		try {
-			await api.setPrep(ids, prep);
+			if (ids.length === 1) {
+				await api.setPrep(ids, prep);
+			} else {
+				// Each page keeps its own straightening: tilts differ page to page.
+				for (const id of ids) {
+					const own = pages.find((p) => p.id === id)?.prep.deskew ?? 0;
+					await api.setPrep([id], { ...prep, deskew: own });
+				}
+			}
 			await loadPages();
 		} catch (e) {
 			notify(errorText(e), true);
+		}
+	};
+
+	const straighten = async () => {
+		setStraightening({ done: 0, total: pages.length });
+		const un = onAppEvent((e) => {
+			if (e.kind === "straighten_progress" && e.project_id === projectId)
+				setStraightening({ done: e.done, total: e.total });
+		});
+		try {
+			const r = await api.straightenPages(projectId);
+			notify(
+				t("ws.straightened", {
+					turned: r.turned,
+					checked: r.checked,
+					deg: r.largest.toFixed(1),
+					kept: r.kept,
+					none: r.no_lines,
+				}),
+			);
+			for (const err of r.errors) notify(err, true);
+			await loadPages();
+		} catch (e) {
+			notify(errorText(e), true);
+		} finally {
+			(await un)();
+			setStraightening(null);
 		}
 	};
 
@@ -326,6 +365,16 @@ export function Workspace({
 					disabled={!pages.length}
 				>
 					{t("split.menu")}…
+				</button>
+				<button
+					type="button"
+					title={t("ws.straightenHint")}
+					onClick={straighten}
+					disabled={!pages.length || straightening !== null}
+				>
+					{straightening
+						? t("ws.straightening", straightening)
+						: t("ws.straighten")}
 				</button>
 				<button type="button" onClick={() => setShowGlossary(true)}>
 					{t("gl.title")}

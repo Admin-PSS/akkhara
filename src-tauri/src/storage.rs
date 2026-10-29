@@ -145,6 +145,34 @@ impl Storage {
         Ok(out)
     }
 
+    /// The page as it goes into an exported book with cleaned pages: its
+    /// geometry from `settings` (no enhancement), then `clean::page`. Cached.
+    pub fn cleaned(&self, image_file: &str, settings: &PrepSettings) -> Result<PathBuf> {
+        let geometry = settings.geometry();
+        let key = sha256_hex(
+            format!(
+                "clean-v1|{image_file}|{}",
+                serde_json::to_string(&geometry)?
+            )
+            .as_bytes(),
+        );
+        let out = self
+            .root
+            .join("prepared")
+            .join(format!("{}.png", &key[..32]));
+        if !out.exists() {
+            let img = prep::apply(
+                prep::load_oriented(&self.image_path(image_file))?,
+                &geometry,
+            );
+            let img = crate::clean::page(img);
+            let mut buf = std::io::Cursor::new(Vec::new());
+            img.write_to(&mut buf, ImageFormat::Png)?;
+            write_atomic(&out, buf.get_ref())?;
+        }
+        Ok(out)
+    }
+
     /// Cut a prepared image into overlapping horizontal strips (cached).
     /// Returns each strip's file and its [y0, y1) as fractions of the page.
     pub fn strips(&self, prepared: &Path, n: usize) -> Result<Vec<(PathBuf, f64, f64)>> {

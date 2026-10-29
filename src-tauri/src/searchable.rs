@@ -25,11 +25,16 @@ fn pdf_err(e: PdfiumError) -> crate::error::AppError {
     msg(format!("PDF error: {e:?}"))
 }
 
+/// Grayscale pages stay grayscale; others are RGB.
 pub(crate) fn jpeg(img: &DynamicImage) -> Result<Vec<u8>> {
     let mut out = Cursor::new(Vec::new());
-    let rgb = DynamicImage::ImageRgb8(img.to_rgb8());
-    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, JPEG_QUALITY)
-        .encode_image(&rgb)?;
+    let mut enc = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, JPEG_QUALITY);
+    // Encode the buffer itself: a DynamicImage seen as an image view is RGBA,
+    // which would turn a grayscale page into colour.
+    match img {
+        DynamicImage::ImageLuma8(g) => enc.encode_image(g)?,
+        _ => enc.encode_image(&img.to_rgb8())?,
+    }
     Ok(out.into_inner())
 }
 
@@ -127,6 +132,14 @@ mod tests {
     }
 
     #[test]
+    fn grayscale_pages_are_stored_as_grayscale_jpeg() {
+        let g = DynamicImage::ImageLuma8(image::GrayImage::from_pixel(64, 64, image::Luma([200])));
+        let bytes = jpeg(&g).unwrap();
+        let back = image::load_from_memory(&bytes).unwrap();
+        assert_eq!(back.color(), image::ColorType::L8);
+    }
+
+    #[test]
     fn long_paragraphs_are_kept_whole() {
         let p = pdfium();
         let long = "မြန်မာနိုင်ငံသည် စိုက်ပျိုးရေးကို အခြေခံသော နိုင်ငံဖြစ်သည်။ ".repeat(6);
@@ -191,5 +204,35 @@ mod tests {
             .as_image()
             .unwrap();
         assert!(img.to_luma8().pixels().all(|px| px.0[0] > 200));
+    }
+
+    #[test]
+    fn grayscale_page_renders_in_the_pdf() {
+        let p = pdfium();
+        // Top half black, bottom half white: a cleaned page is grayscale.
+        let mut g = image::GrayImage::from_pixel(300, 400, image::Luma([255]));
+        for y in 0..200 {
+            for x in 0..300 {
+                g.put_pixel(x, y, image::Luma([0]));
+            }
+        }
+        let page = PageInput {
+            image: DynamicImage::ImageLuma8(g),
+            blocks: vec![Block::text_only("b1", "ဓမ္မ")],
+        };
+        let bytes = build(p, [Ok(page)], |_| {}).unwrap();
+        let doc = p.load_pdf_from_byte_slice(&bytes, None).unwrap();
+        let img = doc
+            .pages()
+            .get(0)
+            .unwrap()
+            .render_with_config(&PdfRenderConfig::new().set_target_width(300))
+            .unwrap()
+            .as_image()
+            .unwrap()
+            .to_luma8();
+        let (w, h) = img.dimensions();
+        assert!(img.get_pixel(w / 2, h / 4).0[0] < 30);
+        assert!(img.get_pixel(w / 2, h * 3 / 4).0[0] > 225);
     }
 }

@@ -22,6 +22,11 @@ pub struct Crop {
 pub struct PrepSettings {
     /// Clockwise rotation in degrees: 0, 90, 180 or 270.
     pub rotate: u16,
+    /// Clockwise turn in degrees that straightens a tilted scan, applied
+    /// after `rotate` and before `crop` (0 = none; left out of the JSON then,
+    /// so pages without it keep their cached images).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub deskew: f32,
     pub crop: Option<Crop>,
     pub grayscale: bool,
     /// Stretch the 1st–99th luminance percentile to full range.
@@ -45,6 +50,7 @@ impl PrepSettings {
     pub fn none() -> Self {
         PrepSettings {
             rotate: 0,
+            deskew: 0.0,
             crop: None,
             grayscale: false,
             auto_levels: false,
@@ -66,9 +72,29 @@ impl PrepSettings {
         }
     }
 
+    /// `self` with the page geometry (rotation, straightening, crop) of `page`.
+    pub fn with_geometry_of(self, page: &PrepSettings) -> Self {
+        PrepSettings {
+            rotate: page.rotate,
+            deskew: page.deskew,
+            crop: page.crop,
+            ..self
+        }
+    }
+
+    /// Only the page geometry: the page as scanned, turned, straightened and
+    /// cropped, with no enhancement.
+    pub fn geometry(&self) -> Self {
+        Self::none().with_geometry_of(self)
+    }
+
     pub fn is_identity(&self) -> bool {
         *self == Self::none()
     }
+}
+
+fn is_zero(v: &f32) -> bool {
+    *v == 0.0
 }
 
 /// Longest side of a prepared image; bigger pages are scaled down.
@@ -126,6 +152,13 @@ pub fn apply(mut img: DynamicImage, s: &PrepSettings) -> DynamicImage {
         270 => img.rotate270(),
         _ => img,
     };
+    if s.deskew != 0.0 {
+        img = crate::deskew::rotate(
+            img,
+            s.deskew
+                .clamp(-crate::deskew::MAX_ANGLE, crate::deskew::MAX_ANGLE),
+        );
+    }
     if let Some(c) = s.crop {
         let (w, h) = img.dimensions();
         let x = (c.x.clamp(0.0, 1.0) * w as f64) as u32;

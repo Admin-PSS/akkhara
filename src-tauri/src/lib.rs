@@ -1,8 +1,10 @@
 pub mod analyze;
+pub mod clean;
 pub mod commands;
 pub mod correction;
 pub mod crosscheck;
 pub mod db;
+pub mod deskew;
 pub mod docx;
 pub mod epub;
 pub mod error;
@@ -78,6 +80,8 @@ pub fn run() {
             commands::layout_ai_start,
             commands::layout_ai_cancel,
             commands::unsplit_page,
+            commands::straighten_pages,
+            commands::detect_deskew,
             commands::page_image,
             commands::set_prep,
             commands::provider_status,

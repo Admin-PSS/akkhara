@@ -43,7 +43,9 @@ stored version, so the user can always go back to the raw transcription.
    A PDF becomes one page per PDF page.
 2. **Prepare** (optional): split two-page spread scans at the spine (review
    grid; a wrap-around cover keeps only the front cover; undoable; never on a
-   page that already has text), crop, rotate, deskew, boost contrast, choose a
+   page that already has text), crop, rotate, deskew (straighten: a local
+   detector from the lines of text, per page or for the whole project; a
+   setting, not a change to the stored image), boost contrast, choose a
    handwriting/old-print mode. Shown as a before/after preview.
 3. **Transcribe** a page or a selection of pages. Runs queue in the
    background; the user keeps working.
@@ -246,6 +248,7 @@ referenced.
 | Zawgyi copy | Yes | For legacy systems; Unicode stays the source of truth. |
 | Searchable PDF | Later | Invisible text layer over page images, positioned from regions; needs reliable region data. |
 | Fixed-layout EPUB | Yes (added 2026-10-26 on request) | EPUB 3 `pre-paginated`, one EPUB page per project page at its own image size, never split or paired (`rendition:spread none`). Transparent selectable text over each page image, positioned from regions; contents from headings. No embedded font. The only ebook format besides PDF. |
+| Page images in PDF and EPUB | Yes (added 2026-10-29) | Rotation, straightening and crop always applied. Choice: as scanned, or cleaned (paper evened out to white, ink darkened, grayscale; pages with colour kept as scanned). No speck removal: it would delete Burmese dot marks. |
 
 ## 10. Phases
 

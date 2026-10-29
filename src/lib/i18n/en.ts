@@ -22,6 +22,12 @@ export const en = {
 	"ws.import": "Import images",
 	"ws.pasteHint": "Tip: paste an image with Ctrl+V",
 	"ws.export": "Export .txt",
+	"ws.straighten": "Straighten pages",
+	"ws.straightenHint":
+		"Find and fix small tilts on every page, from the lines of text (on this computer, no AI). Your files are not changed.",
+	"ws.straightening": "Straightening… {done} of {total}",
+	"ws.straightened":
+		"{turned} of {checked} pages straightened (largest turn {deg}°). {kept} already had a turn and were left as they are; {none} had no lines of text to go by. Change or reset a page's turn under Prepare.",
 	"ws.copyAll": "Copy all",
 	"ws.copied": "Copied",
 	"ws.exported": "Saved {path}",
@@ -40,6 +46,9 @@ export const en = {
 	"status.edited": "Edited",
 
 	"image.prepared": "Prepared",
+	"image.clean": "Cleaned",
+	"image.cleanHint":
+		"The page as it goes into a PDF or EPUB exported with cleaned pages",
 	"image.original": "Original",
 	"image.fit": "Fit",
 	"image.zoomIn": "Zoom in",
@@ -50,6 +59,12 @@ export const en = {
 	"prep.rotateRight": "Rotate right",
 	"prep.grayscale": "Grayscale",
 	"prep.autoLevels": "Auto levels",
+	"prep.straighten": "Straighten",
+	"prep.straightenAuto": "Auto",
+	"prep.straightenLess": "Turn 0.1° anticlockwise",
+	"prep.straightenMore": "Turn 0.1° clockwise",
+	"prep.straightenNone": "No lines of text found to straighten this page by.",
+	"prep.straightenReset": "Reset",
 	"prep.contrast": "Contrast",
 	"prep.upscale": "Upscale small pages",
 	"prep.sharpen": "Sharpen",
@@ -289,12 +304,17 @@ export const en = {
 	"cc.banner":
 		"Cross-checked with {name}: {pct}% agreement, {n} difference(s) marked. Step through them with F8.",
 	"run.stage.crosscheck": "Cross-check",
+	"export.images": "Page images",
+	"export.asScanned": "As scanned",
+	"export.cleaned": "Cleaned: white paper, dark text",
+	"export.cleanHint":
+		"Cleaned pages are grayscale; covers and colour pictures stay as scanned. Check a page with the Cleaned view above the page image.",
 	"export.pdf": "Searchable PDF (.pdf)",
 	"export.pdfHint":
 		"Page images with the transcript as invisible text you can search and copy. The text sits on the right paragraph, not always on the exact word.",
-	"export.epub": "EPUB, original pages (.epub)",
+	"export.epub": "EPUB with page images (.epub)",
 	"export.epubHint":
-		"Fixed-layout EPUB: every page keeps its original look and size, with the transcript as invisible text you can search, select and copy. The text sits on the right paragraph, not always on the exact word.",
+		"Fixed-layout EPUB: every page keeps its look and size, with the transcript as invisible text you can search, select and copy. The text sits on the right paragraph, not always on the exact word.",
 	"ev.title": "Evaluate a test set",
 	"ev.open": "Developer: evaluate test set",
 	"ev.choose": "Choose folder…",

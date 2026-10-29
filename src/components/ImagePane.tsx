@@ -6,11 +6,19 @@ import {
 	PREP_NONE,
 	type Page,
 	type PrepSettings,
+	api,
 } from "../lib/api";
 import { usePageImage } from "../lib/hooks";
 import { useT } from "../lib/i18n";
 
-type View = "prepared" | "original";
+type View = "prepared" | "original" | "clean";
+
+const MAX_DESKEW = 8;
+
+/** A turn in degrees, signed, as shown next to the Straighten buttons. */
+function degrees(v: number): string {
+	return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}°`;
+}
 
 export function ImagePane({
 	page,
@@ -37,18 +45,35 @@ export function ImagePane({
 		y1: number;
 	} | null>(null);
 	const [contrast, setContrast] = useState(page.prep.contrast);
+	const [detecting, setDetecting] = useState(false);
+	const [straightenNote, setStraightenNote] = useState<string | null>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
 
 	const prepKey = JSON.stringify(page.prep);
-	const kind = cropping
-		? "rotated"
-		: view === "prepared"
-			? "prepared"
-			: "original";
+	const kind = cropping ? "rotated" : view;
 	const url = usePageImage(page.id, kind, kind === "original" ? "" : prepKey);
 	const prep = page.prep;
 	const set = (patch: Partial<PrepSettings>) =>
 		onPrep({ ...prep, ...patch }, false);
+	const deskew = prep.deskew ?? 0;
+	const setDeskew = (v: number) => {
+		setStraightenNote(null);
+		const r = Math.round(v * 100) / 100;
+		set({ deskew: Math.max(-MAX_DESKEW, Math.min(MAX_DESKEW, r)) });
+	};
+	const autoStraighten = async () => {
+		setDetecting(true);
+		setStraightenNote(null);
+		try {
+			const turn = await api.detectDeskew(page.id);
+			if (turn === null) setStraightenNote(t("prep.straightenNone"));
+			else if (turn !== deskew) set({ deskew: turn });
+		} catch (e) {
+			setStraightenNote(String(e));
+		} finally {
+			setDetecting(false);
+		}
+	};
 
 	const width = zoom === "fit" || !natural ? undefined : natural.w * zoom;
 	const stageStyle: React.CSSProperties =
@@ -120,6 +145,14 @@ export function ImagePane({
 						onClick={() => setView("original")}
 					>
 						{t("image.original")}
+					</button>
+					<button
+						type="button"
+						className={view === "clean" ? "on" : ""}
+						title={t("image.cleanHint")}
+						onClick={() => setView("clean")}
+					>
+						{t("image.clean")}
 					</button>
 				</div>
 				<div className="grow" />
@@ -247,6 +280,41 @@ export function ImagePane({
 				</div>
 				{cropping && <div className="small muted">{t("prep.cropHint")}</div>}
 				<div className="row small">
+					<span>{t("prep.straighten")}</span>
+					<button
+						type="button"
+						className="icon"
+						title={t("prep.straightenLess")}
+						onClick={() => setDeskew(deskew - 0.1)}
+						disabled={deskew <= -MAX_DESKEW}
+					>
+						↶
+					</button>
+					<span className="prep-deg">{degrees(deskew)}</span>
+					<button
+						type="button"
+						className="icon"
+						title={t("prep.straightenMore")}
+						onClick={() => setDeskew(deskew + 0.1)}
+						disabled={deskew >= MAX_DESKEW}
+					>
+						↷
+					</button>
+					<button type="button" onClick={autoStraighten} disabled={detecting}>
+						{t("prep.straightenAuto")}
+					</button>
+					{deskew !== 0 && (
+						<button
+							type="button"
+							className="ghost"
+							onClick={() => setDeskew(0)}
+						>
+							{t("prep.straightenReset")}
+						</button>
+					)}
+					{straightenNote && <span className="muted">{straightenNote}</span>}
+				</div>
+				<div className="row small">
 					<label>
 						<input
 							type="checkbox"
@@ -316,7 +384,12 @@ export function ImagePane({
 						type="button"
 						onClick={() =>
 							onPrep(
-								{ ...PREP_ENHANCE, rotate: prep.rotate, crop: prep.crop },
+								{
+									...PREP_ENHANCE,
+									rotate: prep.rotate,
+									deskew,
+									crop: prep.crop,
+								},
 								false,
 							)
 						}
@@ -327,7 +400,12 @@ export function ImagePane({
 						type="button"
 						onClick={() =>
 							onPrep(
-								{ ...PREP_NONE, rotate: prep.rotate, crop: prep.crop },
+								{
+									...PREP_NONE,
+									rotate: prep.rotate,
+									deskew,
+									crop: prep.crop,
+								},
 								false,
 							)
 						}
