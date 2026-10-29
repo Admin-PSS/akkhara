@@ -1,13 +1,15 @@
 //! Operations used by the Tauri commands, kept free of Tauri so they can be
 //! tested directly.
 
-use serde::Deserialize;
+use image::GenericImageView;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::Path;
 
-use crate::db::{Current, Db, NewVersion, Version, VersionMeta};
+use crate::db::{Current, Db, NewPart, NewVersion, Version, VersionMeta};
 use crate::error::{msg, Result};
 use crate::normalize::{normalize_blocks, Level};
+use crate::storage::Storage;
 use crate::transcript::Block;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -334,6 +336,146 @@ pub fn export_docx(
     Ok(())
 }
 
+// ---- two-page scans
+
+/// One row of the split review grid.
+#[derive(Debug, Clone, Serialize)]
+pub struct LayoutRow {
+    pub page_id: i64,
+    pub kind: crate::layout::Kind,
+    pub cut: f64,
+    /// Transcribed or queued: shown, but never cut.
+    pub has_work: bool,
+    /// Rotated in Prepare: cut lines would not match, so not cut yet.
+    pub rotated: bool,
+    /// Already cut from a scan: left | right | front.
+    pub origin_part: Option<String>,
+}
+
+/// The local spine finder's guess for every page, cached per image and
+/// computed on all cores. `progress(done, total)` is called as pages finish.
+pub fn layout_rows(
+    db: &Db,
+    st: &Storage,
+    project_id: i64,
+    progress: &(dyn Fn(usize, usize) + Sync),
+) -> Result<Vec<LayoutRow>> {
+    let pages = db.list_pages(project_id)?;
+    let total = pages.len();
+    let done = std::sync::atomic::AtomicUsize::new(0);
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let guesses: Vec<std::sync::Mutex<Option<Result<crate::layout::Guess>>>> =
+        pages.iter().map(|_| std::sync::Mutex::new(None)).collect();
+    let threads = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(1, 8));
+    std::thread::scope(|s| {
+        for _ in 0..threads {
+            s.spawn(|| loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some(p) = pages.get(i) else { break };
+                let g = (|| match db.layout_guess(&p.image_file)? {
+                    Some(g) => Ok(g),
+                    None => {
+                        let img = crate::prep::load_oriented(&st.image_path(&p.image_file))?;
+                        let g = crate::layout::guess(&img);
+                        db.set_layout_guess(&p.image_file, &g)?;
+                        Ok(g)
+                    }
+                })();
+                *guesses[i].lock().unwrap_or_else(|e| e.into_inner()) = Some(g);
+                let n = done.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+                progress(n, total);
+            });
+        }
+    });
+    pages
+        .iter()
+        .zip(guesses)
+        .map(|(p, g)| {
+            let g = g
+                .into_inner()
+                .unwrap_or_else(|e| e.into_inner())
+                .unwrap_or_else(|| Err(msg("not checked")))?;
+            Ok(LayoutRow {
+                page_id: p.id,
+                kind: g.kind,
+                cut: g.cut,
+                has_work: db.page_has_work(p.id)?,
+                rotated: p.prep.rotate != 0,
+                origin_part: p.origin_part.clone(),
+            })
+        })
+        .collect()
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct SplitItem {
+    pub page_id: i64,
+    pub action: crate::layout::Action,
+    pub cut: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Default)]
+pub struct SplitReport {
+    /// Scans that were cut.
+    pub split: usize,
+    /// Pages added in their place.
+    pub added: usize,
+    pub errors: Vec<String>,
+}
+
+/// Cut each scan into pages, in place in the page order. Each page is done
+/// on its own, so one failure does not stop the rest.
+pub fn split_pages(db: &Db, st: &Storage, items: &[SplitItem]) -> Result<SplitReport> {
+    let mut report = SplitReport::default();
+    for it in items {
+        let r = (|| -> Result<usize> {
+            let page = db.page(it.page_id)?;
+            if page.prep.rotate != 0 {
+                return Err(msg("rotated in Prepare; reset the rotation to split it"));
+            }
+            let img = crate::prep::load_oriented(&st.image_path(&page.image_file))?;
+            let cut = crate::layout::cut(&img, it.cut, it.action);
+            let mut stored = Vec::new();
+            for (part, half) in &cut {
+                let mut png = std::io::Cursor::new(Vec::new());
+                half.write_to(&mut png, image::ImageFormat::Png)?;
+                stored.push((*part, st.import_bytes(png.get_ref())?));
+            }
+            let parts: Vec<NewPart> = stored
+                .iter()
+                .map(|(part, img)| NewPart {
+                    image: img,
+                    part: part.as_str(),
+                    name: format!("{} ({})", page.source_name, part.as_str()),
+                })
+                .collect();
+            // The crop box was drawn on the whole scan; it does not apply to a half.
+            let prep = crate::prep::PrepSettings {
+                crop: None,
+                ..page.prep.clone()
+            };
+            Ok(db.split_page(page.id, &parts, &prep)?.len())
+        })();
+        match r {
+            Ok(n) => {
+                report.split += 1;
+                report.added += n;
+            }
+            Err(e) => report.errors.push(format!("page {}: {e}", it.page_id)),
+        }
+    }
+    Ok(report)
+}
+
+/// Put the pages cut from one scan back together as the scan.
+pub fn unsplit(db: &Db, st: &Storage, page_id: i64) -> Result<i64> {
+    let origin = db
+        .split_origin(page_id)?
+        .ok_or_else(|| msg("This page was not cut from a scan."))?;
+    let (w, h) = crate::prep::load_oriented(&st.image_path(&origin))?.dimensions();
+    db.merge_split(page_id, w, h)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -550,5 +692,193 @@ mod tests {
         .unwrap();
         assert_eq!(&std::fs::read(&docx).unwrap()[..2], b"PK");
         assert_eq!(std::fs::read(&orig).unwrap(), b"img");
+    }
+
+    /// A project with pages: narrow, a 1000x600 spread with a fold at 45%, narrow.
+    fn split_setup() -> (tempfile::TempDir, Db, Storage, i64, [i64; 3]) {
+        let dir = tempfile::tempdir().unwrap();
+        let st = Storage::new(dir.path()).unwrap();
+        let db = Db::open_in_memory().unwrap();
+        let project = db.create_project("ဗုဒ္ဓ").unwrap();
+        let png = |w: u32, h: u32, fold: Option<u32>, shade: u8| {
+            let mut img = image::GrayImage::from_pixel(w, h, image::Luma([230 - shade]));
+            if let Some(fx) = fold {
+                for y in 0..h {
+                    img.put_pixel(fx, y, image::Luma([40]));
+                }
+            }
+            let mut out = std::io::Cursor::new(Vec::new());
+            image::DynamicImage::ImageLuma8(img)
+                .write_to(&mut out, image::ImageFormat::Png)
+                .unwrap();
+            out.into_inner()
+        };
+        let mut ids = [0; 3];
+        for (i, bytes) in [
+            png(400, 600, None, 0),
+            png(1000, 600, Some(450), 0),
+            png(400, 600, None, 5),
+        ]
+        .iter()
+        .enumerate()
+        {
+            let img = st.import_bytes(bytes).unwrap();
+            ids[i] = db
+                .add_page(
+                    project,
+                    &img,
+                    None,
+                    &format!("ဓမ္မ — p. {}", i + 1),
+                    &PrepSettings::enhance(),
+                )
+                .unwrap();
+        }
+        (dir, db, st, project, ids)
+    }
+
+    #[test]
+    fn layout_rows_propose_the_spread_and_its_fold() {
+        let (_d, db, st, project, ids) = split_setup();
+        let calls = std::sync::atomic::AtomicUsize::new(0);
+        let rows = layout_rows(&db, &st, project, &|_, total| {
+            assert_eq!(total, 3);
+            calls.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        })
+        .unwrap();
+        assert_eq!(calls.into_inner(), 3);
+        assert_eq!(rows.iter().map(|r| r.page_id).collect::<Vec<_>>(), ids);
+        assert_eq!(rows[1].kind, crate::layout::Kind::Spread);
+        assert!((rows[1].cut - 0.45).abs() < 0.005, "{}", rows[1].cut);
+        assert_eq!(rows[0].kind, crate::layout::Kind::Single);
+        // Second call is served from the cache.
+        assert_eq!(
+            db.layout_guess(&db.page(ids[1]).unwrap().image_file)
+                .unwrap()
+                .unwrap()
+                .kind,
+            crate::layout::Kind::Spread
+        );
+    }
+
+    #[test]
+    fn split_keeps_page_order_and_can_be_undone() {
+        let (_d, db, st, project, ids) = split_setup();
+        let scan = db.page(ids[1]).unwrap().image_file;
+        let r = split_pages(
+            &db,
+            &st,
+            &[SplitItem {
+                page_id: ids[1],
+                action: crate::layout::Action::Split,
+                cut: 0.45,
+            }],
+        )
+        .unwrap();
+        assert_eq!((r.split, r.added, r.errors.len()), (1, 2, 0));
+        let pages = db.list_pages(project).unwrap();
+        let view: Vec<_> = pages
+            .iter()
+            .map(|p| {
+                (
+                    p.ordinal,
+                    p.source_name.as_str(),
+                    p.width,
+                    p.origin_part.as_deref(),
+                )
+            })
+            .collect();
+        assert_eq!(
+            view,
+            [
+                (1, "ဓမ္မ — p. 1", 400, None),
+                (2, "ဓမ္မ — p. 2 (left)", 450, Some("left")),
+                (3, "ဓမ္မ — p. 2 (right)", 550, Some("right")),
+                (4, "ဓမ္မ — p. 3", 400, None),
+            ]
+        );
+        // Halves keep the page's prep (minus the crop) and are real stored images.
+        assert_eq!(pages[1].prep, PrepSettings::enhance());
+        assert!(st.image_path(&pages[2].image_file).exists());
+        // The scan stays referenced, so garbage collection keeps it for undo.
+        assert!(db.referenced_images().unwrap().contains(&scan));
+
+        let back = unsplit(&db, &st, pages[2].id).unwrap();
+        let pages = db.list_pages(project).unwrap();
+        assert_eq!(pages.len(), 3);
+        assert_eq!(
+            (pages[1].id, pages[1].image_file.as_str()),
+            (back, scan.as_str())
+        );
+        assert_eq!(
+            (pages[1].ordinal, pages[1].width, pages[1].height),
+            (2, 1000, 600)
+        );
+        assert_eq!(pages[1].source_name, "ဓမ္မ — p. 2");
+        assert_eq!(pages[2].ordinal, 3);
+    }
+
+    #[test]
+    fn front_cover_keeps_only_the_right_part() {
+        let (_d, db, st, project, ids) = split_setup();
+        split_pages(
+            &db,
+            &st,
+            &[SplitItem {
+                page_id: ids[1],
+                action: crate::layout::Action::FrontCover,
+                cut: 0.6,
+            }],
+        )
+        .unwrap();
+        let pages = db.list_pages(project).unwrap();
+        assert_eq!(pages.len(), 3);
+        assert_eq!(
+            (pages[1].width, pages[1].origin_part.as_deref()),
+            (400, Some("front"))
+        );
+        assert_eq!(pages[2].ordinal, 3);
+    }
+
+    #[test]
+    fn pages_with_text_are_never_cut_or_merged() {
+        let (_d, db, st, project, ids) = split_setup();
+        db.insert_version(&NewVersion {
+            page_id: ids[1],
+            stage: "edit",
+            run_id: None,
+            blocks: &[Block::text_only("b1", "သဒ္ဓါ")],
+            meta: &VersionMeta::default(),
+            parent: None,
+            current: Current::Always,
+        })
+        .unwrap();
+        let item = |id| SplitItem {
+            page_id: id,
+            action: crate::layout::Action::Split,
+            cut: 0.5,
+        };
+        let r = split_pages(&db, &st, &[item(ids[1]), item(ids[0])]).unwrap();
+        // The page with text is skipped with a reason; the other one is split.
+        assert_eq!((r.split, r.errors.len()), (1, 1));
+        assert!(r.errors[0].contains("transcription"), "{:?}", r.errors);
+        assert_eq!(
+            db.current_version(ids[1]).unwrap().unwrap().blocks[0].text,
+            "သဒ္ဓါ"
+        );
+
+        // A half that gets text keeps the split in place.
+        let half = db.list_pages(project).unwrap()[0].id;
+        db.insert_version(&NewVersion {
+            page_id: half,
+            stage: "edit",
+            run_id: None,
+            blocks: &[Block::text_only("b1", "ကျွန်ုပ်")],
+            meta: &VersionMeta::default(),
+            parent: None,
+            current: Current::Always,
+        })
+        .unwrap();
+        assert!(unsplit(&db, &st, half).is_err());
+        assert_eq!(db.list_pages(project).unwrap().len(), 4);
     }
 }

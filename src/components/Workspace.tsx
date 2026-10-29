@@ -20,6 +20,7 @@ import { AnalysisPanel } from "./AnalysisPanel";
 import { ExportDialog, GlossaryDialog, PdfDialog } from "./Dialogs";
 import { ImagePane } from "./ImagePane";
 import { RunBar } from "./RunBar";
+import { SplitDialog } from "./SplitDialog";
 import { TextPane } from "./TextPane";
 
 const IMAGE_EXTS = ["png", "jpg", "jpeg", "webp", "tif", "tiff", "gif", "bmp"];
@@ -97,6 +98,7 @@ export function Workspace({
 	const [showExport, setShowExport] = useState(false);
 	const [showGlossary, setShowGlossary] = useState(false);
 	const [showAnalysis, setShowAnalysis] = useState(false);
+	const [showSplit, setShowSplit] = useState(false);
 	const [jump, setJump] = useState<{ blockId: string; n: number } | null>(null);
 	const onJump = (c: Citation) => {
 		setActiveId(c.page_id);
@@ -318,6 +320,13 @@ export function Workspace({
 				<button type="button" onClick={copyAll} disabled={!pages.length}>
 					{t("ws.copyAll")}
 				</button>
+				<button
+					type="button"
+					onClick={() => setShowSplit(true)}
+					disabled={!pages.length}
+				>
+					{t("split.menu")}…
+				</button>
 				<button type="button" onClick={() => setShowGlossary(true)}>
 					{t("gl.title")}
 				</button>
@@ -385,6 +394,15 @@ export function Workspace({
 					onJump={onJump}
 					onGlossaryChanged={() => {}}
 					onClose={() => setShowAnalysis(false)}
+				/>
+			)}
+			{showSplit && (
+				<SplitDialog
+					projectId={projectId}
+					pages={pages}
+					notify={notify}
+					onChanged={loadPages}
+					onClose={() => setShowSplit(false)}
 				/>
 			)}
 			{showExport && (

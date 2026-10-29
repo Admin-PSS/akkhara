@@ -702,9 +702,90 @@ fieldset.plain {
 	overflow: auto;
 	box-shadow: var(--shadow);
 }
+.dialog.wide {
+	width: min(1240px, 96vw);
+	max-height: 92vh;
+}
 .dialog h2 {
 	margin: 0 0 10px;
 	font-size: 17px;
+}
+/* Split review grid */
+.split-bar {
+	margin: 8px 0;
+}
+.split-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 10px;
+}
+.split-card {
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	padding: 6px;
+	background: var(--panel-2);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+.split-card.split,
+.split-card.front_cover {
+	border-color: var(--accent);
+}
+.split-img {
+	position: relative;
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: var(--bg);
+	line-height: 0;
+}
+button.split-img {
+	cursor: crosshair;
+}
+.split-img img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+.split-img-wait {
+	aspect-ratio: 3 / 2;
+}
+.split-line {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--bad);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6);
+	pointer-events: none;
+}
+.split-shade {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	background: rgba(0, 0, 0, 0.5);
+	pointer-events: none;
+}
+.split-name {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.split-zoom .split-img img {
+	max-height: 74vh;
+	width: auto;
+	max-width: 100%;
+	margin: 0 auto;
+}
+.split-zoom .split-img {
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto;
 }
 .provider {
 	border: 1px solid var(--line);

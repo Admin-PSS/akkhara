@@ -11,7 +11,7 @@ use crate::prep::PrepSettings;
 use crate::storage::StoredImage;
 use crate::transcript::Block;
 
-const SCHEMA_VERSION: i64 = 3;
+const SCHEMA_VERSION: i64 = 4;
 
 const MIGRATION_1: &str = r#"
 CREATE TABLE projects (
@@ -133,7 +133,19 @@ CREATE TABLE chat_messages (
 CREATE INDEX chat_messages_chat ON chat_messages(chat_id, id);
 "#;
 
-const MIGRATIONS: [&str; 3] = [MIGRATION_1, MIGRATION_2, MIGRATION_3];
+/// v4: pages cut from a two-page scan remember the scan (for undo), and the
+/// local spine finder's guess is cached per image.
+const MIGRATION_4: &str = r#"
+ALTER TABLE pages ADD COLUMN origin_image TEXT;
+ALTER TABLE pages ADD COLUMN origin_part TEXT;
+ALTER TABLE pages ADD COLUMN origin_name TEXT;
+CREATE TABLE layout_guesses (
+    image_file TEXT PRIMARY KEY,
+    guess_json TEXT NOT NULL
+);
+"#;
+
+const MIGRATIONS: [&str; 4] = [MIGRATION_1, MIGRATION_2, MIGRATION_3, MIGRATION_4];
 
 pub fn now() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
@@ -162,6 +174,15 @@ pub struct Page {
     pub status: String,
     /// The current version is (or descends from) a user edit.
     pub edited: bool,
+    /// Set when this page was cut from a two-page scan: left | right | front.
+    pub origin_part: Option<String>,
+}
+
+/// One page cut from a scan, ready to be stored.
+pub struct NewPart<'a> {
+    pub image: &'a StoredImage,
+    pub part: &'a str,
+    pub name: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -414,7 +435,7 @@ fn version_from_row(r: &Row) -> rusqlite::Result<Version> {
 }
 
 const PAGE_SELECT: &str = r#"
-SELECT p.id, p.project_id, p.ordinal, p.source_name, p.image_file, p.width, p.height, p.prep_settings_json,
+SELECT p.id, p.project_id, p.ordinal, p.source_name, p.image_file, p.width, p.height, p.prep_settings_json, p.origin_part,
   (SELECT r.status FROM runs r WHERE r.page_id = p.id ORDER BY r.id DESC LIMIT 1) AS last_run,
   (SELECT v.meta_json FROM versions v WHERE v.page_id = p.id AND v.is_current = 1) AS cur_meta,
   EXISTS (SELECT 1 FROM versions v WHERE v.page_id = p.id AND v.is_current = 1) AS has_version,
@@ -452,6 +473,7 @@ fn page_from_row(r: &Row) -> rusqlite::Result<Page> {
         prep: serde_json::from_str(&prep).unwrap_or_default(),
         status: status.into(),
         edited: r.get("edited")?,
+        origin_part: r.get("origin_part")?,
     })
 }
 
@@ -615,11 +637,164 @@ impl Db {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
+    /// Images still in use, including scans kept so a split can be undone.
     pub fn referenced_images(&self) -> Result<std::collections::HashSet<String>> {
         let c = self.c();
-        let mut st = c.prepare("SELECT DISTINCT image_file FROM pages")?;
+        let mut st = c.prepare(
+            "SELECT image_file FROM pages UNION SELECT origin_image FROM pages WHERE origin_image IS NOT NULL",
+        )?;
         let rows = st.query_map([], |r| r.get::<_, String>(0))?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    // ---- layout (two-page scans)
+
+    /// A page that has been run or has text is never cut or merged, so no
+    /// transcription or edit can be lost.
+    pub fn page_has_work(&self, page_id: i64) -> Result<bool> {
+        Ok(self.c().query_row(
+            "SELECT EXISTS (SELECT 1 FROM runs WHERE page_id = ?1) OR EXISTS (SELECT 1 FROM versions WHERE page_id = ?1)",
+            [page_id],
+            |r| r.get(0),
+        )?)
+    }
+
+    pub fn layout_guess(&self, image_file: &str) -> Result<Option<crate::layout::Guess>> {
+        let g: Option<String> = self
+            .c()
+            .query_row(
+                "SELECT guess_json FROM layout_guesses WHERE image_file = ?1",
+                [image_file],
+                |r| r.get(0),
+            )
+            .optional()?;
+        Ok(g.and_then(|g| serde_json::from_str(&g).ok()))
+    }
+
+    pub fn set_layout_guess(&self, image_file: &str, g: &crate::layout::Guess) -> Result<()> {
+        self.c().execute(
+            "INSERT OR REPLACE INTO layout_guesses (image_file, guess_json) VALUES (?1, ?2)",
+            params![image_file, json(g)?],
+        )?;
+        Ok(())
+    }
+
+    /// Replace a page by the pages cut from it, in its place in the order.
+    /// The new pages remember the scan, so `merge_split` can undo this.
+    pub fn split_page(
+        &self,
+        page_id: i64,
+        parts: &[NewPart],
+        prep: &PrepSettings,
+    ) -> Result<Vec<i64>> {
+        if parts.is_empty() {
+            return Err(AppError::Msg("nothing to split into".into()));
+        }
+        if self.page_has_work(page_id)? {
+            return Err(AppError::Msg(
+                "This page already has a transcription, so it is not split.".into(),
+            ));
+        }
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        let prep = json(prep)?;
+        let (project, ordinal, name, image, origin): (i64, i64, String, String, Option<String>) = tx
+            .query_row(
+                "SELECT project_id, ordinal, source_name, image_file, origin_image FROM pages WHERE id = ?1",
+                [page_id],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+            )
+            .optional()?
+            .ok_or_else(|| AppError::NotFound(format!("page {page_id}")))?;
+        if origin.is_some() {
+            return Err(AppError::Msg(
+                "This page was already cut from a scan.".into(),
+            ));
+        }
+        tx.execute(
+            "UPDATE pages SET ordinal = ordinal + ?1 WHERE project_id = ?2 AND ordinal > ?3",
+            params![parts.len() as i64 - 1, project, ordinal],
+        )?;
+        tx.execute("DELETE FROM pages WHERE id = ?1", [page_id])?;
+        let mut ids = Vec::new();
+        for (i, p) in parts.iter().enumerate() {
+            tx.execute(
+                "INSERT INTO pages (project_id, ordinal, source_name, image_hash, image_file, width, height, prep_settings_json, created_at, origin_image, origin_part, origin_name)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)",
+                params![project, ordinal + i as i64, p.name, p.image.hash, p.image.file, p.image.width, p.image.height, prep, now(), image, p.part, name],
+            )?;
+            ids.push(tx.last_insert_rowid());
+        }
+        tx.commit()?;
+        Ok(ids)
+    }
+
+    /// The scan a page was cut from, if it was.
+    pub fn split_origin(&self, page_id: i64) -> Result<Option<String>> {
+        Ok(self
+            .c()
+            .query_row(
+                "SELECT origin_image FROM pages WHERE id = ?1",
+                [page_id],
+                |r| r.get(0),
+            )
+            .optional()?
+            .flatten())
+    }
+
+    /// Undo a split: the pages cut from the same scan as `page_id` become the
+    /// scan again (`width` x `height`), in the place of the first of them.
+    pub fn merge_split(&self, page_id: i64, width: u32, height: u32) -> Result<i64> {
+        let mut c = self.c();
+        let tx = c.transaction()?;
+        let (project, origin, origin_name): (i64, Option<String>, Option<String>) = tx
+            .query_row(
+                "SELECT project_id, origin_image, origin_name FROM pages WHERE id = ?1",
+                [page_id],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .optional()?
+            .ok_or_else(|| AppError::NotFound(format!("page {page_id}")))?;
+        let origin =
+            origin.ok_or_else(|| AppError::Msg("This page was not cut from a scan.".into()))?;
+        let busy: bool = tx.query_row(
+            "SELECT EXISTS (SELECT 1 FROM runs r JOIN pages p ON p.id = r.page_id WHERE p.project_id = ?1 AND p.origin_image = ?2)
+                 OR EXISTS (SELECT 1 FROM versions v JOIN pages p ON p.id = v.page_id WHERE p.project_id = ?1 AND p.origin_image = ?2)",
+            params![project, origin],
+            |r| r.get(0),
+        )?;
+        if busy {
+            return Err(AppError::Msg(
+                "A page cut from this scan already has a transcription, so the split is kept."
+                    .into(),
+            ));
+        }
+        let group: Vec<(i64, i64, String)> = {
+            let mut st = tx.prepare(
+                "SELECT id, ordinal, prep_settings_json FROM pages WHERE project_id = ?1 AND origin_image = ?2 ORDER BY ordinal",
+            )?;
+            let rows = st.query_map(params![project, origin], |r| {
+                Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+            })?;
+            rows.collect::<rusqlite::Result<_>>()?
+        };
+        let (first, prep) = (group[0].1, group[0].2.clone());
+        for (id, _, _) in &group {
+            tx.execute("DELETE FROM pages WHERE id = ?1", [id])?;
+        }
+        tx.execute(
+            "UPDATE pages SET ordinal = ordinal - ?1 WHERE project_id = ?2 AND ordinal > ?3",
+            params![group.len() as i64 - 1, project, first],
+        )?;
+        let hash = origin.split('.').next().unwrap_or_default().to_string();
+        tx.execute(
+            "INSERT INTO pages (project_id, ordinal, source_name, image_hash, image_file, width, height, prep_settings_json, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            params![project, first, origin_name.unwrap_or_else(|| origin.clone()), hash, origin, width, height, prep, now()],
+        )?;
+        let id = tx.last_insert_rowid();
+        tx.commit()?;
+        Ok(id)
     }
 
     // ---- runs

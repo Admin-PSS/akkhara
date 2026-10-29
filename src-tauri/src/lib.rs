@@ -9,6 +9,7 @@ pub mod error;
 pub mod eval;
 pub mod grapheme;
 pub mod jobs;
+pub mod layout;
 pub mod normalize;
 pub mod pdf;
 pub mod prep;
@@ -68,6 +69,9 @@ pub fn run() {
             commands::import_pdf,
             commands::import_image_data,
             commands::delete_page,
+            commands::layout_rows,
+            commands::split_pages,
+            commands::unsplit_page,
             commands::page_image,
             commands::set_prep,
             commands::provider_status,

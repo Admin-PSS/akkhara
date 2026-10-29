@@ -34,6 +34,12 @@ pub enum Event {
         done: usize,
         total: usize,
     },
+    /// Split review: `done` pages of `total` checked for a spine.
+    LayoutProgress {
+        project_id: i64,
+        done: usize,
+        total: usize,
+    },
     /// PDF or EPUB export: `done` pages of `total` written.
     ExportProgress {
         project_id: i64,

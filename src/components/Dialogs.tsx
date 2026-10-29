@@ -13,16 +13,19 @@ import {
 } from "../lib/api";
 import { useT } from "../lib/i18n";
 
-function Modal({
+export function Modal({
 	title,
 	onClose,
 	busy = false,
+	wide = false,
 	children,
 }: {
 	title: string;
 	onClose: () => void;
 	/** Work is running: busy cursor, and the dialog cannot be dismissed. */
 	busy?: boolean;
+	/** Use most of the window (review grids). */
+	wide?: boolean;
 	children: ReactNode;
 }) {
 	const close = busy ? () => {} : onClose;
@@ -31,11 +34,16 @@ function Modal({
 		<div className={busy ? "overlay busy" : "overlay"} onClick={close}>
 			<dialog
 				open
-				className="dialog"
+				className={wide ? "dialog wide" : "dialog"}
 				aria-label={title}
 				aria-busy={busy}
 				onClick={(e) => e.stopPropagation()}
-				onKeyDown={(e) => e.key === "Escape" && close()}
+				onKeyDown={(e) => {
+					if (e.key !== "Escape") return;
+					// A dialog opened from a dialog closes alone.
+					e.stopPropagation();
+					close();
+				}}
 			>
 				<h2>{title}</h2>
 				{children}

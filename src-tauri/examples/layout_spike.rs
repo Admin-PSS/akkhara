@@ -5,6 +5,7 @@
 //!                                                          and review sheets in spike/layout/review/
 //!   cargo run --release --example layout_spike -- score    spine.json vs spike/layout/labels.json
 //!   cargo run --release --example layout_spike -- thumbs   AI test images -> spike/layout/ai-input/
+//!   cargo run --release --example layout_spike -- check-lib  app's layout::find_spine vs spine.json
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -26,6 +27,7 @@ fn main() {
         "spine" => spine_all(),
         "score" => score(),
         "thumbs" => thumbs(),
+        "check-lib" => check_lib(),
         _ => eprintln!("usage: layout_spike render|spine|score|thumbs"),
     }
 }
@@ -494,4 +496,24 @@ fn thumbs() {
     )
     .unwrap();
     println!("{} AI test images", manifest.len());
+}
+
+/// The app's `layout::find_spine` must give the cuts measured in the spike.
+fn check_lib() {
+    let det: Value =
+        serde_json::from_str(&fs::read_to_string(root().join("results/spine.json")).unwrap())
+            .unwrap();
+    let mut worst: f64 = 0.0;
+    let mut n = 0;
+    for (id, path) in pages() {
+        let img = image::open(&path).unwrap();
+        let lib = akkhara_lib::layout::find_spine(&img);
+        let spike = det[&id]["cut"].as_f64().unwrap();
+        worst = worst.max((lib - spike).abs());
+        n += 1;
+    }
+    println!(
+        "{n} pages: largest difference between app and spike cut {:.4} of the width",
+        worst
+    );
 }

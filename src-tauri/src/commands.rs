@@ -264,6 +264,47 @@ pub async fn delete_page(state: State<'_, AppState>, page_id: i64) -> Result<()>
     .await
 }
 
+/// Split review grid: the proposed cut for every page of the project.
+#[tauri::command]
+pub async fn layout_rows(
+    state: State<'_, AppState>,
+    project_id: i64,
+) -> Result<Vec<crate::service::LayoutRow>> {
+    let (db, st, emit) = (state.db.clone(), state.storage.clone(), state.emit.clone());
+    blocking(move || {
+        crate::service::layout_rows(&db, &st, project_id, &|done, total| {
+            emit(crate::jobs::Event::LayoutProgress {
+                project_id,
+                done,
+                total,
+            })
+        })
+    })
+    .await
+}
+
+/// Cut two-page scans into pages. The scans are kept so this can be undone.
+#[tauri::command]
+pub async fn split_pages(
+    state: State<'_, AppState>,
+    items: Vec<crate::service::SplitItem>,
+) -> Result<crate::service::SplitReport> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || crate::service::split_pages(&db, &st, &items)).await
+}
+
+/// Undo a split: the pages cut from one scan become the scan again.
+#[tauri::command]
+pub async fn unsplit_page(state: State<'_, AppState>, page_id: i64) -> Result<i64> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        let id = crate::service::unsplit(&db, &st, page_id)?;
+        st.collect_garbage(&db.referenced_images()?)?;
+        Ok(id)
+    })
+    .await
+}
+
 /// Image bytes for display: "original", "prepared" or "thumb".
 #[tauri::command]
 pub async fn page_image(

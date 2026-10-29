@@ -41,7 +41,9 @@ stored version, so the user can always go back to the raw transcription.
 
 1. **Import** images (PNG, JPG, WEBP, HEIC, TIFF), a PDF, or a clipboard paste.
    A PDF becomes one page per PDF page.
-2. **Prepare** (optional): crop, rotate, deskew, boost contrast, choose a
+2. **Prepare** (optional): split two-page spread scans at the spine (review
+   grid; a wrap-around cover keeps only the front cover; undoable; never on a
+   page that already has text), crop, rotate, deskew, boost contrast, choose a
    handwriting/old-print mode. Shown as a before/after preview.
 3. **Transcribe** a page or a selection of pages. Runs queue in the
    background; the user keeps working.

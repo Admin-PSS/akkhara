@@ -105,6 +105,36 @@ export interface Page {
 	prep: PrepSettings;
 	status: PageStatus;
 	edited: boolean;
+	/** Cut from a two-page scan. */
+	origin_part: SplitPart | null;
+}
+
+export type SplitPart = "left" | "right" | "front";
+export type SplitAction = "split" | "front_cover";
+
+/** One row of the split review grid. */
+export interface LayoutRow {
+	page_id: number;
+	kind: "spread" | "single";
+	/** Proposed cut, fraction of the width. */
+	cut: number;
+	/** Transcribed or queued: never cut. */
+	has_work: boolean;
+	/** Rotated in Prepare: not cut yet. */
+	rotated: boolean;
+	origin_part: SplitPart | null;
+}
+
+export interface SplitItem {
+	page_id: number;
+	action: SplitAction;
+	cut: number;
+}
+
+export interface SplitReport {
+	split: number;
+	added: number;
+	errors: string[];
 }
 
 export type RunStatus =
@@ -240,6 +270,7 @@ export type AppEvent =
 			total: number;
 	  }
 	| { kind: "export_progress"; project_id: number; done: number; total: number }
+	| { kind: "layout_progress"; project_id: number; done: number; total: number }
 	| { kind: "eval_progress"; done: number; total: number; page: PageScore }
 	| { kind: "eval_done"; report: EvalReport; path: string };
 
@@ -398,6 +429,11 @@ export const api = {
 	importImageData: (projectId: number, name: string, dataBase64: string) =>
 		invoke<number>("import_image_data", { projectId, name, dataBase64 }),
 	deletePage: (pageId: number) => invoke<void>("delete_page", { pageId }),
+	layoutRows: (projectId: number) =>
+		invoke<LayoutRow[]>("layout_rows", { projectId }),
+	splitPages: (items: SplitItem[]) =>
+		invoke<SplitReport>("split_pages", { items }),
+	unsplitPage: (pageId: number) => invoke<number>("unsplit_page", { pageId }),
 	pageImage: (pageId: number, kind: ImageKind) =>
 		invoke<ArrayBuffer>("page_image", { pageId, kind }),
 	setPrep: (pageIds: number[], prep: PrepSettings) =>
