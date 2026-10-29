@@ -33,3 +33,22 @@
   Pyidaungsu (per-user install). Only the probe was tested.
 - Pyidaungsu bold reports the same family; the screenshot shows real bold
   shapes, not synthetic ones.
+
+# Providers screen, light and dark (2026-10-29)
+
+Checked in the real app: English and Burmese UI, light and dark, top and
+bottom of the dialog. Contrast in dark is at least 6.2:1 (muted text);
+buttons are 13.8:1, the primary button 8.3:1.
+
+Fixed:
+- "Find automatically" wrapped onto its own line (Copilot in English; Claude
+  Code and Copilot in Burmese). The two buttons are now one group that moves
+  down together, right-aligned.
+- Paths lost the monospace font in the Burmese UI (`:lang(my)` won) and
+  took the 1.9 Burmese line height. They are now Consolas, block, 1.5 line
+  height (wrapped Codex path: 33px instead of about 80px).
+- The OpenAI/Gemini "Experimental" note was the backend's English string.
+  It now shows the translated `setup.experimental`, as the run bar does.
+
+Open: other backend warnings (CLI too old, etc.) are still English only.
+Copilot's version string ends in "." as the CLI prints it.

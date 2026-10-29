@@ -712,8 +712,17 @@ fieldset.plain {
 	padding: 10px;
 	margin: 8px 0;
 }
+.provider-actions {
+	display: flex;
+	gap: 8px;
+	margin-left: auto;
+}
+/* Paths stay monospace and compact in the Burmese UI too (beats :lang(my)). */
 .provider code {
+	display: block;
+	font-family: Consolas, ui-monospace, monospace;
 	font-size: 11px;
+	line-height: 1.5;
 	overflow-wrap: anywhere;
 }
 

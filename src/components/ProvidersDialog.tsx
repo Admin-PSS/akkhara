@@ -68,9 +68,8 @@ export function ProvidersDialog({
 								{p.found ? `✓ ${t("setup.found")}` : t("setup.notFound")}
 							</span>
 							{p.version && <span className="small muted">{p.version}</span>}
-							<div className="grow" />
 							{!API_KEY_VARS[p.id] && (
-								<>
+								<div className="provider-actions">
 									<button type="button" onClick={() => choose(p.id)}>
 										{t("setup.choosePath")}
 									</button>
@@ -81,11 +80,18 @@ export function ProvidersDialog({
 									>
 										{t("setup.autoPath")}
 									</button>
-								</>
+								</div>
 							)}
 						</div>
 						{p.path && <code>{p.path}</code>}
-						{p.warning && <div className="banner small">{p.warning}</div>}
+						{p.warning && (
+							<div className="banner small">
+								{/* The backend's note is English; show ours, translated. */}
+								{p.id === "openai" || p.id === "gemini"
+									? t("setup.experimental")
+									: p.warning}
+							</div>
+						)}
 						{!p.found && (
 							<div className="small muted" style={{ marginTop: 4 }}>
 								{API_KEY_VARS[p.id]
