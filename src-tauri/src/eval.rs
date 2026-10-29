@@ -312,7 +312,7 @@ mod tests {
             &self,
             _: &Path,
             prompt: &str,
-            _: Option<&Path>,
+            _: &[&Path],
             _: &StageRequest,
             _: &AtomicBool,
         ) -> std::result::Result<CallOutput, RunError> {

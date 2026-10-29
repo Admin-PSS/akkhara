@@ -52,11 +52,25 @@ pub fn build_args(schema: &str, model: Option<&str>, effort: Option<&str>) -> Ve
     a
 }
 
-pub fn build_message(prompt: &str, image_png: Option<&[u8]>) -> String {
+/// Media type from the file's first bytes (PNG or JPEG).
+pub fn media_type(bytes: &[u8]) -> &'static str {
+    if bytes.starts_with(&[0xFF, 0xD8]) {
+        "image/jpeg"
+    } else {
+        "image/png"
+    }
+}
+
+/// One user message: the image(s), then the prompt. Several images are
+/// labelled "Image 1:", "Image 2:" … so the prompt can refer to them.
+pub fn build_message(prompt: &str, images: &[Vec<u8>]) -> String {
     let mut content = Vec::new();
-    if let Some(bytes) = image_png {
+    for (i, bytes) in images.iter().enumerate() {
+        if images.len() > 1 {
+            content.push(json!({"type": "text", "text": format!("Image {}:", i + 1)}));
+        }
         let data = base64::engine::general_purpose::STANDARD.encode(bytes);
-        content.push(json!({"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": data}}));
+        content.push(json!({"type": "image", "source": {"type": "base64", "media_type": media_type(bytes), "data": data}}));
     }
     content.push(json!({"type": "text", "text": prompt}));
     format!(
@@ -185,16 +199,17 @@ impl OcrProvider for Claude {
         &self,
         dir: &Path,
         prompt: &str,
-        image: Option<&Path>,
+        images: &[&Path],
         req: &StageRequest,
         cancel: &AtomicBool,
     ) -> Result<CallOutput, RunError> {
         let bin = self
             .bin()
             .ok_or_else(|| RunError::Failed("Claude Code CLI was not found.".into()))?;
-        let png = image
+        let bytes = images
+            .iter()
             .map(std::fs::read)
-            .transpose()
+            .collect::<Result<Vec<_>, _>>()
             .map_err(|e| RunError::Failed(e.to_string()))?;
         let schema =
             serde_json::to_string(&serde_json::from_str::<Value>(req.schema).expect("schema"))
@@ -204,7 +219,7 @@ impl OcrProvider for Claude {
         let out = process::run(
             cmd,
             dir,
-            build_message(prompt, png.as_deref()).as_bytes(),
+            build_message(prompt, &bytes).as_bytes(),
             req.timeout,
             cancel,
         )
@@ -253,11 +268,11 @@ mod tests {
     #[test]
     fn message_carries_image_block_first() {
         let m: Value =
-            serde_json::from_str(&build_message("transcribe", Some(b"\x89PNG"))).unwrap();
+            serde_json::from_str(&build_message("transcribe", &[b"\x89PNG".to_vec()])).unwrap();
         let c = m.pointer("/message/content").unwrap().as_array().unwrap();
         assert_eq!(c[0]["type"], "image");
         assert_eq!(c[1]["text"], "transcribe");
-        let t: Value = serde_json::from_str(&build_message("fix", None)).unwrap();
+        let t: Value = serde_json::from_str(&build_message("fix", &[])).unwrap();
         assert_eq!(
             t.pointer("/message/content")
                 .unwrap()
@@ -266,6 +281,25 @@ mod tests {
                 .len(),
             1
         );
+    }
+
+    #[test]
+    fn several_images_are_labelled_in_order() {
+        let m: Value = serde_json::from_str(&build_message(
+            "layout",
+            &[vec![0xFF, 0xD8, 1], vec![0x89, b'P', b'N', b'G']],
+        ))
+        .unwrap();
+        let c = m.pointer("/message/content").unwrap().as_array().unwrap();
+        let kinds: Vec<&str> = c.iter().map(|x| x["type"].as_str().unwrap()).collect();
+        assert_eq!(kinds, ["text", "image", "text", "image", "text"]);
+        assert_eq!(
+            (c[0]["text"].as_str(), c[2]["text"].as_str()),
+            (Some("Image 1:"), Some("Image 2:"))
+        );
+        assert_eq!(c[1]["source"]["media_type"], "image/jpeg");
+        assert_eq!(c[3]["source"]["media_type"], "image/png");
+        assert_eq!(c[4]["text"], "layout");
     }
 
     #[test]

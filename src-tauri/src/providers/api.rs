@@ -98,15 +98,21 @@ pub fn build_request(
     api: Api,
     model: &str,
     prompt: &str,
-    image: Option<(&str, &[u8])>,
+    images: &[(&str, &[u8])],
     schema: &Value,
 ) -> HttpRequest {
-    let b64 =
-        image.map(|(mt, bytes)| (mt, base64::engine::general_purpose::STANDARD.encode(bytes)));
+    let b64: Vec<(&str, String)> = images
+        .iter()
+        .map(|(mt, bytes)| (*mt, base64::engine::general_purpose::STANDARD.encode(bytes)))
+        .collect();
+    let many = b64.len() > 1;
     match api {
         Api::Anthropic => {
             let mut content = Vec::new();
-            if let Some((mt, data)) = &b64 {
+            for (i, (mt, data)) in b64.iter().enumerate() {
+                if many {
+                    content.push(json!({"type": "text", "text": format!("Image {}:", i + 1)}));
+                }
                 content.push(json!({"type": "image", "source": {"type": "base64", "media_type": mt, "data": data}}));
             }
             content.push(json!({"type": "text", "text": prompt}));
@@ -132,7 +138,7 @@ pub fn build_request(
         }
         Api::OpenAi => {
             let mut content = vec![json!({"type": "input_text", "text": prompt})];
-            if let Some((mt, data)) = &b64 {
+            for (mt, data) in &b64 {
                 content.push(
                     json!({"type": "input_image", "image_url": format!("data:{mt};base64,{data}")}),
                 );
@@ -149,7 +155,7 @@ pub fn build_request(
         }
         Api::Gemini => {
             let mut parts = Vec::new();
-            if let Some((mt, data)) = &b64 {
+            for (mt, data) in &b64 {
                 parts.push(json!({"inline_data": {"mime_type": mt, "data": data}}));
             }
             parts.push(json!({"text": prompt}));
@@ -505,7 +511,7 @@ impl OcrProvider for ApiProvider {
         &self,
         _dir: &Path,
         prompt: &str,
-        image: Option<&Path>,
+        images: &[&Path],
         req: &StageRequest,
         cancel: &AtomicBool,
     ) -> Result<CallOutput, RunError> {
@@ -526,14 +532,15 @@ impl OcrProvider for ApiProvider {
                 )))
             }
         };
-        let png = image
+        let files = images
+            .iter()
             .map(std::fs::read)
-            .transpose()
+            .collect::<Result<Vec<_>, _>>()
             .map_err(|e| RunError::Failed(e.to_string()))?;
-        let payload = png
-            .as_deref()
-            .map(image_payload)
-            .transpose()
+        let payload = files
+            .iter()
+            .map(|b| image_payload(b))
+            .collect::<Result<Vec<_>, _>>()
             .map_err(RunError::Failed)?;
         let schema: Value =
             serde_json::from_str(req.schema).map_err(|e| RunError::Failed(e.to_string()))?;
@@ -541,7 +548,10 @@ impl OcrProvider for ApiProvider {
             self.api,
             model,
             prompt,
-            payload.as_ref().map(|(mt, b)| (*mt, b.as_slice())),
+            &payload
+                .iter()
+                .map(|(mt, b)| (*mt, b.as_slice()))
+                .collect::<Vec<_>>(),
             &schema,
         );
         let mut last = String::new();
@@ -586,7 +596,7 @@ mod tests {
             Api::Anthropic,
             "claude-opus-5-5",
             "Transcribe",
-            Some(("image/png", b"\x89PNG")),
+            &[("image/png", b"\x89PNG")],
             &schema(),
         );
         assert_eq!(r.url, "https://api.anthropic.com/v1/messages");
@@ -609,7 +619,7 @@ mod tests {
             "sampling params are rejected on this API version"
         );
         // Haiku has no server-side fallback: neither the field nor the beta.
-        let h = build_request(Api::Anthropic, "claude-haiku-5-5", "x", None, &schema());
+        let h = build_request(Api::Anthropic, "claude-haiku-5-5", "x", &[], &schema());
         assert!(h.body.get("fallbacks").is_none() && h.headers.len() == 1);
         assert_eq!(
             h.body["messages"][0]["content"].as_array().unwrap().len(),
@@ -624,7 +634,7 @@ mod tests {
             Api::OpenAi,
             "gpt-x",
             "Transcribe",
-            Some(("image/png", b"img")),
+            &[("image/png", b"img")],
             &schema(),
         );
         assert_eq!(
@@ -636,7 +646,7 @@ mod tests {
             Api::Gemini,
             "gemini-x",
             "Transcribe",
-            Some(("image/png", b"img")),
+            &[("image/png", b"img")],
             &schema(),
         );
         assert!(g.url.ends_with("/models/gemini-x:generateContent"));

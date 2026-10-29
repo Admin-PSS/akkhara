@@ -31,6 +31,8 @@ pub struct AppState {
     pub data_dir: PathBuf,
     /// Cancel flag of the running evaluation, if any.
     pub eval_cancel: Arc<std::sync::Mutex<Option<Arc<std::sync::atomic::AtomicBool>>>>,
+    /// Cancel flag of the running AI layout check, if any.
+    pub layout_cancel: Arc<std::sync::Mutex<Option<Arc<std::sync::atomic::AtomicBool>>>>,
 }
 
 pub fn provider(db: &Db, id: ProviderId) -> Box<dyn OcrProvider> {
@@ -283,14 +285,121 @@ pub async fn layout_rows(
     .await
 }
 
-/// Cut two-page scans into pages. The scans are kept so this can be undone.
+/// Turn and cut pages. Cut scans are kept so a split can be undone.
 #[tauri::command]
-pub async fn split_pages(
+pub async fn apply_layout(
     state: State<'_, AppState>,
-    items: Vec<crate::service::SplitItem>,
-) -> Result<crate::service::SplitReport> {
+    items: Vec<crate::service::LayoutItem>,
+) -> Result<crate::service::LayoutReport> {
     let (db, st) = (state.db.clone(), state.storage.clone());
-    blocking(move || crate::service::split_pages(&db, &st, &items)).await
+    blocking(move || crate::service::apply_layout(&db, &st, &items)).await
+}
+
+/// The proposed cut for a page turned `rotate` degrees (after the user turns it).
+#[tauri::command]
+pub async fn layout_cut(
+    state: State<'_, AppState>,
+    page_id: i64,
+    rotate: u16,
+) -> Result<crate::layout::Guess> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        let page = db.page(page_id)?;
+        crate::service::layout_guess(&db, &st, &page.image_file, rotate % 360)
+    })
+    .await
+}
+
+/// Page image at most `max` px, turned `rotate` degrees (layout review grid).
+#[tauri::command]
+pub async fn page_thumb(
+    state: State<'_, AppState>,
+    page_id: i64,
+    rotate: u16,
+    max: u32,
+) -> Result<Response> {
+    let (db, st) = (state.db.clone(), state.storage.clone());
+    blocking(move || {
+        let page = db.page(page_id)?;
+        let path = st.thumbnail(&page.image_file, max.clamp(120, 2400))?;
+        let img = image::open(&path)?;
+        let mut out = std::io::Cursor::new(Vec::new());
+        crate::layout::rotate(&img, rotate % 360).write_to(&mut out, image::ImageFormat::Jpeg)?;
+        Ok(Response::new(out.into_inner()))
+    })
+    .await
+}
+
+/// Start the AI layout check (rotation, spreads, covers) on these pages in the
+/// background. Progress and the end arrive as events.
+#[tauri::command]
+pub async fn layout_ai_start(
+    state: State<'_, AppState>,
+    project_id: i64,
+    page_ids: Vec<i64>,
+    provider_id: String,
+    model: Option<String>,
+) -> Result<()> {
+    use std::sync::atomic::AtomicBool;
+    let id = parse_provider(&provider_id)?;
+    let cancel = Arc::new(AtomicBool::new(false));
+    {
+        let mut slot = state
+            .layout_cancel
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        if slot.is_some() {
+            return Err(msg("A layout check is already running."));
+        }
+        *slot = Some(cancel.clone());
+    }
+    let (db, st, emit, slot) = (
+        state.db.clone(),
+        state.storage.clone(),
+        state.emit.clone(),
+        state.layout_cancel.clone(),
+    );
+    std::thread::spawn(move || {
+        let p = provider(&db, id);
+        let req = crate::layout_ai::CheckRequest {
+            provider: &*p,
+            model: model.as_deref(),
+            effort: None,
+        };
+        let r =
+            crate::service::layout_ai_check(&db, &st, &req, &page_ids, &cancel, &|done, total| {
+                emit(crate::jobs::Event::LayoutAiProgress {
+                    project_id,
+                    done,
+                    total,
+                })
+            });
+        *slot.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        let (checked, errors) = match r {
+            Ok(v) => v,
+            Err(e) => (0, vec![e.to_string()]),
+        };
+        emit(crate::jobs::Event::LayoutAiDone {
+            project_id,
+            checked,
+            errors,
+            cancelled: cancel.load(std::sync::atomic::Ordering::SeqCst),
+        });
+    });
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn layout_ai_cancel(state: State<'_, AppState>) -> Result<()> {
+    if let Some(c) = state
+        .layout_cancel
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .as_ref()
+    {
+        c.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+    Ok(())
 }
 
 /// Undo a split: the pages cut from one scan become the scan again.

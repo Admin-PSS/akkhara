@@ -351,11 +351,11 @@ mod tests {
             &self,
             _: &Path,
             prompt: &str,
-            image: Option<&Path>,
+            images: &[&Path],
             _: &StageRequest,
             _: &AtomicBool,
         ) -> Result<CallOutput, RunError> {
-            assert!(image.is_none(), "translation is text-only");
+            assert!(images.is_empty(), "translation is text-only");
             let n = {
                 let mut c = self.calls.lock().unwrap();
                 *c += 1;
@@ -605,7 +605,7 @@ mod tests {
                 &self,
                 _: &Path,
                 _: &str,
-                _: Option<&Path>,
+                _: &[&Path],
                 _: &StageRequest,
                 _: &AtomicBool,
             ) -> Result<CallOutput, RunError> {

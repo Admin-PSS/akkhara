@@ -28,7 +28,7 @@ impl Codex {
 
 pub fn build_args(
     dir: &Path,
-    with_image: bool,
+    images: &[String],
     model: Option<&str>,
     effort: Option<&str>,
 ) -> Vec<String> {
@@ -56,8 +56,8 @@ pub fn build_args(
     ] {
         a.extend(["--disable".into(), f.into()]);
     }
-    if with_image {
-        a.extend(["-i".into(), "page.png".into()]);
+    for i in images {
+        a.extend(["-i".into(), i.clone()]);
     }
     a.extend([
         "--output-schema".into(),
@@ -229,7 +229,7 @@ impl OcrProvider for Codex {
         &self,
         dir: &Path,
         prompt: &str,
-        image: Option<&Path>,
+        images: &[&Path],
         req: &StageRequest,
         cancel: &AtomicBool,
     ) -> Result<CallOutput, RunError> {
@@ -241,7 +241,20 @@ impl OcrProvider for Codex {
         let last = dir.join("last.json");
         let _ = std::fs::remove_file(&last);
         let mut cmd = process::command(&bin);
-        cmd.args(build_args(dir, image.is_some(), req.model, req.effort));
+        // Codex reads files relative to its working folder; only files in
+        // this run's own folder may be attached.
+        let names = images
+            .iter()
+            .map(|p| match (p.parent(), p.file_name()) {
+                (Some(parent), Some(name)) if parent == dir => {
+                    Ok(name.to_string_lossy().to_string())
+                }
+                _ => Err(RunError::Failed(
+                    "An image outside the run folder cannot be attached.".into(),
+                )),
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        cmd.args(build_args(dir, &names, req.model, req.effort));
         let out = process::run(cmd, dir, prompt.as_bytes(), req.timeout, cancel)
             .map_err(|e| RunError::Failed(format!("Could not start Codex: {e}")))?;
         match out.killed {
@@ -280,7 +293,7 @@ mod tests {
     fn args_are_read_only_and_tool_free() {
         let a = build_args(
             Path::new("C:/tmp/x"),
-            true,
+            &["page.png".into()],
             Some("gpt-6-luna"),
             Some("high"),
         );
@@ -294,7 +307,15 @@ mod tests {
             !s.contains("danger") && !s.contains("full-auto") && !s.contains("workspace-write")
         );
         assert_eq!(a.last().unwrap(), "-");
-        assert!(!build_args(Path::new("x"), false, None, None).contains(&"-i".to_string()));
+        assert!(!build_args(Path::new("x"), &[], None, None).contains(&"-i".to_string()));
+        let two = build_args(
+            Path::new("x"),
+            &["a.jpg".into(), "b.jpg".into()],
+            None,
+            None,
+        )
+        .join(" ");
+        assert!(two.contains("-i a.jpg -i b.jpg"));
     }
 
     #[test]

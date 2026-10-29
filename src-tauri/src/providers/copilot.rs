@@ -29,7 +29,7 @@ impl Copilot {
     }
 }
 
-pub fn build_args(image: Option<&Path>, model: Option<&str>, effort: Option<&str>) -> Vec<String> {
+pub fn build_args(images: &[&Path], model: Option<&str>, effort: Option<&str>) -> Vec<String> {
     let mut a: Vec<String> = [
         NO_TOOLS,
         "--disable-builtin-mcps",
@@ -47,7 +47,7 @@ pub fn build_args(image: Option<&Path>, model: Option<&str>, effort: Option<&str
     .iter()
     .map(|s| s.to_string())
     .collect();
-    if let Some(i) = image {
+    for i in images {
         a.extend(["--attachment".into(), i.display().to_string()]);
     }
     if let Some(m) = model {
@@ -60,11 +60,11 @@ pub fn build_args(image: Option<&Path>, model: Option<&str>, effort: Option<&str
 }
 
 /// Copilot has no schema flag, so the schema is part of the prompt.
-pub fn build_input(prompt: &str, schema: &str, has_image: bool) -> String {
-    let image = if has_image {
-        "The page image is attached. "
-    } else {
-        ""
+pub fn build_input(prompt: &str, schema: &str, images: usize) -> String {
+    let image = match images {
+        0 => String::new(),
+        1 => "The page image is attached. ".to_string(),
+        n => format!("The {n} images are attached in order. "),
     };
     format!(
         "{prompt}\n\n{image}Reply with only one JSON object that matches this JSON Schema, with no prose:\n{schema}\n"
@@ -199,7 +199,7 @@ impl OcrProvider for Copilot {
         &self,
         dir: &Path,
         prompt: &str,
-        image: Option<&Path>,
+        images: &[&Path],
         req: &StageRequest,
         cancel: &AtomicBool,
     ) -> Result<CallOutput, RunError> {
@@ -209,14 +209,14 @@ impl OcrProvider for Copilot {
         let home = RunDir::new()
             .map_err(|e| RunError::Failed(format!("Could not create a temp folder: {e}")))?;
         let mut cmd = process::command(&bin);
-        cmd.args(build_args(image, req.model, req.effort))
+        cmd.args(build_args(images, req.model, req.effort))
             .env("COPILOT_HOME", home.path())
             .env("COPILOT_AUTO_UPDATE", "false")
             // A user-wide "allow all" or extra instruction folders must not
             // widen what this run may do.
             .env_remove("COPILOT_ALLOW_ALL")
             .env_remove("COPILOT_CUSTOM_INSTRUCTIONS_DIRS");
-        let input = build_input(prompt, req.schema, image.is_some());
+        let input = build_input(prompt, req.schema, images.len());
         let out = process::run(cmd, dir, input.as_bytes(), req.timeout, cancel)
             .map_err(|e| RunError::Failed(format!("Could not start GitHub Copilot CLI: {e}")))?;
         match out.killed {
@@ -247,7 +247,7 @@ mod tests {
 
     #[test]
     fn args_leave_the_agent_without_tools() {
-        let a = build_args(Some(Path::new("page.png")), Some("claude-sonnet-5.5"), None);
+        let a = build_args(&[Path::new("page.png")], Some("claude-sonnet-5.5"), None);
         assert!(a.contains(&NO_TOOLS.to_string()));
         // The empty form keeps every tool; it must never be used.
         assert!(!a
@@ -266,16 +266,19 @@ mod tests {
         let i = a.iter().position(|x| x == "--attachment").unwrap();
         assert_eq!(a[i + 1], "page.png");
         assert_eq!(&a[a.len() - 2..], ["--model", "claude-sonnet-5.5"]);
-        assert!(!build_args(None, None, None).contains(&"--attachment".to_string()));
+        assert!(!build_args(&[], None, None).contains(&"--attachment".to_string()));
+        let two = build_args(&[Path::new("a.jpg"), Path::new("b.jpg")], None, None);
+        assert_eq!(two.iter().filter(|x| *x == "--attachment").count(), 2);
     }
 
     #[test]
     fn input_carries_prompt_and_schema() {
-        let s = build_input("ဗုဒ္ဓ transcribe", "{\"type\":\"object\"}", true);
+        let s = build_input("ဗုဒ္ဓ transcribe", "{\"type\":\"object\"}", 1);
         assert!(s.starts_with("ဗုဒ္ဓ transcribe"));
         assert!(s.contains("attached"));
         assert!(s.contains("{\"type\":\"object\"}"));
-        assert!(!build_input("fix", "{}", false).contains("attached"));
+        assert!(!build_input("fix", "{}", 0).contains("attached"));
+        assert!(build_input("layout", "{}", 8).contains("8 images are attached in order"));
     }
 
     #[test]

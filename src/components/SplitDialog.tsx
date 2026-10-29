@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Notify } from "../App";
+import type { Notify, Settings } from "../App";
 import {
+	type LayoutItem,
 	type LayoutRow,
+	PROVIDER_NAMES,
 	type Page,
+	type ProviderId,
+	type ProviderStatus,
+	type Rotation,
 	type SplitAction,
 	api,
 	errorText,
 	onAppEvent,
 } from "../lib/api";
-import { usePageImage } from "../lib/hooks";
 import { useT } from "../lib/i18n";
 import { Modal } from "./Dialogs";
 
@@ -16,10 +20,12 @@ type Choice = SplitAction | "keep";
 interface Decision {
 	choice: Choice;
 	cut: number;
+	rotate: Rotation;
 }
 
 /** Cuts are kept away from the edges, as the backend does. */
 const clampCut = (c: number) => Math.min(0.95, Math.max(0.05, c));
+const turn = (r: Rotation): Rotation => ((r + 90) % 360) as Rotation;
 
 /** Where the click landed, as a fraction of the image width. */
 function clickFraction(e: React.MouseEvent<HTMLElement>) {
@@ -27,20 +33,56 @@ function clickFraction(e: React.MouseEvent<HTMLElement>) {
 	return clampCut((e.clientX - r.left) / r.width);
 }
 
+/** The starting decision for a row: the AI's proposal, else the local one. */
+function proposal(r: LayoutRow): Decision {
+	const kind = r.ai?.kind ?? r.kind;
+	const choice: Choice =
+		r.has_work || r.origin_part
+			? "keep"
+			: kind === "spread"
+				? "split"
+				: kind === "wrap_cover"
+					? "front_cover"
+					: "keep";
+	return { choice, cut: r.cut, rotate: r.proposed_rotate };
+}
+
+/** A page image turned as it will be; `max` is its longest side in px. */
+function useTurned(pageId: number, rotate: Rotation, max: number) {
+	const [url, setUrl] = useState<string | null>(null);
+	useEffect(() => {
+		let alive = true;
+		let made: string | null = null;
+		api
+			.pageThumb(pageId, rotate, max)
+			.then((buf) => {
+				if (!alive) return;
+				made = URL.createObjectURL(new Blob([buf]));
+				setUrl(made);
+			})
+			.catch(() => alive && setUrl(null));
+		return () => {
+			alive = false;
+			if (made) URL.revokeObjectURL(made);
+		};
+	}, [pageId, rotate, max]);
+	return url;
+}
+
 function CutImage({
 	pageId,
-	kind,
 	decision,
+	max,
 	onCut,
 	alt,
 }: {
 	pageId: number;
-	kind: "thumb" | "original";
 	decision: Decision;
+	max: number;
 	onCut: ((cut: number) => void) | null;
 	alt: string;
 }) {
-	const url = usePageImage(pageId, kind);
+	const url = useTurned(pageId, decision.rotate, max);
 	const pct = `${(decision.cut * 100).toFixed(2)}%`;
 	const content = (
 		<>
@@ -66,11 +108,21 @@ function CutImage({
 	);
 }
 
+/** Pages worth a look: the AI was unsure, or something is proposed. */
+function needsLook(r: LayoutRow, d: Decision) {
+	return (
+		(r.ai !== null && !r.ai.confident) ||
+		d.rotate !== r.rotate ||
+		d.choice !== "split"
+	);
+}
+
 function Card({
 	row,
 	page,
 	decision,
 	onChange,
+	onTurn,
 	onZoom,
 	onUndo,
 }: {
@@ -78,28 +130,40 @@ function Card({
 	page: Page | undefined;
 	decision: Decision;
 	onChange: (d: Decision) => void;
+	onTurn: () => void;
 	onZoom: () => void;
 	onUndo: () => void;
 }) {
 	const t = useT();
-	const locked = row.has_work || row.rotated;
 	const label = `${page?.ordinal ?? ""}. ${page?.source_name ?? ""}`;
+	const editable = !row.has_work && !row.origin_part;
 	return (
 		<div className={`split-card ${decision.choice}`}>
 			<CutImage
 				pageId={row.page_id}
-				kind="thumb"
 				decision={decision}
+				max={480}
 				alt={label}
 				onCut={
-					locked || row.origin_part || decision.choice === "keep"
-						? null
-						: (cut) => onChange({ ...decision, cut })
+					editable && decision.choice !== "keep"
+						? (cut) => onChange({ ...decision, cut })
+						: null
 				}
 			/>
 			<div className="small split-name" title={label}>
 				{label}
 			</div>
+			{row.ai && (
+				<div
+					className={`small ${row.ai.confident ? "muted" : "split-unsure"}`}
+					title={row.ai.note}
+				>
+					{row.ai.confident ? "AI" : `⚠ ${t("split.aiUnsure")}`}
+					{row.ai.rotate !== row.rotate &&
+						` · ${t("split.aiTurn", { deg: row.ai.rotate })}`}
+					{row.ai.note && ` · ${row.ai.note}`}
+				</div>
+			)}
 			{row.origin_part ? (
 				<div className="row small">
 					<span className="muted">{t(`split.part.${row.origin_part}`)}</span>
@@ -113,12 +177,18 @@ function Card({
 						{t("split.undo")}
 					</button>
 				</div>
-			) : locked ? (
-				<div className="small muted">
-					{t(row.has_work ? "split.hasWork" : "split.rotated")}
-				</div>
+			) : row.has_work ? (
+				<div className="small muted">{t("split.hasWork")}</div>
 			) : (
 				<div className="row small">
+					<button
+						type="button"
+						title={t("split.rotate")}
+						aria-label={t("split.rotate")}
+						onClick={onTurn}
+					>
+						↻
+					</button>
 					<select
 						aria-label={label}
 						value={decision.choice}
@@ -141,7 +211,7 @@ function Card({
 	);
 }
 
-/** Large view of one scan to place the cut precisely. */
+/** Large view of one page to place the cut precisely. */
 function ZoomCut({
 	row,
 	page,
@@ -167,8 +237,8 @@ function ZoomCut({
 			<div className="split-zoom">
 				<CutImage
 					pageId={row.page_id}
-					kind="original"
 					decision={decision}
+					max={1800}
 					alt={page?.source_name ?? ""}
 					onCut={(cut) => onChange({ ...decision, cut })}
 				/>
@@ -201,18 +271,23 @@ function ZoomCut({
 }
 
 /**
- * Review grid for two-page scans: every page with its proposed cut. Nothing
- * changes until Apply; pages with text are shown but never cut.
+ * Review grid for page layout: every page turned and cut as proposed (by the
+ * AI check if it ran, else by the local spine finder). Nothing changes until
+ * Apply; pages with text are shown but never changed.
  */
 export function SplitDialog({
 	projectId,
 	pages,
+	providers,
+	settings,
 	notify,
 	onChanged,
 	onClose,
 }: {
 	projectId: number;
 	pages: Page[];
+	providers: ProviderStatus[] | null;
+	settings: Settings;
 	notify: Notify;
 	onChanged: () => void;
 	onClose: () => void;
@@ -221,36 +296,39 @@ export function SplitDialog({
 	const [rows, setRows] = useState<LayoutRow[] | null>(null);
 	const [progress, setProgress] = useState({ done: 0, total: 0 });
 	const [decisions, setDecisions] = useState<Map<number, Decision>>(new Map());
+	const touched = useRef(new Set<number>());
 	const [zoom, setZoom] = useState<number | null>(null);
 	const [busy, setBusy] = useState(false);
 	const [errors, setErrors] = useState<string[]>([]);
+	const [onlyLook, setOnlyLook] = useState(false);
+	const [ai, setAi] = useState<{ done: number; total: number } | null>(null);
+	const found = (providers ?? []).filter((p) => p.found).map((p) => p.id);
+	const saved = settings["run.provider"] as ProviderId | undefined;
+	const [aiProvider, setAiProvider] = useState<ProviderId | null>(
+		saved && found.includes(saved) ? saved : (found[0] ?? null),
+	);
 	const byId = useMemo(() => new Map(pages.map((p) => [p.id, p])), [pages]);
 	// The parent re-renders often; its callbacks must not reload the grid
 	// (that would throw away the user's choices).
-	const parent = useRef({ notify, onClose });
-	parent.current = { notify, onClose };
+	const parent = useRef({ notify, onClose, onChanged, t });
+	parent.current = { notify, onClose, onChanged, t };
 
 	const load = useCallback(async () => {
 		try {
 			const rs = await api.layoutRows(projectId);
 			setRows(rs);
-			setDecisions(
-				new Map(
-					rs.map((r) => [
+			// Keep what the user changed by hand; take new proposals for the rest.
+			setDecisions((old) => {
+				const n = new Map<number, Decision>();
+				for (const r of rs) {
+					const mine = old.get(r.page_id);
+					n.set(
 						r.page_id,
-						{
-							choice:
-								r.kind === "spread" &&
-								!r.has_work &&
-								!r.rotated &&
-								!r.origin_part
-									? "split"
-									: "keep",
-							cut: r.cut,
-						},
-					]),
-				),
-			);
+						mine && touched.current.has(r.page_id) ? mine : proposal(r),
+					);
+				}
+				return n;
+			});
 		} catch (e) {
 			parent.current.notify(errorText(e), true);
 			parent.current.onClose();
@@ -261,6 +339,16 @@ export function SplitDialog({
 		const un = onAppEvent((e) => {
 			if (e.kind === "layout_progress" && e.project_id === projectId)
 				setProgress({ done: e.done, total: e.total });
+			if (e.kind === "layout_ai_progress" && e.project_id === projectId)
+				setAi({ done: e.done, total: e.total });
+			if (e.kind === "layout_ai_done" && e.project_id === projectId) {
+				setAi(null);
+				setErrors(e.errors);
+				parent.current.notify(
+					parent.current.t("split.aiDone", { n: e.checked }),
+				);
+				load();
+			}
 		});
 		load();
 		return () => {
@@ -268,11 +356,28 @@ export function SplitDialog({
 		};
 	}, [projectId, load]);
 
-	const set = (id: number, d: Decision) =>
+	const set = (id: number, d: Decision) => {
+		touched.current.add(id);
 		setDecisions((m) => new Map(m).set(id, d));
-	const editable = (rows ?? []).filter(
-		(r) => !r.has_work && !r.rotated && !r.origin_part,
-	);
+	};
+	const turnPage = async (id: number) => {
+		const d = decisions.get(id);
+		if (!d) return;
+		const rotate = turn(d.rotate);
+		set(id, { ...d, rotate });
+		try {
+			const g = await api.layoutCut(id, rotate);
+			setDecisions((m) => {
+				const cur = m.get(id);
+				return cur && cur.rotate === rotate
+					? new Map(m).set(id, { ...cur, cut: g.cut })
+					: m;
+			});
+		} catch (e) {
+			notify(errorText(e), true);
+		}
+	};
+	const editable = (rows ?? []).filter((r) => !r.has_work && !r.origin_part);
 	const setAll = (choice: (r: LayoutRow) => Choice) =>
 		setDecisions((m) => {
 			const n = new Map(m);
@@ -284,19 +389,35 @@ export function SplitDialog({
 		});
 	const count = (c: Choice) =>
 		editable.filter((r) => decisions.get(r.page_id)?.choice === c).length;
+	const turned = editable.filter(
+		(r) => decisions.get(r.page_id)?.rotate !== r.rotate,
+	).length;
+	const items: LayoutItem[] = editable.flatMap((r) => {
+		const d = decisions.get(r.page_id);
+		if (!d || (d.choice === "keep" && d.rotate === r.rotate)) return [];
+		return [
+			{
+				page_id: r.page_id,
+				rotate: d.rotate,
+				action: d.choice === "keep" ? null : d.choice,
+				cut: d.cut,
+			},
+		];
+	});
 
 	const apply = async () => {
-		const items = editable.flatMap((r) => {
-			const d = decisions.get(r.page_id);
-			return d && d.choice !== "keep"
-				? [{ page_id: r.page_id, action: d.choice, cut: d.cut }]
-				: [];
-		});
 		setBusy(true);
 		try {
-			const rep = await api.splitPages(items);
-			notify(t("split.applied", { n: rep.split, added: rep.added }));
-			onChanged();
+			const rep = await api.applyLayout(items);
+			notify(
+				t("split.applied", {
+					n: rep.split,
+					added: rep.added,
+					rot: rep.rotated,
+				}),
+			);
+			parent.current.onChanged();
+			touched.current.clear();
 			if (rep.errors.length) {
 				setErrors(rep.errors);
 				await load();
@@ -313,7 +434,7 @@ export function SplitDialog({
 		try {
 			await api.unsplitPage(pageId);
 			notify(t("split.undone"));
-			onChanged();
+			parent.current.onChanged();
 			await load();
 		} catch (e) {
 			notify(errorText(e), true);
@@ -322,8 +443,35 @@ export function SplitDialog({
 		}
 	};
 
+	const startAi = async () => {
+		if (!aiProvider) return;
+		setErrors([]);
+		const model = aiProvider === saved ? settings["run.model"] || null : null;
+		try {
+			setAi({ done: 0, total: editable.length });
+			await api.layoutAiStart(
+				projectId,
+				editable.map((r) => r.page_id),
+				aiProvider,
+				model,
+			);
+		} catch (e) {
+			setAi(null);
+			notify(errorText(e), true);
+		}
+	};
+
+	const shown = (rows ?? []).filter((r) => {
+		const d = decisions.get(r.page_id);
+		return !onlyLook || (d !== undefined && needsLook(r, d));
+	});
 	const zoomRow = rows?.find((r) => r.page_id === zoom);
 	const zoomDecision = zoom === null ? undefined : decisions.get(zoom);
+	const bar = (done: number, total: number) => (
+		<div className="progress">
+			<div style={{ width: `${total ? (100 * done) / total : 3}%` }} />
+		</div>
+	);
 	return (
 		<Modal title={t("split.title")} onClose={onClose} busy={busy} wide>
 			<p className="small muted">{t("split.intro")}</p>
@@ -333,21 +481,51 @@ export function SplitDialog({
 						done: progress.done,
 						total: progress.total || "…",
 					})}
-					<div className="progress">
-						<div
-							style={{
-								width: `${progress.total ? (100 * progress.done) / progress.total : 3}%`,
-							}}
-						/>
-					</div>
+					{bar(progress.done, progress.total)}
 				</div>
 			) : (
 				<>
 					<div className="row split-bar">
+						{ai ? (
+							<>
+								<span className="small">
+									{t("split.aiChecking", { done: ai.done, total: ai.total })}
+								</span>
+								<div style={{ width: 160 }}>{bar(ai.done, ai.total)}</div>
+								<button type="button" onClick={() => api.layoutAiCancel()}>
+									{t("common.cancel")}
+								</button>
+							</>
+						) : (
+							<>
+								<select
+									aria-label={t("run.provider")}
+									value={aiProvider ?? ""}
+									onChange={(e) => setAiProvider(e.target.value as ProviderId)}
+									disabled={!found.length}
+								>
+									{found.map((p) => (
+										<option key={p} value={p}>
+											{PROVIDER_NAMES[p]}
+										</option>
+									))}
+								</select>
+								<button
+									type="button"
+									className="primary"
+									disabled={!aiProvider || !editable.length}
+									onClick={startAi}
+								>
+									{t("split.aiCheck", { n: editable.length })}
+								</button>
+							</>
+						)}
 						<button
 							type="button"
 							onClick={() =>
-								setAll((r) => (r.kind === "spread" ? "split" : "keep"))
+								setAll((r) =>
+									(r.ai?.kind ?? r.kind) === "spread" ? "split" : "keep",
+								)
 							}
 						>
 							{t("split.allSplit")}
@@ -355,15 +533,25 @@ export function SplitDialog({
 						<button type="button" onClick={() => setAll(() => "keep")}>
 							{t("split.allKeep")}
 						</button>
+						<label className="small row">
+							<input
+								type="checkbox"
+								checked={onlyLook}
+								onChange={(e) => setOnlyLook(e.target.checked)}
+							/>
+							{t("split.onlyLook")}
+						</label>
 						<div className="grow" />
 						<span className="small">
 							{t("split.summary", {
 								split: count("split"),
 								front: count("front_cover"),
 								keep: count("keep"),
+								rot: turned,
 							})}
 						</span>
 					</div>
+					<p className="small muted">{t("split.aiHint")}</p>
 					{errors.length > 0 && (
 						<div className="banner bad small">
 							{t("split.errors")}
@@ -375,7 +563,7 @@ export function SplitDialog({
 						</div>
 					)}
 					<div className="split-grid">
-						{rows.map((r) => {
+						{shown.map((r) => {
 							const d = decisions.get(r.page_id);
 							return d ? (
 								<Card
@@ -384,6 +572,7 @@ export function SplitDialog({
 									page={byId.get(r.page_id)}
 									decision={d}
 									onChange={(n) => set(r.page_id, n)}
+									onTurn={() => turnPage(r.page_id)}
 									onZoom={() => setZoom(r.page_id)}
 									onUndo={() => undo(r.page_id)}
 								/>
@@ -398,7 +587,7 @@ export function SplitDialog({
 						<button
 							type="button"
 							className="primary"
-							disabled={busy || count("split") + count("front_cover") === 0}
+							disabled={busy || ai !== null || items.length === 0}
 							onClick={apply}
 						>
 							{busy ? <span className="spinner" /> : null}

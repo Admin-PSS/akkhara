@@ -40,6 +40,18 @@ pub enum Event {
         done: usize,
         total: usize,
     },
+    /// AI layout check: `done` pages of `total` checked.
+    LayoutAiProgress {
+        project_id: i64,
+        done: usize,
+        total: usize,
+    },
+    LayoutAiDone {
+        project_id: i64,
+        checked: usize,
+        errors: Vec<String>,
+        cancelled: bool,
+    },
     /// PDF or EPUB export: `done` pages of `total` written.
     ExportProgress {
         project_id: i64,
@@ -753,7 +765,7 @@ mod tests {
             &self,
             _: &Path,
             _: &str,
-            _: Option<&Path>,
+            _: &[&Path],
             _: &StageRequest,
             cancel: &AtomicBool,
         ) -> Result<CallOutput, RunError> {

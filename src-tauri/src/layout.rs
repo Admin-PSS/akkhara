@@ -55,6 +55,16 @@ impl Part {
     }
 }
 
+/// Turn an image `deg` degrees clockwise (0, 90, 180 or 270).
+pub fn rotate(img: &DynamicImage, deg: u16) -> DynamicImage {
+    match deg % 360 {
+        90 => img.rotate90(),
+        180 => img.rotate180(),
+        270 => img.rotate270(),
+        _ => img.clone(),
+    }
+}
+
 pub fn guess(img: &DynamicImage) -> Guess {
     let (w, h) = img.dimensions();
     let kind = if w as f64 / h.max(1) as f64 > SPREAD_ASPECT {

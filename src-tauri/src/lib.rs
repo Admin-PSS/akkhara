@@ -10,6 +10,7 @@ pub mod eval;
 pub mod grapheme;
 pub mod jobs;
 pub mod layout;
+pub mod layout_ai;
 pub mod normalize;
 pub mod pdf;
 pub mod prep;
@@ -50,6 +51,7 @@ pub fn run() {
             app.manage(AppState {
                 data_dir: dir.clone(),
                 eval_cancel: Arc::new(std::sync::Mutex::new(None)),
+                layout_cancel: Arc::new(std::sync::Mutex::new(None)),
                 db,
                 storage,
                 jobs,
@@ -70,7 +72,11 @@ pub fn run() {
             commands::import_image_data,
             commands::delete_page,
             commands::layout_rows,
-            commands::split_pages,
+            commands::apply_layout,
+            commands::layout_cut,
+            commands::page_thumb,
+            commands::layout_ai_start,
+            commands::layout_ai_cancel,
             commands::unsplit_page,
             commands::page_image,
             commands::set_prep,

@@ -11,7 +11,7 @@ use crate::prep::PrepSettings;
 use crate::storage::StoredImage;
 use crate::transcript::Block;
 
-const SCHEMA_VERSION: i64 = 4;
+const SCHEMA_VERSION: i64 = 5;
 
 const MIGRATION_1: &str = r#"
 CREATE TABLE projects (
@@ -145,7 +145,30 @@ CREATE TABLE layout_guesses (
 );
 "#;
 
-const MIGRATIONS: [&str; 4] = [MIGRATION_1, MIGRATION_2, MIGRATION_3, MIGRATION_4];
+/// v5: spine guesses per image and rotation (a cache, so it is rebuilt), and
+/// the AI layout check's proposal per image.
+const MIGRATION_5: &str = r#"
+DROP TABLE layout_guesses;
+CREATE TABLE layout_guesses (
+    image_file TEXT NOT NULL,
+    rotate INTEGER NOT NULL,
+    guess_json TEXT NOT NULL,
+    PRIMARY KEY (image_file, rotate)
+);
+CREATE TABLE layout_ai (
+    image_file TEXT PRIMARY KEY,
+    result_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"#;
+
+const MIGRATIONS: [&str; 5] = [
+    MIGRATION_1,
+    MIGRATION_2,
+    MIGRATION_3,
+    MIGRATION_4,
+    MIGRATION_5,
+];
 
 pub fn now() -> String {
     chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
@@ -659,11 +682,42 @@ impl Db {
         )?)
     }
 
-    pub fn layout_guess(&self, image_file: &str) -> Result<Option<crate::layout::Guess>> {
+    /// The spine finder's guess for this image turned `rotate` degrees.
+    pub fn layout_guess(
+        &self,
+        image_file: &str,
+        rotate: u16,
+    ) -> Result<Option<crate::layout::Guess>> {
         let g: Option<String> = self
             .c()
             .query_row(
-                "SELECT guess_json FROM layout_guesses WHERE image_file = ?1",
+                "SELECT guess_json FROM layout_guesses WHERE image_file = ?1 AND rotate = ?2",
+                params![image_file, rotate],
+                |r| r.get(0),
+            )
+            .optional()?;
+        Ok(g.and_then(|g| serde_json::from_str(&g).ok()))
+    }
+
+    pub fn set_layout_guess(
+        &self,
+        image_file: &str,
+        rotate: u16,
+        g: &crate::layout::Guess,
+    ) -> Result<()> {
+        self.c().execute(
+            "INSERT OR REPLACE INTO layout_guesses (image_file, rotate, guess_json) VALUES (?1, ?2, ?3)",
+            params![image_file, rotate, json(g)?],
+        )?;
+        Ok(())
+    }
+
+    /// The AI layout check's proposal for this image, if it has been checked.
+    pub fn layout_ai(&self, image_file: &str) -> Result<Option<crate::layout_ai::AiLayout>> {
+        let g: Option<String> = self
+            .c()
+            .query_row(
+                "SELECT result_json FROM layout_ai WHERE image_file = ?1",
                 [image_file],
                 |r| r.get(0),
             )
@@ -671,10 +725,10 @@ impl Db {
         Ok(g.and_then(|g| serde_json::from_str(&g).ok()))
     }
 
-    pub fn set_layout_guess(&self, image_file: &str, g: &crate::layout::Guess) -> Result<()> {
+    pub fn set_layout_ai(&self, image_file: &str, a: &crate::layout_ai::AiLayout) -> Result<()> {
         self.c().execute(
-            "INSERT OR REPLACE INTO layout_guesses (image_file, guess_json) VALUES (?1, ?2)",
-            params![image_file, json(g)?],
+            "INSERT OR REPLACE INTO layout_ai (image_file, result_json, created_at) VALUES (?1, ?2, ?3)",
+            params![image_file, json(a)?, now()],
         )?;
         Ok(())
     }

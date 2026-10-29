@@ -112,28 +112,48 @@ export interface Page {
 export type SplitPart = "left" | "right" | "front";
 export type SplitAction = "split" | "front_cover";
 
-/** One row of the split review grid. */
+export type Rotation = 0 | 90 | 180 | 270;
+
+/** The AI layout check's proposal for one page. */
+export interface AiLayout {
+	kind: "spread" | "single" | "wrap_cover" | "blank" | "other";
+	rotate: Rotation;
+	confident: boolean;
+	note: string;
+	provider: ProviderId;
+	model: string | null;
+	prompts: string;
+}
+
+/** One row of the page layout review grid. */
 export interface LayoutRow {
 	page_id: number;
+	/** Rotation set in Prepare now. */
+	rotate: Rotation;
+	/** The AI's rotation if it has checked, else the current one. */
+	proposed_rotate: Rotation;
+	/** Wide enough to be a spread, after `proposed_rotate`. */
 	kind: "spread" | "single";
-	/** Proposed cut, fraction of the width. */
+	/** Proposed cut after `proposed_rotate`, fraction of the width. */
 	cut: number;
-	/** Transcribed or queued: never cut. */
+	ai: AiLayout | null;
+	/** Transcribed or queued: never turned or cut here. */
 	has_work: boolean;
-	/** Rotated in Prepare: not cut yet. */
-	rotated: boolean;
 	origin_part: SplitPart | null;
 }
 
-export interface SplitItem {
+export interface LayoutItem {
 	page_id: number;
-	action: SplitAction;
+	rotate: Rotation;
+	/** null: only turn it. */
+	action: SplitAction | null;
 	cut: number;
 }
 
-export interface SplitReport {
+export interface LayoutReport {
 	split: number;
 	added: number;
+	rotated: number;
 	errors: string[];
 }
 
@@ -271,6 +291,19 @@ export type AppEvent =
 	  }
 	| { kind: "export_progress"; project_id: number; done: number; total: number }
 	| { kind: "layout_progress"; project_id: number; done: number; total: number }
+	| {
+			kind: "layout_ai_progress";
+			project_id: number;
+			done: number;
+			total: number;
+	  }
+	| {
+			kind: "layout_ai_done";
+			project_id: number;
+			checked: number;
+			errors: string[];
+			cancelled: boolean;
+	  }
 	| { kind: "eval_progress"; done: number; total: number; page: PageScore }
 	| { kind: "eval_done"; report: EvalReport; path: string };
 
@@ -431,8 +464,23 @@ export const api = {
 	deletePage: (pageId: number) => invoke<void>("delete_page", { pageId }),
 	layoutRows: (projectId: number) =>
 		invoke<LayoutRow[]>("layout_rows", { projectId }),
-	splitPages: (items: SplitItem[]) =>
-		invoke<SplitReport>("split_pages", { items }),
+	applyLayout: (items: LayoutItem[]) =>
+		invoke<LayoutReport>("apply_layout", { items }),
+	layoutCut: (pageId: number, rotate: Rotation) =>
+		invoke<{ kind: "spread" | "single"; cut: number }>("layout_cut", {
+			pageId,
+			rotate,
+		}),
+	pageThumb: (pageId: number, rotate: Rotation, max: number) =>
+		invoke<ArrayBuffer>("page_thumb", { pageId, rotate, max }),
+	layoutAiStart: (
+		projectId: number,
+		pageIds: number[],
+		providerId: ProviderId,
+		model: string | null,
+	) =>
+		invoke<void>("layout_ai_start", { projectId, pageIds, providerId, model }),
+	layoutAiCancel: () => invoke<void>("layout_ai_cancel"),
 	unsplitPage: (pageId: number) => invoke<number>("unsplit_page", { pageId }),
 	pageImage: (pageId: number, kind: ImageKind) =>
 		invoke<ArrayBuffer>("page_image", { pageId, kind }),

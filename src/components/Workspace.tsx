@@ -400,6 +400,8 @@ export function Workspace({
 				<SplitDialog
 					projectId={projectId}
 					pages={pages}
+					providers={providers}
+					settings={settings}
 					notify={notify}
 					onChanged={loadPages}
 					onClose={() => setShowSplit(false)}

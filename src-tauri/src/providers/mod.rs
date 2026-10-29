@@ -63,7 +63,7 @@ pub fn text_call(
 ) -> Result<CallOutput, RunError> {
     let dir = RunDir::new()
         .map_err(|e| RunError::Failed(format!("Could not create a temp folder: {e}")))?;
-    p.call(dir.path(), prompt, None, req, cancel)
+    p.call(dir.path(), prompt, &[], req, cancel)
 }
 
 /// Stage D call: page image plus text, one structured answer.
@@ -78,7 +78,7 @@ pub fn correct(
     let image = dir.path().join("page.png");
     std::fs::copy(req.image, &image)
         .map_err(|e| RunError::Failed(format!("Could not copy the page image: {e}")))?;
-    p.call(dir.path(), prompt, Some(&image), req, cancel)
+    p.call(dir.path(), prompt, &[&image], req, cancel)
 }
 
 pub const MODE_IDS: [&str; 5] = ["print", "old_print", "handwriting", "sign", "screenshot"];
@@ -106,6 +106,59 @@ pub fn build_repair_prompt(raw: &str) -> String {
     // Cap what we send back; a runaway output is not worth repairing.
     let raw: String = raw.chars().take(200_000).collect();
     strip_header(REPAIR).replace("{{RAW}}", &raw)
+}
+
+// Page layout check (dev/spike-layout.md): kind and rotation axis from small
+// thumbnails, then which way up from full-resolution text crops shown both
+// ways round.
+pub const LAYOUT_PROMPT_VERSION: &str = "layout/v1";
+const LAYOUT_PROMPT: &str = include_str!("../../prompts/layout/v1.md");
+pub const LAYOUT_SCHEMA: &str = include_str!("../../prompts/layout/v1.schema.json");
+pub const PAIR_PROMPT_VERSION: &str = "layout/pair-v1";
+const PAIR_PROMPT: &str = include_str!("../../prompts/layout/pair-v1.md");
+pub const PAIR_SCHEMA: &str = include_str!("../../prompts/layout/pair-v1.schema.json");
+const LAYOUT_REPAIR: &str = include_str!("../../prompts/layout/repair-v1.md");
+
+pub fn build_layout_prompt(images: usize) -> String {
+    strip_header(LAYOUT_PROMPT).replace("{{COUNT}}", &images.to_string())
+}
+
+pub fn build_pair_prompt(images: usize) -> String {
+    strip_header(PAIR_PROMPT).replace("{{COUNT}}", &images.to_string())
+}
+
+/// Several images in one call, parsed by `parse`; one text-only repair call
+/// if the first answer does not parse. The images must be inside `dir`.
+pub fn structured_call<T>(
+    p: &dyn OcrProvider,
+    dir: &Path,
+    prompt: &str,
+    images: &[&Path],
+    req: &StageRequest,
+    cancel: &AtomicBool,
+    parse: impl Fn(&str) -> Result<T, String>,
+) -> Result<(T, serde_json::Value), RunError> {
+    let first = p.call(dir, prompt, images, req, cancel)?;
+    match parse(&first.text) {
+        Ok(v) => Ok((v, first.usage)),
+        Err(err) => {
+            let raw: String = first.text.chars().take(100_000).collect();
+            let repaired = p.call(
+                dir,
+                &strip_header(LAYOUT_REPAIR).replace("{{RAW}}", &raw),
+                &[],
+                req,
+                cancel,
+            )?;
+            parse(&repaired.text)
+                .map(|v| (v, serde_json::json!([first.usage, repaired.usage])))
+                .map_err(|e2| {
+                    RunError::Failed(format!(
+                        "The answer was not valid JSON ({err}); repair failed ({e2})."
+                    ))
+                })
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, serde::Deserialize)]
@@ -203,12 +256,13 @@ pub trait OcrProvider: Send + Sync {
     fn id(&self) -> ProviderId;
     fn check(&self) -> ProviderStatus;
     fn list_models(&self) -> Vec<ModelInfo>;
-    /// One CLI call. `image` None means a text-only call (JSON repair).
+    /// One CLI call. `images` are attached in order (all inside `dir`);
+    /// none means a text-only call (JSON repair, translation).
     fn call(
         &self,
         dir: &Path,
         prompt: &str,
-        image: Option<&Path>,
+        images: &[&Path],
         req: &StageRequest,
         cancel: &AtomicBool,
     ) -> Result<CallOutput, RunError>;
@@ -257,7 +311,11 @@ impl Drop for RunDir {
 /// own dir on success, failure and cancel; only an app closed mid-run leaves
 /// one behind, so the next start sweeps them.
 pub fn sweep_stale_run_dirs(max_age: Duration) -> usize {
-    let Ok(entries) = std::fs::read_dir(std::env::temp_dir()) else {
+    sweep_stale_run_dirs_in(&std::env::temp_dir(), max_age)
+}
+
+fn sweep_stale_run_dirs_in(root: &Path, max_age: Duration) -> usize {
+    let Ok(entries) = std::fs::read_dir(root) else {
         return 0;
     };
     let mut removed = 0;
@@ -300,7 +358,7 @@ pub fn transcribe(
         .map_err(|e| RunError::Failed(format!("Could not copy the page image: {e}")))?;
     let prompt = build_prompt(req.mode).map_err(RunError::Failed)?;
 
-    let first = p.call(dir.path(), &prompt, Some(&image), req, cancel)?;
+    let first = p.call(dir.path(), &prompt, &[&image], req, cancel)?;
     let mut usage = vec![first.usage];
     let (transcription, parse_notes, raw) = match transcript::parse(&first.text) {
         Ok((t, notes)) => (Some(t), notes, first.text),
@@ -308,7 +366,7 @@ pub fn transcribe(
             let repaired = p.call(
                 dir.path(),
                 &build_repair_prompt(&first.text),
-                None,
+                &[],
                 req,
                 cancel,
             )?;
@@ -403,7 +461,7 @@ mod tests {
             &self,
             dir: &Path,
             _: &str,
-            image: Option<&Path>,
+            images: &[&Path],
             _: &StageRequest,
             _: &AtomicBool,
         ) -> Result<CallOutput, RunError> {
@@ -411,7 +469,7 @@ mod tests {
             self.images
                 .lock()
                 .unwrap()
-                .push(image.is_some_and(|i| i.exists()));
+                .push(images.first().is_some_and(|i| i.exists()));
             let a = self.answers.lock().unwrap().remove(0)?;
             Ok(CallOutput {
                 text: a.to_string(),
@@ -470,18 +528,31 @@ mod tests {
 
     #[test]
     fn sweep_removes_only_stale_run_dirs() {
-        let fresh = RunDir::new().unwrap();
-        // Nothing is older than a day in a fresh temp dir of ours.
-        sweep_stale_run_dirs(Duration::from_secs(86_400));
-        assert!(fresh.path().exists(), "a live run's dir is never swept");
-        let stale = tempfile::Builder::new()
-            .prefix("akkhara-run-")
-            .tempdir()
-            .unwrap()
-            .keep();
+        // A private root: sweeping the real temp folder with a tiny age would
+        // delete the live run folders of tests running at the same time.
+        let root = tempfile::tempdir().unwrap();
+        let mk = |prefix: &str| {
+            tempfile::Builder::new()
+                .prefix(prefix)
+                .tempdir_in(root.path())
+                .unwrap()
+                .keep()
+        };
+        let fresh = mk("akkhara-run-");
+        let other = mk("not-ours-");
+        // Nothing is older than a day.
+        assert_eq!(
+            sweep_stale_run_dirs_in(root.path(), Duration::from_secs(86_400)),
+            0
+        );
+        assert!(fresh.exists(), "a live run's dir is never swept");
         std::thread::sleep(Duration::from_millis(50));
-        assert!(sweep_stale_run_dirs(Duration::from_millis(10)) >= 1);
-        assert!(!stale.exists());
+        assert_eq!(
+            sweep_stale_run_dirs_in(root.path(), Duration::from_millis(10)),
+            1
+        );
+        assert!(!fresh.exists());
+        assert!(other.exists(), "only akkhara folders are swept");
     }
 
     #[test]
