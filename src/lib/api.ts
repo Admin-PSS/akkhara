@@ -275,6 +275,7 @@ export const DOCX_FONTS = [
 	"Myanmar Text",
 	"Noto Sans Myanmar",
 	"Padauk",
+	"Pyidaungsu",
 ] as const;
 
 export interface Proposal {

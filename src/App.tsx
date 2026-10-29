@@ -25,6 +25,32 @@ function useTheme(theme: string) {
 	}, [theme]);
 }
 
+/** Burmese text fonts; each falls back to bundled Noto for missing glyphs. */
+const MY_FONTS = {
+	pyidaungsu: '"Akkhara Pyidaungsu", "Akkhara Noto"',
+	noto: '"Akkhara Noto"',
+	padauk: '"Akkhara Padauk", "Akkhara Noto"',
+} as const;
+type MyFont = keyof typeof MY_FONTS;
+
+function useMyFont(font: MyFont) {
+	useEffect(() => {
+		document.documentElement.style.setProperty("--my-font", MY_FONTS[font]);
+	}, [font]);
+}
+
+/** Whether Pyidaungsu is installed; null while checking. */
+function usePyidaungsuInstalled() {
+	const [installed, setInstalled] = useState<boolean | null>(null);
+	useEffect(() => {
+		new FontFace("akkhara-probe", "local(Pyidaungsu)").load().then(
+			() => setInstalled(true),
+			() => setInstalled(false),
+		);
+	}, []);
+	return installed;
+}
+
 export function App() {
 	const [settings, setSettings] = useState<Settings>({});
 	const [view, setView] = useState<View>({ kind: "library" });
@@ -37,6 +63,11 @@ export function App() {
 	const lang: Lang = settings["ui.lang"] === "my" ? "my" : "en";
 	const theme = settings["ui.theme"] ?? "system";
 	useTheme(theme);
+	const savedFont = settings["ui.myfont"] ?? "";
+	const myFont: MyFont =
+		savedFont in MY_FONTS ? (savedFont as MyFont) : "pyidaungsu";
+	useMyFont(myFont);
+	const pyidaungsu = usePyidaungsuInstalled();
 	useEffect(() => {
 		document.documentElement.lang = lang;
 	}, [lang]);
@@ -127,6 +158,19 @@ export function App() {
 						<option value="system">{t("settings.system")}</option>
 						<option value="light">{t("settings.light")}</option>
 						<option value="dark">{t("settings.dark")}</option>
+					</select>
+					<select
+						aria-label={t("settings.myFont")}
+						title={t("settings.myFont")}
+						value={myFont}
+						onChange={(e) => setSetting("ui.myfont", e.target.value)}
+					>
+						<option value="pyidaungsu">
+							Pyidaungsu
+							{pyidaungsu === false && ` (${t("settings.notInstalled")})`}
+						</option>
+						<option value="noto">Noto Sans Myanmar</option>
+						<option value="padauk">Padauk</option>
 					</select>
 				</header>
 

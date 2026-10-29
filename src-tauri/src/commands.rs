@@ -1071,9 +1071,10 @@ pub async fn from_zawgyi(text: String) -> Result<String> {
 
 // ---- settings
 
-const SETTING_KEYS: [&str; 15] = [
+const SETTING_KEYS: [&str; 16] = [
     "ui.lang",
     "ui.theme",
+    "ui.myfont",
     "run.provider",
     "run.model",
     "run.mode",

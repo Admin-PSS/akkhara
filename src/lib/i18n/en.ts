@@ -138,6 +138,8 @@ export const en = {
 	"settings.system": "System",
 	"settings.light": "Light",
 	"settings.dark": "Dark",
+	"settings.myFont": "Burmese font",
+	"settings.notInstalled": "not installed",
 	"pdf.title": "Import PDF",
 	"pdf.dpi": "Resolution",
 	"pdf.dpiHint":

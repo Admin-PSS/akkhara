@@ -9,8 +9,9 @@ use crate::error::{msg, Result};
 use crate::transcript::{Block, BlockKind};
 
 /// The reader needs the font installed. Myanmar Text ships with Windows 8+,
-/// so it is the default; Noto Sans Myanmar and Padauk are free to install.
-pub const FONTS: [&str; 3] = ["Myanmar Text", "Noto Sans Myanmar", "Padauk"];
+/// so it is the default; Noto Sans Myanmar, Padauk and Pyidaungsu are free to
+/// install.
+pub const FONTS: [&str; 4] = ["Myanmar Text", "Noto Sans Myanmar", "Padauk", "Pyidaungsu"];
 
 pub(crate) fn esc(s: &str) -> String {
     let mut o = String::with_capacity(s.len());

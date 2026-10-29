@@ -138,6 +138,8 @@ export const my: Record<Key, string> = {
 	"settings.system": "စနစ်အတိုင်း",
 	"settings.light": "အလင်း",
 	"settings.dark": "အမှောင်",
+	"settings.myFont": "မြန်မာ ဖောင့်",
+	"settings.notInstalled": "မထည့်သွင်းရသေး",
 	"pdf.title": "PDF ထည့်ခြင်း",
 	"pdf.dpi": "ပုံရိပ် အရည်အသွေး",
 	"pdf.dpiHint":
