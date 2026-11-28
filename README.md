@@ -10,6 +10,8 @@ Copilot CLI**. There is no account, no sign-in and no telemetry. Page images
 leave your computer only when you run an AI step, and only to the provider
 you picked.
 
+![Akkhara: a Pali page next to its Myanmar Unicode transcript](docs/screenshots/workspace-pali.png)
+
 ## Features
 
 - **Import** images (PNG, JPG, WEBP, TIFF), PDFs or a clipboard paste.
@@ -28,6 +30,17 @@ you picked.
 - Every stage is stored as its own version, so the raw transcription is
   always kept.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Burmese to English translation, paragraph by paragraph](docs/screenshots/translation.png) | ![Dark theme with an old-print page](docs/screenshots/dark-oldprint.png) |
+| Translate Burmese → English, paragraph by paragraph | Dark theme, old letterpress-style page |
+| ![The app in Burmese](docs/screenshots/burmese-ui.png) | |
+| The whole interface is also in Burmese | |
+
+The demo pages come from the synthetic test set in `spike/testset/`.
+
 ## Requirements
 
 - Windows 10/11 (macOS and Linux builds are not tested yet).
@@ -42,6 +55,9 @@ you picked.
 bun install
 bun run tauri dev      # downloads PDFium on first run, then starts the app
 ```
+
+In dev builds, set `AKKHARA_DATA_DIR` to a folder to use a separate, empty
+library (handy for demos and screenshots). Release builds ignore it.
 
 Build an installer:
 

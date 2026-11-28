@@ -36,7 +36,11 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
-            let dir = app.path().app_data_dir()?;
+            // Dev builds only: a separate library for demos and screenshots.
+            let dir = match std::env::var_os("AKKHARA_DATA_DIR") {
+                Some(d) if cfg!(debug_assertions) => std::path::PathBuf::from(d),
+                _ => app.path().app_data_dir()?,
+            };
             std::fs::create_dir_all(&dir)?;
             let db = Arc::new(db::Db::open(&dir.join("library.db"))?);
             // Temp dirs left by a run that was interrupted by quitting the app.
