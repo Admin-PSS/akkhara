@@ -19,9 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Third-party components keep their own licences:
-- Noto Sans Myanmar and Padauk fonts: SIL Open Font License 1.1
-  (src/assets/fonts/OFL-*.txt).
-- Zawgyi detection model ported from Google's myanmar-tools: Apache-2.0
-  (src-tauri/resources/zawgyi/NOTICE.txt).
