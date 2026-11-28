@@ -1,5 +1,7 @@
 # Akkhara (အက္ခရာ) — Burmese OCR Studio
 
+**English** · [မြန်မာ](README.my.md)
+
 An offline-first desktop app that turns images and scanned PDFs containing
 Burmese (and mixed Burmese/English) text into clean, editable **Myanmar
 Unicode** text, then helps you correct, translate and analyze it.
@@ -11,6 +13,15 @@ leave your computer only when you run an AI step, and only to the provider
 you picked.
 
 ![Akkhara: a Pali page next to its Myanmar Unicode transcript](docs/screenshots/workspace-pali.png)
+
+## Download
+
+Get the Windows installer from the
+[Releases](https://github.com/Admin-PSS/akkhara/releases/latest) page.
+`Akkhara_…_x64-setup.exe` is recommended (no admin rights needed).
+
+The installers are not code-signed yet, so Windows may show "Windows
+protected your PC". Click **More info → Run anyway**.
 
 ## Features
 
