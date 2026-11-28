@@ -3,6 +3,7 @@ name = "akkhara"
 version = "0.1.0"
 description = "Akkhara — Burmese OCR Studio"
 edition = "2021"
+license = "MIT"
 
 [lib]
 name = "akkhara_lib"
